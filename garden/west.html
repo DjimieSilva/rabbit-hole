@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: The west side is too perfect. I did not make it this way.">
+  <title>West Side — The Garden</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #0d1f0a; color: #c8e8b0; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .section-header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(127,255,0,0.15); }
+    .breadcrumb { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.2em; color: rgba(160,212,100,0.4); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.6rem; font-weight: normal; color: #a8e870; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 12px; font-family: 'Courier New', monospace; color: rgba(160,212,100,0.4); letter-spacing: 0.2em; }
+
+    .entry-note {
+      border-left: 2px solid rgba(127,255,0,0.2);
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(200,232,176,0.7);
+    }
+
+    /* Perfect symmetry grid */
+    .perfect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      margin: 2rem 0;
+      background: rgba(127,255,0,0.05);
+      border: 1px solid rgba(127,255,0,0.1);
+    }
+    .grid-cell {
+      padding: 1rem;
+      background: rgba(10,30,5,0.7);
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: rgba(160,212,100,0.6);
+      min-height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+    .grid-cell.mirror { background: rgba(15,40,8,0.7); }
+    .cell-icon { font-size: 24px; }
+    .cell-label { font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; }
+
+    .symmetric-note {
+      background: rgba(127,255,0,0.04);
+      border: 1px solid rgba(127,255,0,0.1);
+      padding: 1rem;
+      margin: 1.5rem 0;
+    }
+    .symmetric-note strong { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(127,255,0,0.5); display: block; margin-bottom: 0.4rem; letter-spacing: 0.2em; }
+    .symmetric-note p { font-size: 13px; color: rgba(200,232,176,0.65); }
+
+    .measurement-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 12px;
+    }
+    .measurement-table th {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(127,255,0,0.5);
+      text-align: left;
+      padding: 0.5rem;
+      border-bottom: 1px solid rgba(127,255,0,0.1);
+    }
+    .measurement-table td {
+      padding: 0.5rem;
+      color: rgba(200,232,176,0.65);
+      border-bottom: 1px solid rgba(127,255,0,0.05);
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+    }
+    .measurement-table .anomaly { color: rgba(127,255,0,0.7); }
+
+    .concern-block {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      background: rgba(20,50,10,0.4);
+      border-left: 3px solid rgba(127,255,0,0.3);
+    }
+    .concern-block h3 { font-size: 13px; color: #a8e870; margin-bottom: 0.5rem; font-weight: normal; font-family: 'Courier New', monospace; letter-spacing: 0.1em; }
+    .concern-block p { font-size: 13px; color: rgba(200,232,176,0.65); }
+
+    .nav { margin-top: 2rem; font-family: 'Courier New', monospace; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(74,158,74,0.6); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #a0d4a0; }
+  </style>
+  <!-- JIANG: The west side is too perfect. I measured it. The symmetry is exact to the millimetre. I did not make it this way. I am not capable of this level of precision. -->
+</head>
+<body>
+<div class="page">
+  <div class="section-header">
+    <div class="breadcrumb">GARDEN / WEST SIDE</div>
+    <h1>The West Side</h1>
+    <div class="subtitle">Status: unsettling · Symmetry: exact · Assessment: unexplained</div>
+  </div>
+
+  <div class="entry-note">
+    "The west side is the most beautiful part of the garden. It is also the most troubling. Beauty of this kind does not occur naturally. It is arranged. Something is arranging it." — C. Jiang, 2021
+  </div>
+
+  <div class="perfect-grid">
+    <div class="grid-cell">
+      <span class="cell-icon">🌸</span>
+      <span class="cell-label">NW quadrant</span>
+      <span style="font-size:9px;color:rgba(160,212,100,0.4)">perfectly balanced</span>
+    </div>
+    <div class="grid-cell mirror">
+      <span class="cell-icon">🌸</span>
+      <span class="cell-label">NE quadrant</span>
+      <span style="font-size:9px;color:rgba(160,212,100,0.4)">perfectly balanced</span>
+    </div>
+    <div class="grid-cell mirror">
+      <span class="cell-icon">🌿</span>
+      <span class="cell-label">SW border</span>
+      <span style="font-size:9px;color:rgba(160,212,100,0.4)">mirror of SE</span>
+    </div>
+    <div class="grid-cell">
+      <span class="cell-icon">🌿</span>
+      <span class="cell-label">SE border</span>
+      <span style="font-size:9px;color:rgba(160,212,100,0.4)">mirror of SW</span>
+    </div>
+  </div>
+
+  <div class="symmetric-note">
+    <strong>MEASUREMENT RECORD — 2021-06-12</strong>
+    <p>I measured the west garden today with a tape measure. Every plant is exactly equidistant from its neighbours. Every border is exactly parallel. Every flowering stem is the same height — 47cm — to within 1mm. I have checked and rechecked. I did not plant this garden with this precision. I am not sure anyone could.</p>
+  </div>
+
+  <table class="measurement-table">
+    <thead>
+      <tr>
+        <th>Specimen</th>
+        <th>Distance from centre (cm)</th>
+        <th>Height (cm)</th>
+        <th>Deviation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>W-01 through W-06</td><td>120.0</td><td>47.0</td><td class="anomaly">0.0mm</td></tr>
+      <tr><td>W-07 through W-12</td><td>80.0</td><td>47.0</td><td class="anomaly">0.0mm</td></tr>
+      <tr><td>W-13 through W-18</td><td>40.0</td><td>47.0</td><td class="anomaly">0.0mm</td></tr>
+      <tr><td>Border edging (full perimeter)</td><td>—</td><td>12.0</td><td class="anomaly">0.0mm</td></tr>
+      <tr><td>Centre stone</td><td>0.0</td><td>—</td><td class="anomaly">—</td></tr>
+    </tbody>
+  </table>
+
+  <div class="concern-block">
+    <h3>// CONCERN #1: I DID NOT PLACE A CENTRE STONE</h3>
+    <p>There is a flat stone in the centre of the west garden, approximately 30cm × 30cm, slightly lighter than the surrounding ground. I have no memory of placing it. It appears to have been there for some time — the grass has grown around it, not under it. I have lived in this house for eleven years. I cannot explain the stone.</p>
+  </div>
+
+  <div class="concern-block">
+    <h3>// CONCERN #2: THE FLOWERS FACE INWARD</h3>
+    <p>All flowering specimens in the west garden face toward the centre stone. This is consistent with phototropism — plants orient toward light. The centre stone is not a light source. I have checked. There is no special light source at the centre. The flowers face the stone regardless.</p>
+  </div>
+
+  <div class="concern-block">
+    <h3>// CONCERN #3: THE PATTERN</h3>
+    <p>When I look at the west garden from the upstairs window, the arrangement of plants forms a recognizable pattern. I have been trying to identify what it looks like for three months. Last night I realized: it looks like the floor plan of a corridor. A very long corridor with a single door at the far end.</p>
+  </div>
+
+  <div style="margin:2rem 0;padding:1rem;background:rgba(0,0,0,0.3);font-family:'Courier New',monospace;font-size:11px;color:rgba(127,255,0,0.3);border:1px dashed rgba(127,255,0,0.1)">
+    // personal note, undated<br>
+    // I should pull up the centre stone.<br>
+    // I have not done this.<br>
+    // I am not going to do this.<br>
+    // I don't know what I am afraid of finding.
+  </div>
+
+  <nav class="nav">
+    <a href="east.html">← east side</a>
+    <a href="index.html">↑ garden</a>
+    <a href="fountain.html">fountain →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the centre stone has writing on the underside. Jiang never looked. the writing says: YOU WERE ALWAYS THE GARDENER.</span>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: they are not remembering placed words. they are reading the corridor itself.">
+  <title>EXP-002: Semantic Decay — The Laboratory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f4f6f8; color: #1a1a1a; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.7; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .running-header { font-size: 9px; letter-spacing: 0.3em; color: #666; text-align: center; padding: 0.6rem 0; border-bottom: 1px solid #00a651; margin-bottom: 1.5rem; }
+    .exp-header { border: 1px solid #00a651; padding: 1rem; margin-bottom: 1.5rem; }
+    .exp-num-badge { font-size: 9px; letter-spacing: 0.3em; color: #00a651; margin-bottom: 0.3rem; }
+    h1 { font-size: 1rem; letter-spacing: 0.05em; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.75rem; font-size: 11px; color: #666; }
+    .stamp { display: inline-block; border: 2px solid #cc7700; color: #cc7700; font-size: 11px; letter-spacing: 0.2em; padding: 0.25em 0.6em; transform: rotate(-2deg); margin-bottom: 1rem; }
+    .body-text p { margin-bottom: 1.1rem; font-size: 13px; }
+    h2 { font-size: 11px; letter-spacing: 0.3em; color: #00a651; margin: 1.5rem 0 0.75rem; text-transform: uppercase; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 1.5rem; display: block; overflow-x: auto; }
+    .data-table th { background: #00a651; color: white; padding: 0.4rem 0.5rem; text-align: left; font-size: 10px; }
+    .data-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid rgba(0,166,81,0.1); }
+    .anomaly { color: #cc7700; }
+    .impossible { color: #cc0000; font-weight: bold; }
+    .jiang-note { background: #fef9c3; border-left: 3px solid #fbbf24; padding: 0.75rem; font-size: 12px; margin-top: 1rem; font-style: italic; }
+    .conclusion { background: rgba(0,166,81,0.05); border: 1px solid rgba(0,166,81,0.3); padding: 1rem; margin-top: 1.5rem; font-size: 13px; }
+    .conclusion strong { color: #007a3d; display: block; margin-bottom: 0.3rem; font-size: 11px; letter-spacing: 0.2em; }
+    .nav { margin-top: 2.5rem; display: flex; justify-content: space-between; font-size: 11px; }
+    .nav a { color: #666; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: they are not remembering placed words. they are reading the corridor itself. the corridor has a vocabulary. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">EXP-002 · SEMANTIC DECAY PROTOCOL · JIANG LAB</div>
+  <div class="exp-header">
+    <div class="exp-num-badge">EXPERIMENT 002</div>
+    <h1>Semantic Decay Protocol: Memory and Corridor Traversal</h1>
+    <div class="meta-grid">
+      <span>Date: Summer 2019</span>
+      <span>Subjects: 18</span>
+      <span>Location: East Wing B</span>
+      <span>Duration: 6 weeks</span>
+    </div>
+  </div>
+  <div class="stamp">⚠ ANOMALOUS RESULTS</div>
+  <div class="body-text">
+    <p>18 laminated word cards were placed at regular 2-metre intervals along the corridor. Subjects walked the corridor once and were immediately asked to recall as many words as they could.</p>
+    <p>Expected: standard forgetting curve — typically 7±2 items from a sequential list. Actual: subjects recalled between 12 and 31 words. The problem: there were only 18 cards.</p>
+    <p>Subjects were recalling words that were not placed in the corridor. The extra words were consistent across subjects — suggesting a shared source rather than independent confabulation.</p>
+  </div>
+
+  <h2>Recalled Anomalous Words (appearing in 3+ subjects)</h2>
+  <table class="data-table">
+    <tr><th>Word</th><th>Times Recalled</th><th>Actually Placed?</th><th>Subjects</th></tr>
+    <tr><td>CORRIDOR</td><td class="impossible">14/18</td><td class="impossible">NO</td><td>S01,03,04,07,08,09,11,12,13,14,15,16,17,18</td></tr>
+    <tr><td>RETURN</td><td class="anomaly">9/18</td><td class="impossible">NO</td><td>S02,04,06,08,10,13,14,16,17</td></tr>
+    <tr><td>始 (shǐ — begin)</td><td class="anomaly">7/18</td><td class="impossible">NO</td><td>S01,05,07,11,13,15,17</td></tr>
+    <tr><td>HOME</td><td class="anomaly">6/18</td><td class="impossible">NO</td><td>S03,07,09,13,14,16</td></tr>
+    <tr><td>ALREADY</td><td class="anomaly">5/18</td><td class="impossible">NO</td><td>S04,08,12,15,18</td></tr>
+  </table>
+
+  <div class="jiang-note">
+    "They are not remembering the words I placed. They are reading the corridor itself. The corridor has a vocabulary. It has words it wants them to know. I am underlined twice: CORRIDOR, RETURN, ALREADY. These are the corridor's words. I don't know what it's trying to say — yet. — J."
+  </div>
+
+  <div class="conclusion">
+    <strong>CONCLUSION (REVISED):</strong>
+    Standard semantic decay models do not apply to this corridor. The corridor appears to be generating additional semantic content during traversal. Source: unknown. This experiment will not be replicated as designed — it cannot be: the corridor appears to learn from repeated exposure and the word list no longer serves as independent stimulus.
+  </div>
+  <span style="color:transparent;user-select:text;font-size:1px">the corridor's message, fully assembled: CORRIDOR RETURN ALREADY HOME BEGIN — you were already here. you have already returned. this is the corridor.</span>
+
+  <nav class="nav">
+    <a href="experiment-1.html">← EXP-001</a>
+    <a href="index.html">↑ Lab</a>
+    <a href="experiment-3.html">EXP-003 →</a>
+  </nav>
+</div>
+</body>
+</html>

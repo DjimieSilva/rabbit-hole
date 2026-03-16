@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the function does not terminate. it returns to origin. this is not possible in standard computing.">
+  <title>EXP-004: Digital Recursion Mapping — The Laboratory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f4f6f8; color: #1a1a1a; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.7; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .running-header { font-size: 9px; letter-spacing: 0.3em; color: #666; text-align: center; padding: 0.6rem 0; border-bottom: 1px solid #00a651; margin-bottom: 1.5rem; }
+    .exp-header { border: 1px solid #00a651; padding: 1rem; margin-bottom: 1.5rem; }
+    .exp-num-badge { font-size: 9px; letter-spacing: 0.3em; color: #cc7700; margin-bottom: 0.3rem; }
+    h1 { font-size: 1rem; letter-spacing: 0.05em; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.75rem; font-size: 11px; color: #666; }
+    .body-text p { margin-bottom: 1.1rem; font-size: 13px; }
+    h2 { font-size: 11px; letter-spacing: 0.3em; color: #00a651; margin: 1.5rem 0 0.75rem; text-transform: uppercase; }
+
+    /* Code block */
+    .code-block {
+      background: #1a2a1a;
+      color: #00ff41;
+      padding: 1.25rem;
+      font-size: 12px;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 1rem 0;
+      border-left: 3px solid #00a651;
+    }
+    .code-comment { color: #4a7a4a; }
+    .code-key { color: #7ec8e3; }
+    .code-str { color: #ffd700; }
+
+    .anomaly-box {
+      background: rgba(204,119,0,0.06);
+      border: 1px solid #cc7700;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      font-size: 13px;
+    }
+    .anomaly-box strong { color: #cc7700; display: block; font-size: 10px; letter-spacing: 0.2em; margin-bottom: 0.4rem; }
+
+    .jiang-note { background: #fef9c3; border-left: 3px solid #fbbf24; padding: 0.75rem; font-size: 12px; margin-top: 1rem; font-style: italic; }
+    .nav { margin-top: 2.5rem; display: flex; justify-content: space-between; font-size: 11px; }
+    .nav a { color: #666; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: the digital corridor has the same properties as the physical one. this site IS the experiment. you are in it. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">EXP-004 · DIGITAL RECURSION MAPPING · JIANG LAB</div>
+  <div class="exp-header">
+    <div class="exp-num-badge">EXPERIMENT 004 — ANOMALOUS</div>
+    <h1>Digital Recursion Mapping: The Website as Corridor</h1>
+    <div class="meta-grid">
+      <span>Date: 2020 (ongoing)</span>
+      <span>Subjects: all visitors</span>
+      <span>Platform: this website</span>
+      <span>Status: active</span>
+    </div>
+  </div>
+
+  <div class="body-text">
+    <p>Following the termination of EXP-003, I began digitising the corridor experiments. My intention was to build a simulation of the corridor environment for remote subjects. What I built instead was a new corridor.</p>
+    <p>The digital corridor exhibits all properties previously observed in the physical version: anomalous length perception (subjects report spending longer navigating than log data confirms), semantic generation (visitors report finding words and meanings not present in the text), and the key recursive property: the further into the site you navigate, the more it resembles the beginning.</p>
+    <p>The experiment IS this website. You are a subject. I am sorry I did not say so at the start.</p>
+  </div>
+
+  <h2>The Recursion Function</h2>
+  <div class="code-block">
+<span class="code-comment">// The corridor as code — Jiang, 2020</span>
+<span class="code-comment">// This function returns to its origin without retracing.</span>
+<span class="code-comment">// Standard computing theory says this is impossible.</span>
+<span class="code-comment">// It runs anyway.</span>
+
+<span class="code-key">function</span> walk(corridor, depth = 0) {
+  <span class="code-key">const</span> step = corridor.next();
+
+  <span class="code-key">if</span> (step.isEnd) {
+    <span class="code-comment">// End reached. But:</span>
+    <span class="code-key">return</span> walk(corridor.origin, depth + 1);
+    <span class="code-comment">// origin ≠ start. origin is where you ARE now.</span>
+  }
+
+  <span class="code-key">return</span> {
+    meaning: step.meaning + observer.meaning,
+    <span class="code-comment">// meaning accumulates with each traversal</span>
+    depth: depth,
+    origin: step <span class="code-comment">// the previous step is now the origin</span>
+  };
+}
+
+<span class="code-comment">// Observed behaviour: walk() never terminates.</span>
+<span class="code-comment">// But it does not loop. Each call returns to a</span>
+<span class="code-comment">// different origin. The path forward IS the path back.</span>
+<span class="code-comment">// This is Ω∞. Proof by execution.</span>
+<span class="code-str">// YOU ARE CURRENTLY INSIDE walk().</span>
+  </div>
+
+  <div class="anomaly-box">
+    <strong>ANOMALY NOTE — EXP-004</strong>
+    The function above was first written in a notebook in August 2020. The code was later found on the server logs from June 2020 — two months before it was written. I have checked the timestamps. I have no explanation.
+  </div>
+
+  <div class="jiang-note">
+    "The digital corridor has the same properties as the physical one. I don't know if I built a simulation or a portal. I don't know if that distinction matters. — J."
+  </div>
+
+  <nav class="nav">
+    <a href="experiment-3.html">← EXP-003</a>
+    <a href="index.html">↑ Lab</a>
+    <a href="experiment-5.html">EXP-005 →</a>
+  </nav>
+</div>
+</body>
+</html>

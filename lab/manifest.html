@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: personal items found in lab after subject's departure. one key. purpose unknown.">
+  <title>Equipment Manifest — The Laboratory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f4f6f8; color: #1a1a1a; font-family: 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.7; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .running-header { font-size: 9px; letter-spacing: 0.3em; color: #666; text-align: center; padding: 0.6rem 0; border-bottom: 1px solid #00a651; margin-bottom: 1.5rem; }
+    h1 { font-size: 1rem; letter-spacing: 0.1em; margin-bottom: 1.5rem; }
+    h2 { font-size: 10px; letter-spacing: 0.3em; color: #00a651; margin: 1.5rem 0 0.5rem; text-transform: uppercase; border-bottom: 1px solid rgba(0,166,81,0.2); padding-bottom: 0.25rem; }
+
+    .manifest-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 1.5rem; }
+    .manifest-table th { background: rgba(0,166,81,0.1); padding: 0.4rem 0.5rem; text-align: left; font-size: 9px; letter-spacing: 0.2em; color: #00a651; border-bottom: 1px solid rgba(0,166,81,0.3); }
+    .manifest-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid rgba(0,166,81,0.08); vertical-align: top; }
+    .manifest-table tr.missing td { color: #999; text-decoration: line-through; }
+    .manifest-table tr.missing td:last-child { text-decoration: none; color: #cc7700; }
+    .tag-missing { color: #cc7700; font-size: 9px; }
+    .tag-present { color: #00a651; font-size: 9px; }
+
+    .personal-items {
+      border: 1px solid #cc7700;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      background: rgba(204,119,0,0.04);
+    }
+    .personal-items h2 { color: #cc7700; border-bottom-color: rgba(204,119,0,0.3); }
+    .personal-items .item { padding: 0.5rem 0; border-bottom: 1px solid rgba(204,119,0,0.1); font-size: 12px; }
+    .personal-items .item:last-child { border-bottom: none; }
+    .personal-items .item-desc { color: #666; font-size: 11px; margin-top: 0.15rem; font-style: italic; }
+
+    /* Link to archive */
+    .archive-link {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      border: 1px solid rgba(0,166,81,0.2);
+      display: block;
+      text-decoration: none;
+      color: #1a1a1a;
+      font-size: 12px;
+      transition: background 0.2s;
+    }
+    .archive-link:active { background: rgba(0,166,81,0.05); }
+    .archive-link span { color: #00a651; }
+
+    .nav { margin-top: 2rem; display: flex; justify-content: space-between; font-size: 11px; }
+    .nav a { color: #666; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: the one key she left. it opens the corridor. but every door in the corridor is already open. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">EQUIPMENT MANIFEST · JIANG RESEARCH LAB · 2021</div>
+  <h1>EQUIPMENT MANIFEST &amp; INVENTORY</h1>
+
+  <h2>Laboratory Equipment</h2>
+  <table class="manifest-table">
+    <tr><th>Item</th><th>Qty</th><th>Status</th><th>Notes</th></tr>
+    <tr><td>Digital audio recorder</td><td>2</td><td class="tag-present">PRESENT</td><td>Used in EXP-002, EXP-003</td></tr>
+    <tr><td>Survey measuring wheel</td><td>1</td><td class="tag-present">PRESENT</td><td>EXP-001 baseline measurements</td></tr>
+    <tr class="missing"><td>Mirror panel (2m × 1m)</td><td>2</td><td class="tag-missing">MISSING</td><td>Used EXP-003, not returned after suspension</td></tr>
+    <tr><td>Stopwatches (precision)</td><td>6</td><td class="tag-present">PRESENT</td><td>EXP-003 time tracking</td></tr>
+    <tr class="missing"><td>Server hardware (local)</td><td>1</td><td class="tag-missing">MISSING</td><td>Removed by subject — 2021</td></tr>
+    <tr><td>Notebooks (A4, grid)</td><td>14</td><td class="tag-present">12 PRESENT</td><td>2 taken by subject at departure</td></tr>
+    <tr class="missing"><td>Laptop (personal, black)</td><td>1</td><td class="tag-missing">MISSING</td><td>Last seen: subject's apartment, case J-2021-09</td></tr>
+    <tr><td>Printed corridor maps (EXP-001)</td><td>24</td><td class="tag-present">PRESENT</td><td></td></tr>
+    <tr class="missing"><td>Word stimulus cards (EXP-002)</td><td>18</td><td class="tag-missing">MISSING</td><td>Taken by subject. Reason: unknown.</td></tr>
+  </table>
+
+  <div class="personal-items">
+    <h2>Personal Effects — Found in Lab Following Departure</h2>
+    <div class="item">
+      One photograph, 10×15cm, printed
+      <div class="item-desc">Subject depicted: unknown. Location depicted: a corridor. Unmarked on reverse except for a small pencil mark: ∞. Transferred to archive.</div>
+    </div>
+    <div class="item">
+      One letter, A4, unsealed, unaddressed
+      <div class="item-desc">Contents: personal. Transferred to archive per institutional protocol. Not reviewed by lab staff.</div>
+    </div>
+    <div class="item">
+      One key, brass, small (approx. 3cm)
+      <div class="item-desc">Purpose unknown. No corresponding lock found in lab or subject's apartment. Keysmith consulted — "older than it looks." Not matching any institutional key pattern. Still in lab possession. <span style="color:transparent;user-select:text">the key opens the basement. but the basement was never locked.</span></div>
+    </div>
+    <div class="item">
+      One index card with handwritten note:
+      <div class="item-desc" style="color:#2a1a0a;font-style:normal;border-left:2px solid rgba(0,166,81,0.3);padding-left:0.5rem;margin-top:0.3rem">"I went willingly. The key is for whoever comes after me. You'll know what it opens when you find the right door. — J."</div>
+    </div>
+  </div>
+
+  <a href="../archive/index.html" class="archive-link">
+    All materials catalogued and transferred to <span>→ The Archive</span>
+  </a>
+
+  <nav class="nav">
+    <a href="notes.html">← notes</a>
+    <a href="index.html">↑ Lab</a>
+  </nav>
+</div>
+</body>
+</html>

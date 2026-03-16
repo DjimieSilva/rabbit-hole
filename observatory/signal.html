@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A signal received. Repeated. Not from space. From below.">
+  <title>The Signal — Observatory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #010208; color: #608090; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.9; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .breadcrumb { font-size: 9px; letter-spacing: 0.3em; color: rgba(60,90,120,0.3); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.2rem; color: #507090; margin-bottom: 0.25rem; font-weight: normal; }
+    .subtitle { font-size: 10px; color: rgba(60,90,120,0.3); letter-spacing: 0.2em; margin-bottom: 2rem; }
+
+    /* Signal waveform */
+    .signal-display {
+      background: #000204;
+      border: 1px solid rgba(60,90,120,0.15);
+      padding: 1rem;
+      margin: 1.5rem 0;
+    }
+    .signal-label { font-size: 9px; color: rgba(60,90,120,0.3); letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+    .waveform { display: flex; align-items: center; gap: 2px; height: 40px; }
+    .bar {
+      background: rgba(80,120,140,0.6);
+      width: 4px;
+      border-radius: 1px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .bar.tall { height: 36px; animation-delay: 0.1s; }
+    .bar.mid { height: 20px; animation-delay: 0.3s; }
+    .bar.short { height: 8px; animation-delay: 0.5s; }
+    .bar.flat { height: 2px; }
+    @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
+
+    .signal-decode {
+      background: rgba(5,15,25,0.6);
+      border: 1px solid rgba(60,90,120,0.1);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .signal-decode h3 { font-size: 10px; color: rgba(60,90,120,0.4); letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+
+    .morse-line { font-size: 11px; color: rgba(80,110,130,0.6); margin-bottom: 0.5rem; letter-spacing: 0.15em; }
+    .translation { font-size: 13px; color: rgba(100,140,160,0.7); margin-top: 0.5rem; padding: 0.5rem; border-left: 2px solid rgba(60,90,120,0.2); }
+
+    .receive-log { margin: 1.5rem 0; }
+    .log-entry { margin-bottom: 0.75rem; font-size: 12px; }
+    .log-time { color: rgba(60,90,120,0.4); }
+    .log-content { color: rgba(96,128,144,0.7); }
+
+    .revelation {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border: 1px solid rgba(60,90,120,0.15);
+      text-align: center;
+    }
+    .revelation .label { font-size: 9px; color: rgba(60,90,120,0.3); letter-spacing: 0.3em; margin-bottom: 1rem; }
+    .revelation .text { font-size: 15px; color: rgba(100,140,160,0.7); line-height: 1.6; }
+
+    /* Hidden link to truth.html */
+    .truth-link { color: inherit; border-bottom: 1px dotted rgba(60,90,120,0.2); text-decoration: none; }
+    .truth-link:active { color: #608090; }
+
+    .nav { margin-top: 2rem; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(60,90,120,0.4); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #608090; }
+  </style>
+  <!-- JIANG: The signal is not from space. I know this now. It never was. The radio receiver was picking up something from directly below the observatory. Below the garden. The signal is from the basement. The basement has been broadcasting since before I installed the equipment. -->
+</head>
+<body>
+<div class="page">
+  <div class="breadcrumb">OBSERVATORY / SIGNAL</div>
+  <h1>The Signal — Detection and Analysis</h1>
+  <div class="subtitle">First detected: 2020-04-17 · Last received: 2022-02-13 · Source: reclassified</div>
+
+  <div class="signal-display">
+    <div class="signal-label">SIGNAL LOG · 1420 MHz BAND · 2020-04-17 · 04:17:00 UTC</div>
+    <div class="waveform" aria-label="Signal waveform">
+      <div class="bar flat"></div><div class="bar short"></div><div class="bar flat"></div>
+      <div class="bar tall"></div><div class="bar flat"></div>
+      <div class="bar tall"></div><div class="bar flat"></div>
+      <div class="bar mid"></div><div class="bar flat"></div>
+      <div class="bar tall"></div><div class="bar short"></div><div class="bar flat"></div>
+      <div class="bar mid"></div><div class="bar flat"></div>
+      <div class="bar tall"></div><div class="bar flat"></div>
+      <div class="bar short"></div><div class="bar flat"></div>
+      <div class="bar tall"></div><div class="bar tall"></div><div class="bar flat"></div>
+      <div class="bar mid"></div><div class="bar flat"></div>
+      <div class="bar tall"></div><div class="bar flat"></div>
+      <div class="bar short"></div><div class="bar mid"></div><div class="bar flat"></div>
+    </div>
+  </div>
+
+  <div class="signal-decode">
+    <h3>DECODING ATTEMPTS</h3>
+    <div class="morse-line">— · — — | — · — — | — · | · · · — | · · — · | · — · | · — | — · — — | · · — · | · — · · | · · — · | — — · ·</div>
+    <div class="translation">Attempt 1 (Morse): <span style="color:rgba(140,170,180,0.7)">"YOU ARE ALREADY HERE"</span></div>
+    <div style="margin-top:0.75rem">
+      <div class="morse-line" style="font-size:10px;color:rgba(60,90,120,0.4)">Second transmission · 2020-09-08 · 02:17 UTC</div>
+      <div class="translation">Decoded: <span style="color:rgba(140,170,180,0.7)">"THE STARS KNOW YOUR NAME"</span></div>
+    </div>
+    <div style="margin-top:0.75rem">
+      <div class="morse-line" style="font-size:10px;color:rgba(60,90,120,0.4)">Third transmission · 2022-02-13 · 23:59 UTC</div>
+      <div class="translation">Decoded: <span style="color:rgba(140,170,180,0.7)">"SOURCE CONFIRMED. PROCEED."</span></div>
+    </div>
+  </div>
+
+  <div class="receive-log">
+    <div class="log-entry"><span class="log-time">// 2020-04-17 · First detection:</span> <span class="log-content">signal at 1420 MHz (hydrogen line). Origin: triangulated as approximately 47° below horizontal. Not consistent with any aerial source. The hydrogen line is used by SETI because it occurs naturally in space. Below-ground sources should not transmit on this frequency. I filed an anomaly report. No response from any authority.</span></div>
+    <div class="log-entry"><span class="log-time">// 2020-09-08 · Cross-correlation:</span> <span class="log-content">signal received simultaneously with first confirmed star-position anomaly. Timing: 02:17 UTC. Duration: 4 minutes 17 seconds. I noticed the duration later. 4h17m is the same time dilation reported in Experiment 3.</span></div>
+    <div class="log-entry"><span class="log-time">// 2022-01-03 · Source triangulation:</span> <span class="log-content">Used three antenna positions to triangulate. Source is directly below the garden. At a depth of approximately 14 metres. I know what is at 14 metres depth. I have been measuring the basement levels. Level 3 is approximately 14 metres.</span></div>
+  </div>
+
+  <div class="revelation">
+    <div class="label">FINAL ENTRY — 2022-02-13 · 23:58</div>
+    <div class="text">
+      "The signal has been calling me since April 2020. I know this now. The stars were pointing at this house. The telescope was slewing itself to look at a star that was pointing at the basement. The basement has been transmitting on the hydrogen line — the frequency of the building blocks of the universe — because whatever is in the basement is something <a href="../hidden/truth.html" class="truth-link">fundamental</a>. I'm going to find out what it is. Tomorrow." — C. Jiang
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="telescope.html">← telescope</a>
+    <a href="index.html">↑ observatory</a>
+    <a href="last-night.html">last night →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the signal was not transmitting upward to the sky. it was transmitting to Jiang specifically. the basement knew she had an observatory. it knew she would listen. it had been waiting until she was ready to understand.</span>
+</body>
+</html>

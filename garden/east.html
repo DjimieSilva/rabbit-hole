@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the east side was never planted. it planted itself.">
+  <title>East Side — The Garden</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #0a1a08; color: #c8e8c0; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .section-header {
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(74,158,74,0.2);
+    }
+    .breadcrumb { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.2em; color: rgba(160,212,160,0.4); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.6rem; font-weight: normal; color: #7fc870; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 12px; font-family: 'Courier New', monospace; color: rgba(160,212,160,0.4); letter-spacing: 0.2em; }
+
+    .entry-note {
+      background: rgba(74,158,74,0.06);
+      border-left: 2px solid rgba(74,158,74,0.3);
+      padding: 0.75rem 1rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(200,232,192,0.7);
+    }
+
+    /* Overgrowth visual */
+    .overgrowth {
+      position: relative;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(0,20,0,0.5);
+      border: 1px solid rgba(74,158,74,0.15);
+      overflow: hidden;
+    }
+    .overgrowth::before {
+      content: '';
+      position: absolute;
+      top: -10px; left: -10px; right: -10px; bottom: -10px;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 15px,
+        rgba(40,100,40,0.06) 15px,
+        rgba(40,100,40,0.06) 16px
+      );
+      pointer-events: none;
+    }
+
+    .plant-entry {
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(74,158,74,0.1);
+    }
+    .plant-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+    .plant-id {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      color: rgba(127,200,112,0.5);
+      letter-spacing: 0.2em;
+      margin-bottom: 0.3rem;
+    }
+    .plant-name {
+      font-size: 15px;
+      color: #a0d490;
+      margin-bottom: 0.5rem;
+      font-style: italic;
+    }
+    .plant-desc { font-size: 13px; color: rgba(200,232,192,0.65); line-height: 1.7; }
+    .plant-anomaly {
+      margin-top: 0.4rem;
+      font-size: 11px;
+      font-family: 'Courier New', monospace;
+      color: rgba(127,255,0,0.4);
+      font-style: normal;
+    }
+
+    .text-sample {
+      background: rgba(0,0,0,0.3);
+      padding: 1rem;
+      margin: 1rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: rgba(127,200,112,0.7);
+      border: 1px dashed rgba(74,158,74,0.2);
+    }
+    .unreadable { color: rgba(127,200,112,0.25); letter-spacing: -0.02em; }
+    .almost-text { color: rgba(127,200,112,0.55); }
+
+    .field-note {
+      background: rgba(20,50,20,0.4);
+      padding: 1rem;
+      margin: 1.5rem 0;
+      font-size: 13px;
+      color: rgba(200,232,192,0.6);
+    }
+    .field-note strong { display: block; font-family: 'Courier New', monospace; font-size: 10px; color: rgba(127,200,112,0.5); margin-bottom: 0.4rem; letter-spacing: 0.2em; }
+
+    .nav { margin-top: 2rem; font-family: 'Courier New', monospace; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(74,158,74,0.6); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #a0d4a0; }
+  </style>
+  <!-- JIANG: the east side was never planted. it planted itself. I watched it happen over three weeks in March 2020. there is no explanation I am willing to write down. -->
+</head>
+<body>
+<div class="page">
+  <div class="section-header">
+    <div class="breadcrumb">GARDEN / EAST SIDE</div>
+    <h1>The East Side</h1>
+    <div class="subtitle">Status: overgrown · Species: unknown · First noticed: 2020-03-07</div>
+  </div>
+
+  <div class="entry-note">
+    "I did not plant the east side. I do not know who did, or if planting is even the right word for what happened here. I first noticed new growth in early March 2020. By the end of that month, the plants were taller than my shoulder." — C. Jiang
+  </div>
+
+  <div class="overgrowth">
+    <div class="plant-entry">
+      <div class="plant-id">SPECIMEN E-01 · Arrived: 2020-03-07 · Height: 1.4m</div>
+      <div class="plant-name">Unknown — possibly related to Monstera, but not Monstera</div>
+      <div class="plant-desc">Dark green, waxy leaves with fenestrations that do not follow any known botanical pattern. The holes appear to form shapes that change depending on viewing angle. A visiting botanist from the university described the leaf texture as "like something that has already been somewhere else." She did not explain this remark. She did not return my follow-up emails.</div>
+      <div class="plant-anomaly">⚠ Leaf undersides slightly warm to touch, consistently ~2°C above ambient</div>
+    </div>
+
+    <div class="plant-entry">
+      <div class="plant-id">SPECIMEN E-02 · Arrived: 2020-03-14 · Height: 0.9m</div>
+      <div class="plant-name">Unknown — narrow leaves, pale silver-green</div>
+      <div class="plant-desc">The leaves are narrow and numerous, arranged in a spiral that, when viewed from above, traces something I initially dismissed as a pattern of light. On closer inspection — and I want to be precise here — the arrangement appears to spell something in a script I cannot identify. I photographed it. The photographs show only leaves.</div>
+      <div class="plant-anomaly">⚠ The "text" (if that is what it is) changes. Different on Tuesday mornings.</div>
+
+      <div class="text-sample">
+        <div class="unreadable">╃⌽⍋⌖⍝⌛╂⌗⍤⌦⍜⌘╁⌙⍞⌚╀⌜⍘⌝</div>
+        <div class="almost-text"> — — k  — — — — — — — r — — — — — — — n</div>
+        <div style="font-size:10px;color:rgba(127,200,112,0.3);margin-top:0.5rem">// attempted transcription, 2020-04-03. I cannot read this. I am fairly certain it is being written.</div>
+      </div>
+    </div>
+
+    <div class="plant-entry">
+      <div class="plant-id">SPECIMEN E-03 · Arrived: 2020-03-22 · Height: 2.1m</div>
+      <div class="plant-name">Unknown — tall, dark, no visible flowers</div>
+      <div class="plant-desc">The tallest plant in the garden. It appeared overnight, which is not botanically possible. The trunk (if it is a trunk) has a texture that suggests wood grain, but the grain runs horizontally rather than vertically, which is also not botanically possible. I have stopped saying "not botanically possible." I have started saying "not yet explained."</div>
+      <div class="plant-anomaly">⚠ Animals avoid this specimen. Birds do not land on it. Cat from next door no longer crosses east fence.</div>
+    </div>
+
+    <div class="plant-entry">
+      <div class="plant-id">SPECIMEN E-04 · Arrived: unknown · Height: 0.3m</div>
+      <div class="plant-name">Unknown — ground cover, dense, very dark</div>
+      <div class="plant-desc">I cannot determine when this arrived. I simply noticed it one morning. It covers an area of approximately 2m² in the far eastern corner. It is very dark — almost black — and extremely dense. I do not want to step on it. This is not a rational concern. I am noting it anyway.</div>
+      <div class="plant-anomaly">⚠ Ground cover feels subtly warm underfoot (through shoes). This should not be possible.</div>
+    </div>
+  </div>
+
+  <div class="field-note">
+    <strong>FIELD NOTE — 2020-09-15</strong>
+    I have spent the past six months trying to identify these specimens. I have sent photographs to three separate botanists. Two responded with polite uncertainty. One responded with: "Where is this garden? I would like to see it in person." I gave her the address. She wrote back: "I cannot find this address. Are you certain this garden exists?" The address has not changed. I have lived here for eleven years.
+  </div>
+
+  <div class="field-note">
+    <strong>FIELD NOTE — 2021-02-08</strong>
+    The east side plants continue to grow. They have not died in winter. They show no seasonal response at all. I attempted to cut back Specimen E-03. The shears slipped. The plant is unharmed. My hand is fine. But for a moment — for half a second — I was certain I heard something. Not a sound from the plant. A sound from further away. Like someone turning a page in a very quiet room.
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">← garden</a>
+    <a href="west.html">west side →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the east side plants are older than 2020. they are older than the garden. they are older than Jiang. they were waiting for a garden to arrive around them.</span>
+</body>
+</html>

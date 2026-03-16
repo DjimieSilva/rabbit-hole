@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="404: not the page. 404: not the path. 404: not you. keep walking.">
+  <title>404 — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #080810;
+      color: #c8a97e;
+      font-family: 'Courier New', monospace;
+      height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+    }
+
+    /* Glitch 404 */
+    .glitch {
+      font-size: clamp(5rem, 25vw, 9rem);
+      font-weight: 900;
+      color: #c8a97e;
+      position: relative;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      animation: glitch-base 3s infinite;
+    }
+
+    .glitch::before, .glitch::after {
+      content: '404';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+    }
+    .glitch::before {
+      color: #7ea9c8;
+      animation: glitch-a 3s infinite;
+      clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+    }
+    .glitch::after {
+      color: #c84040;
+      animation: glitch-b 3s infinite;
+      clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+    }
+
+    @keyframes glitch-base {
+      0%, 90%, 100% { transform: none; }
+      92% { transform: skewX(3deg); }
+      94% { transform: skewX(-2deg); }
+      96% { transform: skewX(1deg); }
+    }
+    @keyframes glitch-a {
+      0%, 89%, 100% { transform: none; opacity: 0; }
+      90% { transform: translate(-4px, -2px); opacity: 0.8; }
+      92% { transform: translate(4px, 2px); opacity: 0.6; }
+      94% { transform: translate(-2px, 0); opacity: 0; }
+    }
+    @keyframes glitch-b {
+      0%, 88%, 100% { transform: none; opacity: 0; }
+      89% { transform: translate(4px, 3px); opacity: 0.7; }
+      91% { transform: translate(-3px, -1px); opacity: 0.5; }
+      93% { transform: none; opacity: 0; }
+    }
+
+    .sub {
+      margin-top: 1.5rem;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      color: rgba(200,169,126,0.5);
+      line-height: 1.8;
+    }
+    .sub span {
+      display: block;
+    }
+
+    .nav-back {
+      display: inline-block;
+      margin-top: 2.5rem;
+      padding: 0.75rem 2rem;
+      min-height: 44px;
+      font-size: 11px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(200,169,126,0.6);
+      text-decoration: none;
+      border: 1px solid rgba(200,169,126,0.2);
+      transition: all 0.3s;
+      display: flex; align-items: center;
+    }
+    .nav-back:active { border-color: rgba(200,169,126,0.6); color: #c8a97e; }
+  </style>
+  <!-- JIANG: 404: not the page. 404: not the path. 404: not you. keep walking. -->
+</head>
+<body>
+  <div class="container">
+    <div class="glitch" aria-label="404">404</div>
+    <div class="sub">
+      <span>PAGE NOT FOUND</span>
+      <span style="margin-top:0.5rem;opacity:0.6">but were you really looking for this page?</span>
+      <span style="margin-top:0.25rem;opacity:0.4;font-size:11px">the corridor continues elsewhere</span>
+    </div>
+    <a href="index.html" class="nav-back">← return to entrance</a>
+  </div>
+
+  <span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">you found a dead end. there are no dead ends. only turns you haven't taken yet.</span>
+</body>
+</html>

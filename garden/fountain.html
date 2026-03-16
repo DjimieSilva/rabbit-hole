@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: The fountain was here before I was. The water is always cold.">
+  <title>The Fountain — The Garden</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #080e18; color: #b8d8e8; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .section-header { margin-bottom: 2rem; }
+    .breadcrumb { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.2em; color: rgba(100,160,200,0.4); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.6rem; font-weight: normal; color: #78b8d8; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 12px; font-family: 'Courier New', monospace; color: rgba(100,160,200,0.4); letter-spacing: 0.2em; }
+
+    /* Fountain CSS drawing */
+    .fountain-visual {
+      margin: 2rem auto;
+      width: 200px;
+      position: relative;
+      text-align: center;
+    }
+    .fountain-basin {
+      width: 160px; height: 50px;
+      border-radius: 0 0 80px 80px;
+      border: 2px solid rgba(100,160,200,0.3);
+      border-top: none;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .fountain-water {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 30px;
+      background: rgba(74,130,180,0.25);
+      animation: ripple 3s ease-in-out infinite;
+    }
+    @keyframes ripple {
+      0%, 100% { height: 28px; opacity: 0.7; }
+      50% { height: 32px; opacity: 0.9; }
+    }
+    .fountain-stem {
+      width: 8px; height: 40px;
+      background: rgba(100,160,200,0.3);
+      margin: 0 auto;
+    }
+    .fountain-spout {
+      width: 24px; height: 8px;
+      background: rgba(100,160,200,0.3);
+      margin: 0 auto;
+      border-radius: 4px;
+    }
+    .fountain-drops {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 4px 0;
+      height: 20px;
+    }
+    .drop {
+      width: 3px; height: 8px;
+      background: rgba(100,180,220,0.5);
+      border-radius: 0 0 3px 3px;
+      animation: fall 1.5s ease-in infinite;
+    }
+    .drop:nth-child(2) { animation-delay: 0.5s; height: 6px; }
+    .drop:nth-child(3) { animation-delay: 1s; height: 10px; }
+    @keyframes fall {
+      0% { opacity: 0; transform: translateY(-4px); }
+      30% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(12px); }
+    }
+    .fountain-label { font-family: 'Courier New', monospace; font-size: 9px; color: rgba(100,160,200,0.4); letter-spacing: 0.2em; margin-top: 0.5rem; }
+
+    .water-record {
+      background: rgba(8,20,40,0.6);
+      border: 1px solid rgba(74,130,180,0.2);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .water-record h3 { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(100,160,200,0.5); letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+    .water-record p { font-size: 13px; color: rgba(184,216,232,0.65); margin-bottom: 0.75rem; }
+    .water-record p:last-child { margin-bottom: 0; }
+
+    .temperature-log {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: rgba(100,160,200,0.6);
+      margin: 1rem 0;
+      line-height: 2;
+    }
+    .temp-value { color: rgba(100,200,230,0.8); }
+    .temp-anomaly { color: rgba(74,130,200,0.9); }
+
+    .inscription {
+      background: rgba(0,0,0,0.4);
+      border: 1px dashed rgba(74,130,180,0.2);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+    }
+    .inscription h3 { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(100,160,200,0.5); letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+    .inscription .found-text { font-size: 15px; color: rgba(184,216,232,0.8); text-align: center; padding: 0.5rem; }
+    .inscription .translation { font-size: 11px; color: rgba(100,160,200,0.4); text-align: center; font-style: normal; font-family: 'Courier New', monospace; margin-top: 0.5rem; }
+
+    .nav { margin-top: 2rem; font-family: 'Courier New', monospace; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(74,130,180,0.6); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #78b8d8; }
+  </style>
+  <!-- JIANG: The land registry shows no fountain. I have a fountain. The water predates the pipes. It was flowing before I connected it to anything. -->
+</head>
+<body>
+<div class="page">
+  <div class="section-header">
+    <div class="breadcrumb">GARDEN / THE FOUNTAIN</div>
+    <h1>The Fountain</h1>
+    <div class="subtitle">Location: centre · Temperature: always cold · Origin: unknown</div>
+  </div>
+
+  <div class="fountain-visual" aria-label="Fountain illustration">
+    <div class="fountain-drops">
+      <div class="drop"></div>
+      <div class="drop"></div>
+      <div class="drop"></div>
+    </div>
+    <div class="fountain-spout"></div>
+    <div class="fountain-stem"></div>
+    <div class="fountain-basin">
+      <div class="fountain-water"></div>
+    </div>
+    <div class="fountain-label">central fountain · est. unknown</div>
+  </div>
+
+  <div class="water-record">
+    <h3>INITIAL NOTES — SPRING 2019</h3>
+    <p>When I moved in, the garden had a fountain. I assumed this was normal. I connected it to the water supply and it worked. I thought no more about it until autumn 2019, when the pipes froze and the water supply was cut off.</p>
+    <p>The fountain continued to flow.</p>
+    <p>I called the property agent. They said the previous owner had never mentioned a fountain. The land registry shows no record of its installation. Planning records for the property do not mention it. I hired a contractor to look at the plumbing. He said: "The fountain isn't connected to your pipes. It isn't connected to anything. I don't know where the water comes from." He refused to come back for a second visit.</p>
+  </div>
+
+  <div class="temperature-log">
+    WATER TEMPERATURE LOG (sample):<br>
+    2019-08-15 &nbsp;·&nbsp; air: <span class="temp-value">24°C</span> &nbsp;·&nbsp; fountain: <span class="temp-anomaly">7°C</span><br>
+    2019-12-01 &nbsp;·&nbsp; air: <span class="temp-value">3°C</span> &nbsp;·&nbsp; fountain: <span class="temp-anomaly">7°C</span><br>
+    2020-07-22 &nbsp;·&nbsp; air: <span class="temp-value">31°C</span> &nbsp;·&nbsp; fountain: <span class="temp-anomaly">7°C</span><br>
+    2021-01-09 &nbsp;·&nbsp; air: <span class="temp-value">-2°C</span> &nbsp;·&nbsp; fountain: <span class="temp-anomaly">7°C</span><br>
+    2021-11-30 &nbsp;·&nbsp; air: <span class="temp-value">8°C</span> &nbsp;·&nbsp; fountain: <span class="temp-anomaly">7°C</span><br>
+    2022-08-04 &nbsp;·&nbsp; air: <span class="temp-value">28°C</span> &nbsp;·&nbsp; fountain: <span class="temp-anomaly">7°C</span><br>
+    <span style="font-size:10px;color:rgba(100,160,200,0.3)">// n=47 measurements. temperature invariant. source unknown.</span>
+  </div>
+
+  <div class="inscription">
+    <h3>INSCRIPTION ON BASIN RIM</h3>
+    <p class="found-text">qui bene latuit bene vixit</p>
+    <p class="translation">// Latin: "one who has hidden well has lived well"<br>// or: "to hide well is to live well"<br>// source: Ovid, <em>Tristia</em> — but the carving style predates Ovid's rediscovery in this region<br>// I cannot date the inscription. I have tried.</p>
+  </div>
+
+  <div class="water-record">
+    <h3>NOTE — 2020-11-17</h3>
+    <p>I drank from the fountain today. I have been meaning not to do this, but it was a warm afternoon and I was gardening and I was thirsty. The water was, as always, cold. It tasted like water. But afterward I felt — this is not scientific language, I am aware — I felt as if I had been somewhere else for a moment. A long corridor. Very quiet. I was walking toward something I couldn't see. Then I was in the garden again, holding my hand under the fountain's stream.</p>
+    <p>I am going to stop drinking from the fountain.</p>
+    <p>I have not stopped.</p>
+  </div>
+
+  <nav class="nav">
+    <a href="west.html">← west side</a>
+    <a href="index.html">↑ garden</a>
+    <a href="greenhouse.html">greenhouse →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the fountain water comes from somewhere below the garden. below the garden there is a basement. the basement predates the house. something was placed in the basement to feed the fountain. Jiang has not been to the basement yet.</span>
+</body>
+</html>

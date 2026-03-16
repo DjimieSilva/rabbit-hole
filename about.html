@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the about page is a lie. everything here is constructed. even me.">
+  <title>About — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #0d0d15;
+      color: #d4c9b8;
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 17px;
+      line-height: 1.8;
+    }
+
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 5rem;
+      position: relative;
+    }
+
+    /* Rotated marginalia */
+    .marginalia {
+      position: absolute;
+      right: -1rem;
+      top: 8rem;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      color: rgba(200, 169, 126, 0.4);
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+      transform: rotate(180deg);
+      max-width: 14px;
+      line-height: 1.4;
+    }
+
+    header {
+      margin-bottom: 3rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(200,169,126,0.15);
+    }
+
+    .label {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(200,169,126,0.5);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: 1.8rem;
+      font-weight: normal;
+      color: #c8a97e;
+      letter-spacing: 0.05em;
+      line-height: 1.3;
+    }
+
+    .chinese {
+      font-size: 2rem;
+      color: rgba(200,169,126,0.3);
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    /* Profile block */
+    .profile {
+      background: rgba(200,169,126,0.04);
+      border-left: 2px solid rgba(200,169,126,0.2);
+      padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+      margin: 2rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 2;
+    }
+    .profile-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .profile-key { color: rgba(200,169,126,0.5); min-width: 120px; }
+    .profile-val { color: #d4c9b8; }
+    .redacted {
+      background: #3d2b1f;
+      color: #3d2b1f;
+      padding: 0 0.3em;
+      user-select: none;
+    }
+
+    /* Body text */
+    .body-text { margin: 2rem 0; }
+    .body-text p { margin-bottom: 1.5rem; }
+
+    del {
+      color: rgba(212,201,184,0.35);
+      text-decoration: line-through;
+    }
+
+    /* Pull quote */
+    .pullquote {
+      margin: 2.5rem 0;
+      padding: 1.5rem;
+      border-top: 1px solid rgba(200,169,126,0.2);
+      border-bottom: 1px solid rgba(200,169,126,0.2);
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(200,169,126,0.7);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Subtle inline link */
+    .ghost-link {
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,169,126,0.1);
+      transition: border-color 0.3s;
+    }
+    .ghost-link:active { border-color: rgba(200,169,126,0.5); }
+
+    /* Navigation */
+    .nav {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(200,169,126,0.1);
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+    .nav a {
+      color: rgba(200,169,126,0.45);
+      text-decoration: none;
+      padding: 0.5rem 0;
+      min-height: 44px;
+      display: flex; align-items: center;
+      letter-spacing: 0.1em;
+      transition: color 0.3s;
+    }
+    .nav a:active { color: rgba(200,169,126,0.9); }
+
+    /* Impossible date annotation */
+    .anomaly {
+      font-size: 11px;
+      color: rgba(180,80,60,0.7);
+      font-family: 'Courier New', monospace;
+      margin-left: 0.4em;
+    }
+  </style>
+  <!-- JIANG: the about page is a lie. everything here is constructed. even me. -->
+</head>
+<body>
+  <article class="page">
+
+    <div class="marginalia" aria-hidden="true">I know you're reading this. Keep going. — J.</div>
+
+    <header>
+      <p class="label">About the author</p>
+      <h1>
+        Prof. Chen Jiang
+        <span class="chinese" title="JIANG: my name means river at dawn. that is what i was.">江晨</span>
+      </h1>
+    </header>
+
+    <div class="profile">
+      <div class="profile-row"><span class="profile-key">Full Name</span><span class="profile-val">Chen Jiang (江晨)</span></div>
+      <div class="profile-row"><span class="profile-key">Born</span><span class="profile-val"><span class="redacted">DATE REDACTED</span></span></div>
+      <div class="profile-row"><span class="profile-key">Title</span><span class="profile-val">Prof. of Theoretical Semiotics &amp; Digital Archaeology</span></div>
+      <div class="profile-row"><span class="profile-key">Institution</span><span class="profile-val"><span class="redacted">REDACTED</span></span></div>
+      <div class="profile-row"><span class="profile-key">Speciality</span><span class="profile-val">Corridor Theory, Recursive Meaning Structures</span></div>
+      <div class="profile-row"><span class="profile-key">Status</span><span class="profile-val" style="color:#c44b1e">Missing (Case #J-2021-09)</span></div>
+    </div>
+
+    <!-- Timeline with impossible dates -->
+    <div class="body-text">
+      <p>
+        <strong style="color:#c8a97e">1991</strong><span class="anomaly">[?]</span>
+        &nbsp;— Began teaching at university level.
+        <span style="font-size:11px;opacity:0.35;font-family:monospace"> (note: subject born later than this date)</span>
+      </p>
+      <p>
+        <strong style="color:#c8a97e">2019</strong>
+        &nbsp;— Began construction of this site. At the time, described as "an experiment in non-linear meaning."
+      </p>
+      <p>
+        <strong style="color:#c8a97e">2021</strong>
+        &nbsp;— <span class="redacted">DATE OF DEPARTURE</span>. Case file opened.
+      </p>
+      <p>
+        <strong style="color:#c8a97e"><span class="redacted">REDACTED</span></strong>
+        &nbsp;— Will you find the <a href="cipher/index.html" class="ghost-link">recursion</a>?
+      </p>
+    </div>
+
+    <blockquote class="pullquote">
+      "All paths lead back. All paths lead forward.<br>These are the same path."
+    </blockquote>
+
+    <div class="body-text">
+      <p>
+        Jiang's work defied easy categorisation. <del>She began as a structuralist</del> — that was the cover, colleagues later said. What she was actually building, from the very beginning, was a proof. Not a mathematical proof, exactly. <del>More like a proof of concept</del>. More like a demonstration. More like a door.
+      </p>
+      <p>
+        She was known for long working hours, an unsettling memory for spatial details, and a habit of <del>walking the same routes repeatedly</del> testing corridors. She once told a graduate student: "A building is not the bricks. A building is the space inside the bricks. I study the space."
+      </p>
+      <p>
+        When she disappeared, her office was found in perfect order. Every paper filed. Every book shelved. As if she had been preparing to leave for a long time. The computer showed one open browser tab: this website.
+        The session had not been closed.
+      </p>
+      <p style="color:rgba(200,169,126,0.5);font-size:0.9rem;font-style:italic">
+        She is still here, in the only way that matters.
+      </p>
+    </div>
+
+    <nav class="nav">
+      <a href="index.html">← entrance</a>
+      <a href="library/index.html">library →</a>
+      <a href="observatory/index.html">observatory →</a>
+    </nav>
+
+  </article>
+
+  <!-- invisible selectable: she never really disappeared. she arrived. -->
+  <span style="position:fixed;bottom:0;right:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">she never really disappeared. she arrived. the corridor was the destination all along.</span>
+
+</body>
+</html>

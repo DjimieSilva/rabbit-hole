@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Level 5. The corridor remembers. It is not a corridor anymore.">
+  <title>Basement — Level 5</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #010104; color: #404858; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.9; min-height: 100vh; }
+    .page { max-width: 560px; margin: 0 auto; padding: 3rem 1.25rem 6rem; }
+
+    .level-tag { font-size: 9px; letter-spacing: 0.4em; color: #181c24; margin-bottom: 1rem; }
+    .corridor-view { margin: 1.5rem 0; width: 100%; }
+
+    h2 { font-size: 1rem; color: #303848; margin: 1.5rem 0 0.75rem; }
+    p { color: #303848; margin-bottom: 1rem; font-size: 13px; }
+
+    .jiang-voice { border-left: 2px solid #101418; padding-left: 0.75rem; margin: 1.25rem 0; font-style: italic; color: #222830; font-size: 12px; }
+
+    .memory-fragment {
+      margin: 0.75rem 0;
+      padding: 0.75rem;
+      background: rgba(5,8,18,0.6);
+      border: 1px solid #101418;
+    }
+    .memory-fragment .label { font-size: 9px; color: #181c24; letter-spacing: 0.2em; margin-bottom: 0.3rem; }
+    .memory-fragment .content { font-size: 12px; color: #262e3a; font-style: italic; }
+
+    .wall-message {
+      text-align: center;
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border: 1px solid #101418;
+    }
+    .wall-message .text { font-size: 16px; color: #303848; letter-spacing: 0.1em; }
+    .wall-message .attribution { font-size: 10px; color: #181c24; margin-top: 0.5rem; }
+
+    .observation { font-size: 11px; color: #181c24; margin: 0.5rem 0; }
+
+    .nav-forward { display: flex; margin: 2rem 0; padding: 0.85rem 1rem; text-decoration: none; color: #222830; border: 1px solid #101418; font-size: 11px; letter-spacing: 0.3em; min-height: 44px; align-items: center; justify-content: center; }
+    .nav-forward:active { border-color: #303848; color: #404858; }
+
+    .nav { margin-top: 2rem; font-size: 11px; display: flex; gap: 1rem; }
+    .nav a { color: #181c24; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #404858; }
+  </style>
+  <!-- JIANG: Level 5. The left passage did not end where I thought. It opened into — I want to use a precise word. It opened into a space that was not geometric. A space that remembers. I know this sounds wrong. I am using the word I have. It remembers me. It knows I was here before. I have not been here before. -->
+</head>
+<body>
+<div class="page">
+  <div class="level-tag">BASEMENT · LEVEL 5 · DEPTH: GEOMETRY UNRELIABLE</div>
+
+  <svg class="corridor-view" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-label="A space without clear walls, corridor dissolving">
+    <rect width="320" height="180" fill="#010104"/>
+    <!-- Dissolving geometry -->
+    <polygon points="0,180 320,180 190,110 130,110" fill="#040610" opacity="0.6"/>
+    <polygon points="0,0 320,0 190,70 130,70" fill="#02040c" opacity="0.6"/>
+    <polygon points="0,0 130,70 130,110 0,180" fill="#030810" opacity="0.4"/>
+    <polygon points="320,0 190,70 190,110 320,180" fill="#02060e" opacity="0.4"/>
+    <!-- Central space - no frame, just depth -->
+    <circle cx="160" cy="90" r="50" fill="#010104"/>
+    <circle cx="160" cy="90" r="35" fill="#010205" opacity="0.5"/>
+    <!-- Floating script fragments -->
+    <text x="50" y="55" fill="#0c1018" font-size="7" opacity="0.6" transform="rotate(-5,50,55)">you were here before</text>
+    <text x="180" y="130" fill="#0c1018" font-size="7" opacity="0.4" transform="rotate(3,180,130)">you will be here again</text>
+    <text x="90" y="105" fill="#0c1018" font-size="6" opacity="0.3">the corridor knows your name</text>
+    <text x="140" y="45" fill="#0a0e14" font-size="6" opacity="0.5">JIANG · 江 · JIANG</text>
+    <!-- Light centre - very faint -->
+    <radialGradient id="deep5" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#181e2c" stop-opacity="0.6"/>
+      <stop offset="60%" stop-color="#08101c" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#010104" stop-opacity="0"/>
+    </radialGradient>
+    <circle cx="160" cy="90" r="60" fill="url(#deep5)"/>
+  </svg>
+
+  <h2>The space remembers.</h2>
+
+  <p>I am using this word carefully. The space — I cannot call it a corridor anymore — the space has a quality I can only describe as memory. Not my memory. The memory of the space itself. As if everything that has ever happened in it has left an impression, and the impression is visible to me now, very faintly, like breath on cold glass.</p>
+
+  <div class="memory-fragment">
+    <div class="label">FRAGMENT · TYPE: SPATIAL ECHO</div>
+    <div class="content">"A woman in a grey coat stands at the junction. She is writing in a small notebook. She does not look up. After a while she folds the notebook and continues deeper. Her footsteps make no sound."</div>
+  </div>
+
+  <div class="memory-fragment">
+    <div class="label">FRAGMENT · TYPE: EARLIER PRESENCE</div>
+    <div class="content">"A man, older, holds a lantern. The lantern uses a flame. He turns slowly, looking at the walls. He reaches out and traces one of the characters with his finger. He says something. There is no sound. He turns and walks back toward the surface."</div>
+  </div>
+
+  <div class="memory-fragment">
+    <div class="label">FRAGMENT · TYPE: UNIDENTIFIED</div>
+    <div class="content">"There is no person. There is only the corridor. It is doing something. I cannot describe what it is doing. It is — the word that comes to mind is 'waiting.' The corridor is waiting. It has been waiting for a very long time."</div>
+  </div>
+
+  <div class="jiang-voice">
+    "I saw myself. A fragment, or an echo, or something I cannot name — a version of me standing very still in the centre of this space, looking at something I could not see. Looking toward the deeper levels. The version of me was not afraid. This is the most significant thing I have observed. She was not afraid at all." — C. Jiang
+  </div>
+
+  <div class="wall-message">
+    <div class="text">YOU WERE ALWAYS GOING TO COME HERE.</div>
+    <div class="attribution">— written on the wall. I did not write this. The handwriting is mine.</div>
+  </div>
+
+  <div class="observation">// Time elapsed: my watch now shows 14:29. I entered at 14:30. The watch is going backward.</div>
+  <div class="observation">// Temperature: I cannot determine. My thermometer reads 4°C. I am not cold.</div>
+
+  <a href="06.html" class="nav-forward">CONTINUE DEEPER →</a>
+
+  <nav class="nav">
+    <a href="04.html">← junction</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the fragments are real memories of real people who were here. the woman in the grey coat is Eleanor Whitmore, 1947. the man with the lantern is someone from much earlier. the unidentified fragment is the corridor's own memory. it is aware that it is being perceived.</span>
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the pages are not missing. they are somewhere else. select everything to find one.">
+  <title>Missing Pages — The Library</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #e8e0d0; color: #3a2a1a; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; }
+    .page { max-width: 640px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .running-header { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a7560; text-align: center; padding: 0.75rem 0; border-bottom: 1px solid #b8a890; margin-bottom: 2rem; }
+    h1 { font-size: 1.3rem; font-weight: normal; text-align: center; margin-bottom: 0.25rem; }
+    .intro { text-align: center; font-size: 13px; color: #8a7560; font-style: italic; margin-bottom: 2rem; }
+
+    /* Torn page fragments */
+    .torn-fragment {
+      background: #f2ece0;
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      position: relative;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    /* Ragged top edge */
+    .torn-fragment::before {
+      content: '';
+      position: absolute;
+      top: -12px; left: 0; right: 0;
+      height: 12px;
+      background: #e8e0d0;
+      clip-path: polygon(0% 100%, 2% 20%, 5% 80%, 9% 10%, 13% 70%, 17% 30%, 21% 90%, 26% 15%, 30% 65%, 35% 40%, 39% 85%, 44% 20%, 48% 75%, 53% 35%, 57% 80%, 62% 25%, 67% 70%, 71% 40%, 75% 90%, 80% 20%, 84% 65%, 88% 30%, 93% 75%, 97% 45%, 100% 80%, 100% 100%);
+    }
+    /* Ragged bottom edge */
+    .torn-fragment::after {
+      content: '';
+      position: absolute;
+      bottom: -12px; left: 0; right: 0;
+      height: 12px;
+      background: #e8e0d0;
+      clip-path: polygon(0% 0%, 3% 70%, 7% 20%, 12% 80%, 16% 30%, 21% 60%, 25% 10%, 30% 55%, 34% 25%, 39% 70%, 43% 15%, 47% 65%, 52% 30%, 56% 75%, 61% 20%, 65% 80%, 70% 35%, 74% 60%, 79% 20%, 83% 70%, 87% 30%, 92% 65%, 96% 25%, 100% 55%, 100% 0%);
+    }
+
+    .fragment-num {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: #8b0000;
+      margin-bottom: 0.5rem;
+    }
+
+    .fragment-text {
+      font-size: 14px;
+      color: #3a2a1a;
+      line-height: 1.7;
+    }
+
+    /* Text that starts/ends abruptly */
+    .trail-start::before { content: '...'; color: #8a7560; }
+    .trail-end::after { content: '...'; color: #8a7560; }
+
+    /* The secret full text on one page */
+    .secret-full {
+      position: absolute;
+      inset: 0;
+      padding: 1.25rem;
+      color: transparent;
+      user-select: text;
+      font-size: 13px;
+      line-height: 1.7;
+      z-index: 10;
+    }
+
+    .nav { margin-top: 3rem; font-family: 'Courier New', monospace; font-size: 11px; }
+    .nav a { color: #8a7560; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+  </style>
+  <!-- JIANG: the pages are not missing. they are waiting. select all text on any page to find what is hidden. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">Missing Pages — Jiang Collection</div>
+  <h1>Missing Pages</h1>
+  <p class="intro">The following pages were removed from various volumes in the collection.<br>Only the edges of the text remain.</p>
+
+  <div class="torn-fragment">
+    <div class="fragment-num">FRAGMENT 001 — from: THE RECURSION PROBLEM, Ch. 9</div>
+    <div class="fragment-text">
+      <span class="trail-start">therefore the recursion must be understood not as a property of the system but as a property of the observer. The corridor does not repeat. The observer</span> <span class="trail-end">returns</span>
+    </div>
+    <div class="secret-full" title="JIANG: select this text to read it">therefore the recursion must be understood not as a property of the system but as a property of the observer. The corridor does not repeat. The observer returns — and it is the returning that creates the appearance of repetition. The corridor was the same. You were different. You are always different. This is the recursion: the path unchanged, the walker transformed, the meaning born in the difference between the two traversals.</div>
+  </div>
+
+  <div class="torn-fragment">
+    <div class="fragment-num">FRAGMENT 002 — from: FIELD NOTES FROM NOWHERE, Entry 23</div>
+    <div class="fragment-text">
+      <span class="trail-start">she looked directly at it and</span> <span class="trail-end">could not describe what she saw. The closest approximation: a</span>
+    </div>
+  </div>
+
+  <div class="torn-fragment">
+    <div class="fragment-num">FRAGMENT 003 — from: PERSONAL NOTES, undated</div>
+    <div class="fragment-text">
+      <span class="trail-start">M. was right all along. We should have</span> <span class="trail-end">gone together. I understand that now. The corridor is not something you enter alone. You enter alone, yes, but you are not</span>
+    </div>
+  </div>
+
+  <div class="torn-fragment">
+    <div class="fragment-num">FRAGMENT 004 — from: THE RECURSION PROBLEM, Appendix C</div>
+    <div class="fragment-text">
+      <span class="trail-start">the final room contains</span> <span class="trail-end">not what you expect. what you expect is an answer. what you find is the question, but finally understood. these are</span>
+    </div>
+  </div>
+
+  <div class="torn-fragment">
+    <div class="fragment-num">FRAGMENT 005 — from: CORRESPONDENCE, unsent</div>
+    <div class="fragment-text">
+      <span class="trail-start">if you find this,</span> <span class="trail-end">know that I left it deliberately. I tore the pages out myself. I didn't want you to read the argument before you walked it. The walk is</span>
+    </div>
+  </div>
+
+  <div class="torn-fragment">
+    <div class="fragment-num">FRAGMENT 006 — from: SIGNS WITHOUT REFERENTS, Ch. 7</div>
+    <div class="fragment-text">
+      <span class="trail-start">and at the centre of every recursion is not an answer but a</span> <span class="trail-end">presence. not a thing but a recognition. not knowledge but the experience of being known. the corridor does not tell you who you are. it</span>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">← Library</a>
+  </nav>
+</div>
+</body>
+</html>

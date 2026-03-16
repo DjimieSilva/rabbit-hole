@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: you have entered the corridor. keep walking.">
+  <title>Corridor 1 — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #1c1c1c;
+      color: #d4d4d4;
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      height: 100%; overflow: hidden;
+    }
+
+    .scene {
+      width: 100%; height: 100vh;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* 3D corridor using perspective */
+    .corridor-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 600px;
+    }
+    .corridor {
+      width: 280px;
+      height: 400px;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    /* Floor */
+    .floor {
+      position: absolute;
+      bottom: 0; left: -40%; right: -40%;
+      height: 50%;
+      background: linear-gradient(to bottom, #2a2a2a 0%, #1a1a1a 100%);
+      transform: rotateX(60deg);
+      transform-origin: bottom center;
+    }
+
+    /* Ceiling */
+    .ceiling {
+      position: absolute;
+      top: 0; left: -40%; right: -40%;
+      height: 50%;
+      background: linear-gradient(to top, #252525 0%, #1c1c1c 100%);
+      transform: rotateX(-60deg);
+      transform-origin: top center;
+    }
+
+    /* Corridor walls as converging lines */
+    .corridor-lines {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .corridor-lines svg {
+      position: absolute;
+      inset: 0;
+      width: 100%; height: 100%;
+    }
+
+    /* Door at end */
+    .end-door {
+      position: absolute;
+      bottom: 35%; left: 50%;
+      transform: translateX(-50%);
+      width: 30px; height: 50px;
+      background: #2a2020;
+      border: 1px solid #4a3a3a;
+      z-index: 5;
+    }
+    .end-door::after {
+      content: '';
+      position: absolute;
+      right: 5px; top: 50%;
+      width: 4px; height: 4px;
+      border-radius: 50%;
+      background: #6a4a4a;
+    }
+
+    /* Wall marker */
+    .wall-marker {
+      position: absolute;
+      top: 45%;
+      left: 25%;
+      font-size: 14px;
+      color: rgba(212,212,212,0.3);
+      font-family: 'Courier New', monospace;
+      letter-spacing: 0.2em;
+    }
+
+    /* Overlay info */
+    .overlay {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      pointer-events: none;
+    }
+    .corridor-num {
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: rgba(212,212,212,0.3);
+      margin-bottom: 1rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Navigation */
+    .nav {
+      position: fixed;
+      bottom: 2rem;
+      left: 0; right: 0;
+      display: flex;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 20;
+    }
+    .nav a {
+      color: rgba(212,212,212,0.35);
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      padding: 0.75rem 1rem;
+      min-height: 44px;
+      display: flex; align-items: center;
+      transition: color 0.3s;
+    }
+    .nav a:active { color: rgba(212,212,212,0.9); }
+
+    .scuff {
+      position: absolute;
+      width: 30px; height: 4px;
+      background: rgba(100,90,80,0.2);
+      border-radius: 2px;
+      bottom: 37%;
+      left: 47%;
+      transform: rotate(-8deg);
+    }
+  </style>
+  <!-- JIANG: you have entered the corridor. corridor/01 is indistinguishable from corridor/08. that is the point. -->
+</head>
+<body>
+<div class="scene">
+
+  <div class="corridor-wrap">
+    <!-- SVG corridor perspective lines -->
+    <svg viewBox="0 0 375 600" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%">
+      <!-- Left wall top edge -->
+      <line x1="0" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <!-- Right wall top edge -->
+      <line x1="375" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <!-- Left wall bottom edge -->
+      <line x1="0" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <!-- Right wall bottom edge -->
+      <line x1="375" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <!-- Left wall -->
+      <polygon points="0,0 187,240 0,600" fill="#222222"/>
+      <!-- Right wall -->
+      <polygon points="375,0 187,240 375,600" fill="#232323"/>
+      <!-- Ceiling -->
+      <polygon points="0,0 375,0 187,240" fill="#202020"/>
+      <!-- Floor -->
+      <polygon points="0,600 375,600 187,240" fill="#1e1e1e"/>
+
+      <!-- Corridor depth lines - ceiling -->
+      <line x1="80" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.6"/>
+      <line x1="160" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.4"/>
+      <line x1="240" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.4"/>
+      <line x1="295" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.6"/>
+
+      <!-- Floor lines -->
+      <line x1="80" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.5"/>
+      <line x1="160" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.3"/>
+      <line x1="240" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.3"/>
+      <line x1="295" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.5"/>
+
+      <!-- Wall number "1" -->
+      <text x="55" y="300" fill="rgba(212,212,212,0.15)" font-family="Courier New" font-size="18" letter-spacing="2">1</text>
+
+      <!-- End door -->
+      <rect x="175" y="218" width="24" height="40" fill="#252020" stroke="#3a2a2a" stroke-width="0.5"/>
+      <circle cx="196" cy="239" r="1.5" fill="#4a3a3a"/>
+
+      <!-- Floor scuff -->
+      <ellipse cx="195" cy="380" rx="12" ry="3" fill="rgba(120,100,80,0.12)" transform="rotate(-5 195 380)"/>
+    </svg>
+  </div>
+
+  <div class="overlay">
+    <div class="corridor-num">CORRIDOR &nbsp;·&nbsp; 01 / 08</div>
+  </div>
+
+</div>
+
+<nav class="nav">
+  <a href="../library/index.html">← back</a>
+  <a href="02.html">forward →</a>
+</nav>
+
+<span style="position:fixed;bottom:0;left:50%;font-size:1px;color:transparent;user-select:text;pointer-events:none">corridor 01. look at the walls. look carefully. something changes with each step.</span>
+
+</body>
+</html>

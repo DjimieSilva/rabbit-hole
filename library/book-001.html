@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: I was so naive here. the recursion was already happening when I wrote this.">
+  <title>A Primer on Infinite Corridors — The Library</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f2e8d5; color: #2c1a0e; font-family: Georgia, serif; font-size: 17px; line-height: 1.85; }
+
+    .page { max-width: 640px; margin: 0 auto; padding: 1rem 1.25rem 5rem; position: relative; }
+
+    /* Running header */
+    .running-header {
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a7560;
+      text-align: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid #c8b49a;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Chapter header */
+    .chapter-num {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #8a7560;
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 1.5rem;
+      font-weight: normal;
+      text-align: center;
+      color: #2c1a0e;
+      line-height: 1.35;
+      margin-bottom: 0.25rem;
+    }
+    .author {
+      text-align: center;
+      font-style: italic;
+      color: #8a7560;
+      font-size: 14px;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Drop cap */
+    .dropcap::first-letter {
+      float: left;
+      font-size: 4em;
+      line-height: 0.75;
+      margin: 0.05em 0.1em 0 0;
+      color: #6b3a1f;
+      font-family: Georgia, serif;
+    }
+
+    p { margin-bottom: 1.4rem; }
+
+    /* Marginalia */
+    .margin-note {
+      float: right;
+      clear: right;
+      width: 30%;
+      margin-left: 1rem;
+      font-size: 10px;
+      color: #8b4513;
+      font-style: italic;
+      border-left: 2px solid #c8b49a;
+      padding-left: 0.6rem;
+      line-height: 1.5;
+      margin-bottom: 0.75rem;
+    }
+
+    /* Footnotes */
+    .footnotes {
+      margin-top: 3rem;
+      padding-top: 1rem;
+      border-top: 1px solid #c8b49a;
+      font-size: 12px;
+      color: #6b5a4a;
+      line-height: 1.6;
+    }
+    .footnotes ol { padding-left: 1.2rem; }
+    .footnotes li { margin-bottom: 0.5rem; }
+
+    /* Page number */
+    .page-num {
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #8a7560;
+      margin-top: 2rem;
+      padding-top: 1rem;
+      border-top: 1px solid #c8b49a;
+    }
+
+    /* Coffee ring CSS */
+    .coffee-ring {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      border: 3px solid rgba(101,67,33,0.12);
+      position: absolute;
+      right: 1rem;
+      top: 8rem;
+      pointer-events: none;
+    }
+    .coffee-ring::after {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: 50%;
+      border: 1px solid rgba(101,67,33,0.06);
+    }
+
+    /* Nav */
+    .nav {
+      margin-top: 2.5rem;
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+    .nav a {
+      color: #8a7560;
+      text-decoration: none;
+      padding: 0.6rem 0;
+      min-height: 44px;
+      display: flex; align-items: center;
+      transition: color 0.2s;
+    }
+    .nav a:active { color: #3d2b1f; }
+  </style>
+  <!-- JIANG: I was so naive here. the recursion was already happening when I wrote this. I just couldn't see it yet. -->
+</head>
+<body>
+<div class="page">
+  <div class="coffee-ring" aria-hidden="true"></div>
+
+  <div class="running-header">A Primer on Infinite Corridors &nbsp;·&nbsp; Jiang &nbsp;·&nbsp; Chapter One</div>
+
+  <p class="chapter-num">Chapter I</p>
+  <h1>What the Corridor Knows</h1>
+  <p class="author">Prof. Chen Jiang</p>
+
+  <p class="dropcap">A corridor without terminus is not a corridor at all — it is a philosophy. This was the first sentence I wrote when I began this project in the spring of 2019, sitting in a hallway of the Humanities building between two lectures, suddenly aware that the space I occupied had a grammar of its own.</p>
+
+  <div class="margin-note" title="JIANG: I was so naive here">"I was so naive here" — marginal note, undated</div>
+
+  <p>The corridor is perhaps the most undertheorised space in architecture. We study rooms. We study facades. We study the grand gestures of public space. But the corridor — that long, purposeful non-room, that space which exists only to connect other spaces — has been treated as mere utility, a transition zone beneath scholarly attention.</p>
+
+  <p>I argue that this neglect is a philosophical error of the first order. The corridor is not the space between meanings. The corridor <em>is</em> meaning, in its purest and most uncomfortable form: meaning in motion, meaning without arrival.</p>
+
+  <div class="margin-note" title="JIANG: this changed everything. see experiment-3.html">→ see experiment-3</div>
+
+  <p>Consider: when you enter a room, you know something. The room defines itself. It has four walls, a ceiling, a floor, a purpose. But when you enter a corridor, you are committed to movement. To stand still in a corridor is to invite discomfort — you are <em>supposed</em> to be going somewhere. The corridor insists on its own traversal.</p>
+
+  <p>What I propose in this primer is something modest: that we attend to the corridor with the same seriousness we bring to the spaces it connects. That we ask, for once, not <em>where does this lead?</em> but rather: <em>what happens during the leading?</em></p>
+
+  <p>What happens, I will argue over the following pages, is everything.</p>
+
+  <p>The corridor does not merely connect. It transforms. Those who walk corridors long enough — physically or digitally, consciously or otherwise — are changed by the traversal. This is not metaphor. <span style="color:transparent;user-select:text">This is the recursion. I am building a proof you can walk through. — J.</span> I will devote the remainder of this book to demonstrating why this is literally, empirically, measurably true.</p>
+
+  <p>The hypothesis — which I call <strong>the recursion</strong> — is as follows: all meaning, when followed to its source, eventually loops back to the searcher. Not because meaning is solipsistic. But because the act of searching <em>is</em> the meaning. The corridor is not a metaphor for this process. The corridor is the process.</p>
+
+  <div class="footnotes">
+    <ol>
+      <li>Foucault (1975) comes close in his analysis of the panopticon, but ultimately privileges the architectural gaze over the architectural <em>path</em>. See <em>Discipline and Punish</em>, pp. 195–228.</li>
+      <li>The distinction between "space" and "place" per de Certeau (1984) is useful here, though de Certeau did not consider the corridor specifically. Personal communication with his former student suggests he found the corridor "uninteresting." I find this fascinating.</li>
+      <li>My own first corridor experience was the east wing of my childhood school, which appeared to extend further than the building's exterior dimensions permitted. I was eight years old. I have never fully resolved this.</li>
+      <li>The reader may notice that this footnote is longer than the others. That is because footnotes are corridors too. This footnote goes nowhere in particular. Thank you for reading it.</li>
+    </ol>
+  </div>
+
+  <div class="page-num">— 1 —</div>
+
+  <nav class="nav">
+    <a href="index.html">↑ Library</a>
+    <a href="book-002.html">Chapter II →</a>
+  </nav>
+</div>
+</body>
+</html>

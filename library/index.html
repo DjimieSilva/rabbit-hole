@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the librarian has not been seen. the books remain.">
+  <title>The Library — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #f5e6c8;
+      color: #3d2b1f;
+      font-family: Georgia, serif;
+      font-size: 16px;
+      line-height: 1.7;
+    }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    header {
+      text-align: center;
+      padding: 2rem 0 1.5rem;
+      border-bottom: 2px solid #8a7560;
+      margin-bottom: 2rem;
+    }
+    .stamp {
+      display: inline-block;
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.35em;
+      color: #8b0000;
+      border: 2px solid #8b0000;
+      padding: 0.25em 0.75em;
+      transform: rotate(-1.5deg);
+      margin-bottom: 0.75rem;
+    }
+    h1 {
+      font-size: 1.6rem;
+      font-weight: normal;
+      letter-spacing: 0.05em;
+      color: #3d2b1f;
+    }
+    .subtitle {
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #8a7560;
+      letter-spacing: 0.15em;
+      margin-top: 0.4rem;
+    }
+
+    /* Notice */
+    .notice {
+      background: #ede0c4;
+      border-left: 3px solid #8a7560;
+      padding: 0.9rem 1rem;
+      font-size: 14px;
+      color: #5a4030;
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    /* Sticky note */
+    .sticky {
+      background: #f5e642;
+      padding: 1rem;
+      transform: rotate(1deg);
+      box-shadow: 2px 3px 8px rgba(0,0,0,0.15);
+      font-size: 13px;
+      line-height: 1.5;
+      color: #2a1a08;
+      margin-bottom: 2rem;
+      font-family: 'Courier New', monospace;
+    }
+
+    /* Book spines */
+    .shelves { margin: 2rem 0; }
+    .shelf-label {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #8a7560;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+      margin-top: 1.75rem;
+      border-bottom: 1px solid rgba(138,117,96,0.3);
+      padding-bottom: 0.3rem;
+    }
+    .books {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .book {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      align-items: center;
+      text-decoration: none;
+      padding: 1rem 0.4rem 0.5rem;
+      min-height: 100px;
+      border-radius: 2px 4px 4px 2px;
+      border-left: 4px solid rgba(0,0,0,0.15);
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+      text-align: center;
+    }
+    .book:active { transform: translateY(-4px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+    .book-number {
+      font-family: 'Courier New', monospace;
+      font-size: 8px;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.3rem;
+    }
+    .book-title {
+      font-size: 9px;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.3;
+      font-weight: bold;
+      letter-spacing: 0.03em;
+    }
+
+    /* Special section links */
+    .special-links { margin-top: 1.5rem; }
+    .special-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.85rem 1rem;
+      min-height: 52px;
+      margin-bottom: 0.5rem;
+      text-decoration: none;
+      border: 1px solid rgba(138,117,96,0.3);
+      color: #5a4030;
+      font-size: 13px;
+      font-family: 'Courier New', monospace;
+      transition: background 0.2s;
+    }
+    .special-link:active { background: rgba(138,117,96,0.1); }
+    .special-link.restricted { border-color: #8b0000; color: #8b0000; }
+
+    /* Nav */
+    .nav {
+      margin-top: 3rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(138,117,96,0.3);
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+    }
+    .nav a { color: #8a7560; text-decoration: none; padding: 0.4rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+  </style>
+  <!-- JIANG: the librarian has not been seen. the books remain. some pages are missing. -->
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="stamp">⬛ JIANG MEMORIAL LIBRARY</div>
+    <h1>The Library</h1>
+    <p class="subtitle">Est. 2019 &nbsp;·&nbsp; Collection of Prof. Chen Jiang</p>
+  </header>
+
+  <div class="notice">
+    The librarian has not been seen since [date redacted]. The collection remains open. Some volumes have been removed. We do not know by whom.
+  </div>
+
+  <div class="sticky">
+    "If anyone reads this: the results in EXP-4 through EXP-6 cannot be explained by conventional theory. I know what this means. — J."
+  </div>
+
+  <div class="shelves">
+    <p class="shelf-label">Jiang's Published Works</p>
+    <div class="books">
+      <a href="book-001.html" class="book" style="background:#2a6655" title="A Primer on Infinite Corridors">
+        <span class="book-number">001</span>
+        <span class="book-title">A Primer on Infinite Corridors</span>
+      </a>
+      <a href="book-002.html" class="book" style="background:#6b2d2d" title="Signs Without Referents">
+        <span class="book-number">002</span>
+        <span class="book-title">Signs Without Referents</span>
+      </a>
+      <a href="book-003.html" class="book" style="background:#1a2d4f" title="The Recursion Problem">
+        <span class="book-number">003</span>
+        <span class="book-title">The Recursion Problem</span>
+      </a>
+      <a href="book-004.html" class="book" style="background:#3d4a1e" title="Field Notes from Nowhere">
+        <span class="book-number">004</span>
+        <span class="book-title">Field Notes from Nowhere</span>
+      </a>
+      <a href="book-005.html" class="book" style="background:#7a5e1a" title="Dictionary of Vanishing Words">
+        <span class="book-number">005</span>
+        <span class="book-title">Dictionary of Vanishing Words</span>
+      </a>
+      <a href="book-006.html" class="book" style="background:#3d4050" title="Correspondence with M.">
+        <span class="book-number">006</span>
+        <span class="book-title">Correspondence with M.</span>
+      </a>
+      <a href="book-007.html" class="book" style="background:#1a1a1a" title="The Last Index">
+        <span class="book-number">007</span>
+        <span class="book-title">The Last Index</span>
+      </a>
+    </div>
+
+    <p class="shelf-label">Special Collections</p>
+    <div class="special-links">
+      <a href="restricted.html" class="special-link restricted">🔒 RESTRICTED SECTION — Authorized Access Only</a>
+      <a href="missing-pages.html" class="special-link">⬜ MISSING PAGES — Documents with removed content</a>
+      <a href="catalog.html" class="special-link">📋 LIBRARY CATALOG — Full inventory (partial)</a>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="../index.html">← entrance</a>
+    &nbsp;&nbsp;&nbsp;
+    <a href="../archive/index.html" style="opacity:0.4;font-size:11px">archive →</a>
+  </nav>
+</div>
+<!-- hidden link: white text on white bg to archive -->
+<a href="../archive/index.html" style="color:#f5e6c8;font-size:1px;opacity:0.01;pointer-events:none;position:fixed;bottom:1px;right:1px" tabindex="-1" aria-hidden="true">archive</a>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the restricted section password begins with M. her mother's name began with M.</span>
+</body>
+</html>

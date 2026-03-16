@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The star map. Most stars are where they should be. Most.">
+  <title>Star Map — Observatory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #010208; color: #7888a8; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .breadcrumb { font-size: 9px; letter-spacing: 0.3em; color: rgba(100,120,180,0.3); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.2rem; color: #6888a8; margin-bottom: 0.25rem; font-weight: normal; }
+    .subtitle { font-size: 10px; color: rgba(100,120,180,0.3); letter-spacing: 0.2em; margin-bottom: 2rem; }
+
+    /* Star map SVG */
+    .star-map-container { margin: 1.5rem 0; background: #000306; border: 1px solid rgba(80,100,160,0.15); padding: 0.5rem; }
+    .star-map-label { font-size: 9px; letter-spacing: 0.3em; color: rgba(80,100,160,0.3); margin-bottom: 0.3rem; padding: 0 0.5rem; }
+
+    .legend { margin: 1rem 0; display: flex; gap: 1.5rem; font-size: 10px; color: rgba(100,120,180,0.5); flex-wrap: wrap; }
+    .legend-item { display: flex; align-items: center; gap: 0.4rem; }
+    .legend-dot { width: 8px; height: 8px; border-radius: 50%; }
+
+    .anomaly-list { margin: 1.5rem 0; }
+    .anomaly-entry {
+      border-bottom: 1px solid rgba(80,100,160,0.08);
+      padding: 0.75rem 0;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem;
+    }
+    .anomaly-entry:last-child { border-bottom: none; }
+    .anom-id { font-size: 9px; color: rgba(200,100,100,0.5); letter-spacing: 0.2em; white-space: nowrap; }
+    .anom-desc { font-size: 12px; color: rgba(120,136,168,0.7); line-height: 1.6; }
+    .anom-coords { font-size: 10px; color: rgba(100,120,180,0.4); margin-top: 0.2rem; }
+
+    .note { font-size: 12px; color: rgba(100,120,180,0.5); margin: 1.5rem 0; font-style: italic; border-left: 1px solid rgba(80,100,160,0.15); padding-left: 0.75rem; }
+
+    .nav { margin-top: 2rem; font-size: 11px; display: flex; gap: 1rem; }
+    .nav a { color: rgba(80,100,160,0.4); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #7888a8; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="breadcrumb">OBSERVATORY / STAR MAP</div>
+  <h1>Jiang Star Chart — Anomalies Edition</h1>
+  <div class="subtitle">Compiled 2020-09 through 2022-02 · 847 observation sessions · 23 anomalies logged</div>
+
+  <div class="star-map-container">
+    <div class="star-map-label">SKY SURVEY · ANNOTATED · SCALE 1:1×10⁹</div>
+    <svg viewBox="0 0 340 200" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block" aria-label="Star chart with anomalies marked in red">
+      <rect width="340" height="200" fill="#000306"/>
+      <!-- Grid lines very faint -->
+      <line x1="0" y1="100" x2="340" y2="100" stroke="#0a0c14" stroke-width="0.5"/>
+      <line x1="170" y1="0" x2="170" y2="200" stroke="#0a0c14" stroke-width="0.5"/>
+      <circle cx="170" cy="100" r="60" fill="none" stroke="#0a0c14" stroke-width="0.5"/>
+      <circle cx="170" cy="100" r="90" fill="none" stroke="#080a12" stroke-width="0.5"/>
+      <!-- Normal stars -->
+      <circle cx="60" cy="40" r="1.5" fill="white" opacity="0.7"/>
+      <circle cx="90" cy="25" r="1" fill="white" opacity="0.5"/>
+      <circle cx="115" cy="55" r="2" fill="white" opacity="0.8"/>
+      <circle cx="80" cy="80" r="1" fill="white" opacity="0.4"/>
+      <circle cx="200" cy="30" r="1.5" fill="white" opacity="0.6"/>
+      <circle cx="250" cy="60" r="1" fill="white" opacity="0.5"/>
+      <circle cx="280" cy="40" r="2" fill="white" opacity="0.7"/>
+      <circle cx="300" cy="80" r="1" fill="white" opacity="0.4"/>
+      <circle cx="30" cy="130" r="1.5" fill="white" opacity="0.6"/>
+      <circle cx="70" cy="155" r="1" fill="white" opacity="0.4"/>
+      <circle cx="130" cy="140" r="2" fill="white" opacity="0.7"/>
+      <circle cx="220" cy="145" r="1.5" fill="white" opacity="0.5"/>
+      <circle cx="260" cy="160" r="1" fill="white" opacity="0.4"/>
+      <circle cx="310" cy="135" r="2" fill="white" opacity="0.6"/>
+      <circle cx="155" cy="75" r="1.5" fill="white" opacity="0.8"/>
+      <circle cx="185" cy="115" r="1" fill="white" opacity="0.5"/>
+      <circle cx="145" cy="125" r="1.5" fill="white" opacity="0.6"/>
+      <circle cx="195" cy="85" r="1" fill="white" opacity="0.4"/>
+      <!-- Anomalous stars — red ring -->
+      <circle cx="105" cy="100" r="2" fill="white" opacity="0.8"/>
+      <circle cx="105" cy="100" r="5" fill="none" stroke="rgba(200,80,80,0.5)" stroke-width="0.5"/>
+      <circle cx="170" cy="55" r="1.5" fill="white" opacity="0.7"/>
+      <circle cx="170" cy="55" r="5" fill="none" stroke="rgba(200,80,80,0.5)" stroke-width="0.5"/>
+      <circle cx="235" cy="100" r="2" fill="white" opacity="0.8"/>
+      <circle cx="235" cy="100" r="5" fill="none" stroke="rgba(200,80,80,0.5)" stroke-width="0.5"/>
+      <circle cx="170" cy="145" r="1.5" fill="white" opacity="0.7"/>
+      <circle cx="170" cy="145" r="5" fill="none" stroke="rgba(200,80,80,0.5)" stroke-width="0.5"/>
+      <circle cx="138" cy="78" r="1" fill="white" opacity="0.6"/>
+      <circle cx="138" cy="78" r="4" fill="none" stroke="rgba(200,80,80,0.4)" stroke-width="0.5"/>
+      <circle cx="202" cy="122" r="1" fill="white" opacity="0.6"/>
+      <circle cx="202" cy="122" r="4" fill="none" stroke="rgba(200,80,80,0.4)" stroke-width="0.5"/>
+      <!-- Connection lines between anomalous stars - very faint -->
+      <line x1="105" y1="100" x2="170" y2="55" stroke="rgba(200,80,80,0.1)" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <line x1="170" y1="55" x2="235" y2="100" stroke="rgba(200,80,80,0.1)" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <line x1="235" y1="100" x2="170" y2="145" stroke="rgba(200,80,80,0.1)" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <line x1="170" y1="145" x2="105" y2="100" stroke="rgba(200,80,80,0.1)" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <line x1="138" y1="78" x2="202" y2="122" stroke="rgba(200,80,80,0.08)" stroke-width="0.5" stroke-dasharray="3,4"/>
+      <!-- Labels -->
+      <text x="5" y="10" fill="#151c28" font-size="6" font-family="monospace">N</text>
+      <text x="5" y="196" fill="#151c28" font-size="6" font-family="monospace">S</text>
+      <text x="330" y="104" fill="#151c28" font-size="6" font-family="monospace">E</text>
+      <text x="2" y="104" fill="#151c28" font-size="6" font-family="monospace">W</text>
+      <text x="162" y="192" fill="#200a0a" font-size="6" font-family="monospace">?</text>
+    </svg>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-dot" style="background:white;opacity:0.6"></div> normal star</div>
+    <div class="legend-item"><div class="legend-dot" style="background:white;opacity:0.6;outline:1px solid rgba(200,80,80,0.5);outline-offset:2px"></div> anomalous position</div>
+  </div>
+
+  <div class="anomaly-list">
+    <div class="anomaly-entry">
+      <span class="anom-id">ANOM-01</span>
+      <div>
+        <div class="anom-desc">Star at RA 05h32m, Dec +04°52′ — consistent with Rigel (Beta Orionis). Expected position: RA 05h14m. Offset: 18 minutes of arc. Observed on 14 separate nights. Offset consistent.</div>
+        <div class="anom-coords">First observed: 2020-09-08 · Last observed: 2022-01-29</div>
+      </div>
+    </div>
+    <div class="anomaly-entry">
+      <span class="anom-id">ANOM-07</span>
+      <div>
+        <div class="anom-desc">A star with no catalogue match. Magnitude approximately 2.1. Not in Hipparcos, not in Gaia DR2, not in any reference I have. Appears only in the northern quadrant, only between 02:00 and 03:00 local time. Photographed 8 times. All photographs show a clear, bright star. Cross-referencing with other observers: nobody else has logged this object.</div>
+        <div class="anom-coords">Position: RA 04h17m, Dec +57°33′ · Classification: unknown</div>
+      </div>
+    </div>
+    <div class="anomaly-entry">
+      <span class="anom-id">ANOM-14</span>
+      <div>
+        <div class="anom-desc">Pattern. The anomalous stars (ANOM-01, -03, -07, -09, -11, -14) form a shape when connected. I noticed this in January 2022. The shape is familiar. I spent three weeks trying to identify it. It is the floor plan of this house, viewed from above.</div>
+        <div class="anom-coords">Significance: unknown · Status: actively investigating</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    "I showed the star map to Dr. M. She looked at it for a long time without speaking. Then she said: 'These coordinates — do you know what they spell?' I said I didn't. She said: 'I'm not going to tell you. Find the coordinates file and work it out yourself. I think it matters that you work it out yourself.' She left. I haven't been able to reach her since." — C. Jiang
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">← observatory</a>
+    <a href="coordinates.html">coordinates →</a>
+  </nav>
+</div>
+</body>
+</html>

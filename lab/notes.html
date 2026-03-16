@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: these notes were not meant for anyone. you were not meant to find this page.">
+  <title>Lab Notes — The Laboratory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #f8f6f0;
+      color: #2a1a0a;
+      font-family: Georgia, serif;
+      font-size: 15px;
+      line-height: 1.9;
+      background-image: repeating-linear-gradient(
+        transparent, transparent 27px,
+        #b8d4e8 27px, #b8d4e8 28px
+      );
+      background-attachment: fixed;
+    }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; position: relative; }
+
+    /* Notebook header */
+    .notebook-header {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: #8a7560;
+      border-bottom: 2px solid #cc3333;
+      padding-bottom: 0.4rem;
+      margin-bottom: 2rem;
+    }
+
+    /* Handwriting-like style */
+    .handwritten {
+      font-style: italic;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    p { margin-bottom: 1rem; }
+
+    /* Crossed out */
+    del { color: rgba(42,26,10,0.3); text-decoration: line-through; }
+
+    /* Arrow connections */
+    .arrow-note {
+      font-size: 12px;
+      color: #8b4513;
+      font-style: italic;
+      margin: 0.25rem 0 0.75rem 1.5rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+    .arrow-note::before { content: '→'; flex-shrink: 0; }
+
+    /* Drawn box (CSS diagram) */
+    .diagram {
+      margin: 1.5rem 0;
+      padding: 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #2a1a6a;
+    }
+    .diagram-title { font-size: 10px; letter-spacing: 0.2em; color: #8a7560; margin-bottom: 0.5rem; }
+
+    /* Doodle margin — CSS decorative */
+    .doodle {
+      float: right;
+      width: 80px;
+      height: 80px;
+      border: 2px solid rgba(139,69,19,0.3);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      color: rgba(139,69,19,0.2);
+      margin: 0 0 1rem 1rem;
+      transform: rotate(5deg);
+    }
+
+    .nav { margin-top: 2.5rem; display: flex; justify-content: space-between; font-family: 'Courier New', monospace; font-size: 11px; }
+    .nav a { color: #8a7560; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: these notes were not meant to be organized. they are what comes out when I stop trying to be a scientist. -->
+</head>
+<body>
+<div class="page">
+  <div class="notebook-header">JIANG LAB — UNSTRUCTURED NOTES — PERSONAL — NOT FOR PUBLICATION</div>
+
+  <div class="doodle" title="JIANG: the recursion symbol. I drew this before I could describe it.">∞</div>
+
+  <div class="handwritten">
+
+    <p>The corridor exists between pages, not on them.</p>
+    <div class="arrow-note">This is why the library links to the lab links to the corridor links back to the library — the meaning is in the connections, not the destinations.</div>
+
+    <p><del>M. called again. I didn't answer.</del></p>
+    <div class="arrow-note">I did answer. I was afraid. I answered and said I was fine and then I went back to work.</div>
+
+    <p>Why does everyone who stays in the corridor too long start seeing the same things? Subject 7 from EXP-001 and Subject 2 from EXP-003 had never met. They both described: <em>a door, a long walk, arriving somewhere familiar.</em></p>
+    <div class="arrow-note">Familiar in the sense of: like something they'd always known but never seen before. I know what that feeling is. I have it every morning now.</div>
+
+    <p>If it's a loop, there must be an exit. Unless the exit is the entry point.</p>
+    <div class="arrow-note">I keep writing this and then staring at it. I think the answer is yes. The exit and the entry are the same door, from different directions.</div>
+
+    <div class="diagram">
+      <div class="diagram-title">THE RECURSION LOOP (approximate)</div>
+      ┌──────────────────────────────────────┐
+      │   ENTRY → meaning builds → meaning   │
+      │    ↑                         ↓       │
+      │  EXIT    ←    loops    ← accumulates │
+      └──────────────────────────────────────┘
+      Note: exit ≠ where you started.
+      You changed. The loop is the same.
+      The difference between entry-you and exit-you
+      IS the corridor.
+    </div>
+
+    <p>I haven't been sleeping. Not because I can't — because the dreams are more informative than being awake and I don't want to leave them early.</p>
+
+    <p>In the dream I am always at the same point in the corridor. Exactly halfway. I know this because I know how long the corridor is, and I have been walking exactly long enough to be halfway. <del>But the corridor has no end, so halfway is</del></p>
+
+    <p>Left that one unfinished on purpose.</p>
+
+    <p>Note about the observatory: the coordinates I found point to a location that should be unreachable. This doesn't mean it's imaginary. It means it's somewhere that our coordinate system can't fully describe. The corridor exists at those coordinates.</p>
+
+    <p style="color:rgba(42,26,10,0.3)"><del>It is going to be fine. I have thought about this carefully and I believe it is going to be fine.</del></p>
+    <p>It IS going to be fine. I removed the doubt. <span style="color:transparent;user-select:text">she was right. it was fine. I promise.</span></p>
+
+  </div>
+
+  <nav class="nav">
+    <a href="failure.html">← failure log</a>
+    <a href="index.html">↑ Lab</a>
+    <a href="manifest.html">manifest →</a>
+  </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: The garden at night is a different garden. I have been keeping separate notes.">
+  <title>At Night — The Garden</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #02040c; color: #8090c8; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .section-header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(80,100,180,0.15); }
+    .breadcrumb { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.2em; color: rgba(80,100,180,0.4); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.6rem; font-weight: normal; color: #6878c0; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 12px; font-family: 'Courier New', monospace; color: rgba(80,100,180,0.4); letter-spacing: 0.2em; }
+
+    /* Starfield */
+    .sky {
+      position: relative;
+      height: 120px;
+      overflow: hidden;
+      margin: 1.5rem 0;
+      background: linear-gradient(to bottom, #010208, #030510);
+    }
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      animation: twinkle 3s ease-in-out infinite;
+    }
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; }
+      50% { opacity: 1; }
+    }
+
+    .night-entry {
+      margin: 1.5rem 0;
+      padding: 1.25rem;
+      background: rgba(5,10,30,0.7);
+      border-left: 2px solid rgba(80,100,180,0.25);
+    }
+    .night-entry .date { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(80,100,180,0.5); letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+    .night-entry .time { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(80,100,180,0.35); margin-bottom: 0.75rem; }
+    .night-entry p { font-size: 13px; color: rgba(144,160,200,0.7); margin-bottom: 0.5rem; }
+    .night-entry p:last-child { margin-bottom: 0; }
+
+    .difference-list {
+      background: rgba(2,4,18,0.8);
+      border: 1px solid rgba(80,100,180,0.1);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+    }
+    .difference-list h3 { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(80,100,180,0.5); letter-spacing: 0.2em; margin-bottom: 0.75rem; }
+    .diff-item {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 0.6rem;
+      font-size: 12px;
+      color: rgba(130,150,200,0.6);
+    }
+    .diff-day { color: rgba(80,100,180,0.4); font-family: 'Courier New', monospace; font-size: 11px; min-width: 28px; }
+    .diff-night { color: rgba(100,120,200,0.7); font-style: italic; }
+
+    .observation-block {
+      padding: 1rem;
+      margin: 1.5rem 0;
+      background: rgba(0,0,20,0.5);
+    }
+    .observation-block h3 { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(80,100,180,0.5); letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+    .observation-block p { font-size: 13px; color: rgba(130,150,200,0.65); }
+
+    /* The corridor hint, very subtle */
+    .corridor-link { color: rgba(80,100,180,0.35); border-bottom: 1px dotted rgba(80,100,180,0.2); text-decoration: none; }
+    .corridor-link:active { color: #6878c0; }
+
+    .nav { margin-top: 2rem; font-family: 'Courier New', monospace; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(60,80,160,0.5); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #8090c8; }
+  </style>
+  <!-- JIANG: The garden at night is different in a way I cannot completely document. The plants move. The layout changes. I have measured. The east side is sometimes not where it was the night before. -->
+</head>
+<body>
+<div class="page">
+  <div class="section-header">
+    <div class="breadcrumb">GARDEN / AT NIGHT</div>
+    <h1>At Night</h1>
+    <div class="subtitle">Separate records kept since 2020-04-01 · Discrepancies: multiple</div>
+  </div>
+
+  <!-- CSS starfield -->
+  <div class="sky" aria-label="Night sky">
+    <div class="star" style="width:2px;height:2px;top:20%;left:10%;animation-delay:0s"></div>
+    <div class="star" style="width:1px;height:1px;top:35%;left:22%;animation-delay:0.3s"></div>
+    <div class="star" style="width:2px;height:2px;top:15%;left:45%;animation-delay:0.7s"></div>
+    <div class="star" style="width:1px;height:1px;top:50%;left:60%;animation-delay:1.1s"></div>
+    <div class="star" style="width:2px;height:2px;top:25%;left:75%;animation-delay:0.5s"></div>
+    <div class="star" style="width:1px;height:1px;top:60%;left:85%;animation-delay:1.5s"></div>
+    <div class="star" style="width:3px;height:3px;top:10%;left:90%;animation-delay:0.2s"></div>
+    <div class="star" style="width:1px;height:1px;top:70%;left:35%;animation-delay:0.9s"></div>
+    <div class="star" style="width:2px;height:2px;top:40%;left:50%;animation-delay:2.1s"></div>
+    <div style="position:absolute;bottom:0;left:0;right:0;height:30px;background:linear-gradient(to top,#02040c,transparent)"></div>
+  </div>
+
+  <div class="difference-list">
+    <h3>DAYTIME vs. NIGHTTIME — DOCUMENTED DIFFERENCES</h3>
+    <div class="diff-item"><span class="diff-day">Day:</span><span class="diff-night">East side plants are stationary.</span></div>
+    <div class="diff-item"><span class="diff-day">Night:</span><span class="diff-night">East side plants have been observed in different positions by morning.</span></div>
+    <div style="height:0.5rem"></div>
+    <div class="diff-item"><span class="diff-day">Day:</span><span class="diff-night">Fountain produces sound (water flowing).</span></div>
+    <div class="diff-item"><span class="diff-day">Night:</span><span class="diff-night">Fountain is silent. Water still moves. No sound produced.</span></div>
+    <div style="height:0.5rem"></div>
+    <div class="diff-item"><span class="diff-day">Day:</span><span class="diff-night">Greenhouse rear door is visible, contains staircase.</span></div>
+    <div class="diff-item"><span class="diff-day">Night:</span><span class="diff-night">Rear door is not visible. Greenhouse wall appears solid glass. No staircase.</span></div>
+    <div style="height:0.5rem"></div>
+    <div class="diff-item"><span class="diff-day">Day:</span><span class="diff-night">Garden has defined boundaries (fences, walls).</span></div>
+    <div class="diff-item"><span class="diff-day">Night:</span><span class="diff-night">Boundaries are uncertain. I have walked in a straight line and not reached the fence.</span></div>
+  </div>
+
+  <div class="night-entry">
+    <div class="date">2020-06-21</div>
+    <div class="time">02:17</div>
+    <p>Woke and could not sleep. Looked out the window. The garden was lit by nothing — there were clouds, no moon visible — but I could see it clearly. The light had no source. I went down to investigate. From the garden door the light was gone. The garden was dark. I could not see past my hand. I went back upstairs. The garden was lit again. I watched it from the window for forty minutes. Nothing moved. The sourceless light did not waver. At 03:00 I went back to bed. In the morning the garden was normal.</p>
+  </div>
+
+  <div class="night-entry">
+    <div class="date">2020-09-08</div>
+    <div class="time">03:44</div>
+    <p>I sat in the garden tonight. I wanted to see what happens. I sat on the bench near the fountain for two hours. Nothing unusual happened. The fountain was silent but flowing. The temperature was cold (7°C — fountain temperature, as always). The stars were visible. I tried to identify constellations. I could not. The stars were in unfamiliar positions. This is not possible. I am familiar with the night sky. I have been an amateur astronomer since I was twelve years old. These were not the stars I know. I went inside and checked a star chart. By the time I was back at the window, the stars looked normal.</p>
+  </div>
+
+  <div class="observation-block">
+    <h3>CROSS-REFERENCE NOTE</h3>
+    <p>The unfamiliar stars I observed on 2020-09-08 — I described them in detail in my notes. I later found a nearly identical description in a book from the <a href="../library/book-004.html" class="corridor-link">library</a>. The book was published in 1947. The author described seeing the same unusual star positions from a garden very much like mine. The author's name was Eleanor Whitmore. I did not know this name at the time. I looked her up afterward. She disappeared in autumn 1947. No trace was found. Her garden was reportedly unusual.</p>
+  </div>
+
+  <div class="night-entry">
+    <div class="date">2021-12-31</div>
+    <div class="time">00:01</div>
+    <p>New Year's. I was in the garden. The fountain ran in silence. The east side plants were in their usual positions — slightly different from yesterday, as always, but close. The greenhouse was dark, rear wall solid. And then — very briefly, perhaps five seconds — I saw <a href="../corridor/01.html" class="corridor-link">a corridor</a>. Where the centre of the garden should have been. A long corridor with walls and a ceiling and a floor and a vanishing point at the end. It was simply there, overlaid on the garden, as if the garden were a surface and the corridor were underneath. Then it was gone. The garden was the garden. The fountain ran in silence. The east side plants stood where I had left them.</p>
+    <p>I am going to find out what this is.</p>
+  </div>
+
+  <nav class="nav">
+    <a href="greenhouse.html">← greenhouse</a>
+    <a href="index.html">↑ garden</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the garden at night is the corridor during the day. they are the same space. Jiang understood this eventually. she did not run. she was already too far in to run.</span>
+</body>
+</html>

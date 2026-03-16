@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the photograph. the shadow at the end of her corridor and the shadow at the end of mine are the same shadow.">
+  <title>Photograph — Archive</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #2a2018; color: #d0c8b0; font-family: 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.7; min-height: 100vh; }
+    .page { max-width: 480px; margin: 0 auto; padding: 2rem 1.25rem 5rem; display: flex; flex-direction: column; align-items: center; }
+
+    h1 { font-size: 10px; letter-spacing: 0.3em; color: #8a7040; margin-bottom: 1.5rem; text-align: center; }
+
+    /* Physical photograph */
+    .photo-frame {
+      background: #f5f0e8;
+      padding: 12px 12px 40px;
+      box-shadow: 4px 6px 20px rgba(0,0,0,0.4), 0 0 0 1px rgba(200,180,120,0.2);
+      max-width: 320px;
+      width: 100%;
+    }
+
+    /* The photograph content (CSS drawn corridor) */
+    .photo-content {
+      width: 100%;
+      aspect-ratio: 4/3;
+      background: #1a1610;
+      position: relative;
+      overflow: hidden;
+    }
+    .photo-content svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+    }
+
+    .photo-caption {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      color: #6a5a30;
+      margin-top: 8px;
+      line-height: 1.5;
+      letter-spacing: 0.05em;
+    }
+
+    /* Photo back */
+    .photo-back {
+      background: #e8dcc0;
+      padding: 1rem;
+      margin-top: 1.5rem;
+      border: 1px dashed #c8a870;
+      font-size: 12px;
+      line-height: 1.6;
+      max-width: 320px;
+      width: 100%;
+    }
+    .photo-back .back-label { font-size: 9px; letter-spacing: 0.3em; color: #8a7040; margin-bottom: 0.5rem; }
+
+    .jiang-note {
+      background: rgba(200,169,126,0.08);
+      border-left: 2px solid rgba(200,169,126,0.3);
+      padding: 0.75rem;
+      margin-top: 1.5rem;
+      font-size: 12px;
+      font-style: italic;
+      color: #c8a87a;
+      max-width: 320px;
+      width: 100%;
+    }
+    .jiang-note::before { content: '✎ Jiang: '; font-style: normal; font-weight: bold; }
+
+    .nav { margin-top: 2.5rem; display: flex; gap: 1.5rem; font-size: 11px; }
+    .nav a { color: #6a5a30; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: the shadow at the end of her corridor and the shadow at the end of mine are the same shadow. taken 74 years apart. identical. -->
+</head>
+<body>
+<div class="page">
+  <h1>PHOTOGRAPH — SUBJECT UNKNOWN — FROM WHITMORE EFFECTS</h1>
+
+  <div class="photo-frame">
+    <div class="photo-content">
+      <svg viewBox="0 0 320 240" xmlns="http://www.w3.org/2000/svg">
+        <!-- Sepia-toned corridor photograph -->
+        <rect width="320" height="240" fill="#1a1610"/>
+        <!-- Corridor walls -->
+        <polygon points="0,0 160,100 0,240" fill="#2a2218"/>
+        <polygon points="320,0 160,100 320,240" fill="#2e2618"/>
+        <polygon points="0,0 320,0 160,100" fill="#221e14"/>
+        <polygon points="0,240 320,240 160,100" fill="#201c12"/>
+        <!-- Perspective lines -->
+        <line x1="0" y1="0" x2="160" y2="100" stroke="#3a3020" stroke-width="1"/>
+        <line x1="320" y1="0" x2="160" y2="100" stroke="#3a3020" stroke-width="1"/>
+        <line x1="0" y1="240" x2="160" y2="100" stroke="#3a3020" stroke-width="1"/>
+        <line x1="320" y1="240" x2="160" y2="100" stroke="#3a3020" stroke-width="1"/>
+        <!-- THE SHADOW AT THE END — no identifiable source -->
+        <ellipse cx="160" cy="85" rx="18" ry="28" fill="rgba(0,0,0,0.7)"/>
+        <!-- Grain overlay -->
+        <filter id="grain">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="4" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+          <feBlend in="SourceGraphic" mode="overlay" result="blend"/>
+          <feComposite in="blend" in2="SourceGraphic"/>
+        </filter>
+        <rect width="320" height="240" fill="rgba(101,80,40,0.08)" filter="url(#grain)"/>
+        <!-- Vignette -->
+        <radialGradient id="vig" cx="50%" cy="50%" r="70%">
+          <stop offset="0%" stop-color="transparent"/>
+          <stop offset="100%" stop-color="rgba(0,0,0,0.6)"/>
+        </radialGradient>
+        <rect width="320" height="240" fill="url(#vig)"/>
+        <!-- Sepia wash -->
+        <rect width="320" height="240" fill="rgba(101,80,40,0.12)"/>
+      </svg>
+    </div>
+    <div class="photo-caption">
+      Found among Prof. Whitmore's effects. Date of photograph: unknown.<br>
+      Location: Millbrook University east wing (unconfirmed).<br>
+      Subject: <em>the shadow at terminus has no identifiable source.</em>
+    </div>
+  </div>
+
+  <div class="photo-back">
+    <div class="back-label">PHOTOGRAPH — REVERSE</div>
+    Note written in pencil: <em>This was taken before I understood what I was looking at. Now I understand. It is looking back. — E.W. 1947</em>
+  </div>
+
+  <div class="jiang-note">
+    This is the same corridor. I have a photograph of the same corridor from 2020. They are identical. The university was demolished in 1952. The corridor still exists in my photograph. <span style="color:transparent;user-select:text"> | the shadow is Jiang. the shadow is Whitmore. the shadow is whoever comes next. the shadow is you.</span>
+  </div>
+
+  <nav class="nav">
+    <a href="newspaper-1947.html">← newspaper</a>
+    <a href="index.html">↑ Archive</a>
+    <a href="case-file.html">case file →</a>
+  </nav>
+</div>
+</body>
+</html>

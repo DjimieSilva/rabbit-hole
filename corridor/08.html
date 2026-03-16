@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the corridor closes. the recursion completes. but you are not done.">
+  <title>Corridor 8 — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #1c1c1c; color: #d4d4d4; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; height: 100%; overflow: hidden; }
+    .scene { width: 100%; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .corridor-wrap { position: absolute; inset: 0; }
+    .overlay { position: relative; z-index: 10; text-align: center; pointer-events: none; }
+    .corridor-num { font-size: 11px; letter-spacing: 0.4em; color: rgba(212,212,212,0.3); margin-bottom: 1rem; font-family: 'Courier New', monospace; }
+    .nav { position: fixed; bottom: 2rem; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 2rem; z-index: 20; }
+    .nav a { color: rgba(212,212,212,0.35); text-decoration: none; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.2em; padding: 0.75rem 1rem; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: rgba(212,212,212,0.9); }
+
+    /* "You have been here before" — barely visible */
+    .seen-before {
+      position: fixed;
+      bottom: 5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: rgba(212,212,212,0.08);
+      white-space: nowrap;
+      z-index: 15;
+      animation: veryfaint 8s ease-in-out infinite;
+    }
+    @keyframes veryfaint { 0%,100%{opacity:0} 50%{opacity:1} }
+  </style>
+  <!-- JIANG: the corridor closes. the recursion completes. but you are not done. you were never done. forward links back to the beginning. -->
+</head>
+<body>
+<div class="scene">
+  <div class="corridor-wrap">
+    <svg viewBox="0 0 375 600" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%">
+      <!-- Looks identical to corridor 01 — same as the very first one -->
+      <polygon points="0,0 187,240 0,600" fill="#222222"/>
+      <polygon points="375,0 187,240 375,600" fill="#232323"/>
+      <polygon points="0,0 375,0 187,240" fill="#202020"/>
+      <polygon points="0,600 375,600 187,240" fill="#1e1e1e"/>
+      <line x1="0" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="375" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="0" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="375" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="80" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.6"/>
+      <line x1="295" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.6"/>
+      <line x1="80" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.5"/>
+      <line x1="295" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.5"/>
+      <!-- Wall number still says 1 — we've looped -->
+      <text x="55" y="300" fill="rgba(212,212,212,0.15)" font-family="Courier New" font-size="18" letter-spacing="2">1</text>
+      <!-- End door closed again -->
+      <rect x="175" y="218" width="24" height="40" fill="#252020" stroke="#3a2a2a" stroke-width="0.5"/>
+      <circle cx="196" cy="239" r="1.5" fill="#4a3a3a"/>
+      <!-- Same scuff as corridor 01 — but we KNOW it's been there all along -->
+      <ellipse cx="195" cy="380" rx="12" ry="3" fill="rgba(120,100,80,0.12)" transform="rotate(-8 195 380)"/>
+    </svg>
+  </div>
+  <div class="overlay">
+    <div class="corridor-num">CORRIDOR &nbsp;·&nbsp; 08 / 08</div>
+  </div>
+</div>
+
+<div class="seen-before">you have been here before</div>
+
+<nav class="nav">
+  <a href="07.html">← back</a>
+  <!-- FORWARD loops back to 01 — the recursion -->
+  <a href="01.html">forward →</a>
+</nav>
+
+<span style="position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:1px;color:transparent;user-select:text;pointer-events:none">you have walked the full corridor. it looks like corridor 1 because it IS corridor 1. you changed, not the corridor. the corridor continues. there is more. look elsewhere. look everywhere.</span>
+
+</body>
+</html>

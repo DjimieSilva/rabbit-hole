@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The telescope showed something it should not have been able to show.">
+  <title>The Telescope — Observatory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #010208; color: #6070a0; font-family: 'Courier New', monospace; font-size: 13px; line-height: 1.9; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .breadcrumb { font-size: 9px; letter-spacing: 0.3em; color: rgba(70,90,150,0.3); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.2rem; color: #5070a0; margin-bottom: 0.25rem; font-weight: normal; }
+    .subtitle { font-size: 10px; color: rgba(70,90,150,0.3); letter-spacing: 0.2em; margin-bottom: 2rem; }
+
+    /* Telescope eyepiece view */
+    .eyepiece {
+      margin: 2rem auto;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      border: 3px solid rgba(70,90,150,0.2);
+      background: #000102;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .eyepiece::before {
+      content: '';
+      position: absolute;
+      width: 1px; height: 200px;
+      background: rgba(70,90,150,0.1);
+      left: 50%; top: 0;
+    }
+    .eyepiece::after {
+      content: '';
+      position: absolute;
+      width: 200px; height: 1px;
+      background: rgba(70,90,150,0.1);
+      top: 50%; left: 0;
+    }
+    .eyepiece-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+    }
+    .eyepiece-star { width: 4px; height: 4px; background: white; border-radius: 50%; margin: 0 auto 8px; box-shadow: 0 0 6px 2px rgba(200,220,255,0.3); }
+    .eyepiece-text { font-size: 8px; color: rgba(70,90,150,0.4); letter-spacing: 0.2em; }
+    .eyepiece-anom { font-size: 7px; color: rgba(140,100,100,0.5); margin-top: 4px; }
+
+    .spec-table { width: 100%; border-collapse: collapse; margin: 1.5rem 0; }
+    .spec-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid rgba(70,90,150,0.06); font-size: 11px; color: rgba(96,112,160,0.7); }
+    .spec-table td:first-child { color: rgba(70,90,150,0.4); width: 40%; }
+
+    .incident-log { margin: 1.5rem 0; }
+    .incident {
+      margin-bottom: 1rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid rgba(70,90,150,0.08);
+    }
+    .incident:last-child { border-bottom: none; }
+    .incident-date { font-size: 9px; color: rgba(70,90,150,0.4); letter-spacing: 0.2em; margin-bottom: 0.3rem; }
+    .incident-desc { font-size: 12px; color: rgba(96,112,160,0.6); line-height: 1.6; }
+    .incident-strange { color: rgba(130,110,160,0.7); font-style: italic; }
+
+    .jiang-note { font-size: 12px; color: rgba(70,90,150,0.5); font-style: italic; margin: 1.5rem 0; border-left: 1px solid rgba(70,90,150,0.15); padding-left: 0.75rem; }
+
+    .nav { margin-top: 2rem; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(70,90,150,0.4); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #6070a0; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="breadcrumb">OBSERVATORY / TELESCOPE</div>
+  <h1>The Telescope — Equipment Log and Incident Record</h1>
+  <div class="subtitle">Celestron SCT 8" · Serial: JX-4417-09 · Purchased: 2019-12-01</div>
+
+  <div class="eyepiece" aria-label="Telescope eyepiece view showing an anomalous star">
+    <div class="eyepiece-content">
+      <div class="eyepiece-star"></div>
+      <div class="eyepiece-text">ANOM-07</div>
+      <div class="eyepiece-text">RA 04h17m</div>
+      <div class="eyepiece-anom">NO CATALOGUE MATCH</div>
+    </div>
+  </div>
+
+  <table class="spec-table">
+    <tr><td>Aperture</td><td>203mm</td></tr>
+    <tr><td>Focal length</td><td>2032mm</td></tr>
+    <tr><td>Mount</td><td>EQ GoTo (motorised)</td></tr>
+    <tr><td>Camera</td><td>DSLR + T-ring adapter</td></tr>
+    <tr><td>Notable incidents</td><td>see below</td></tr>
+  </table>
+
+  <div class="incident-log">
+    <div class="incident">
+      <div class="incident-date">2020-03-15 · 01:44</div>
+      <div class="incident-desc">Telescope slewed autonomously to an unlocked position. Motor engaged without command input. The GoTo system logged a target: RA 04h17m, Dec +57°33′. This position is ANOM-07. I had not input this target. The log shows the slew command originated from the hand controller at 01:44:07. I was not touching the hand controller at 01:44:07. I was writing notes at my desk.</div>
+    </div>
+
+    <div class="incident">
+      <div class="incident-date">2020-09-08 · 02:22</div>
+      <div class="incident-desc">The night of the first confirmed anomalous star positions. I was observing normally. At 02:22 I looked through the eyepiece at ANOM-07 and saw — <span class="incident-strange">the star appeared to have a structure. Not a point source. An extended object. Circular. I increased magnification. The object appeared to be an aperture — a circular opening, lit from behind by something orange. I observed it for eleven minutes. It did not change. I began to feel very cold. I went inside. When I returned, the star was a point source again.</span></div>
+    </div>
+
+    <div class="incident">
+      <div class="incident-date">2021-06-02 · 03:17</div>
+      <div class="incident-desc">Photographing ANOM-07. Long exposure, 300 seconds. When I reviewed the image, the star was normal — a point source. But at the bottom-right corner of the frame, at the very edge of the field, there was something I did not photograph intentionally: a series of characters. The same script as the basement walls. In a long-exposure astronomical photograph. <span class="incident-strange">In the sky.</span></div>
+    </div>
+
+    <div class="incident">
+      <div class="incident-date">2022-02-13 · 23:59</div>
+      <div class="incident-desc">The last observation I made before entering the basement. I had been observing ANOM-07 for forty minutes. At 23:59, the star went out. Not gradually — instantaneously. One moment it was there; the next it was not. I waited twenty minutes. At 00:22 it reappeared, exactly as before. The GoTo log shows that during the twenty-three minutes the star was absent, the telescope tracked nothing — it was pointed at empty space. <span class="incident-strange">The log also shows a second slew at 00:19:47, to an unlocked target it recorded only as: "source confirmed."</span></div>
+    </div>
+  </div>
+
+  <div class="jiang-note">
+    "The telescope did not malfunction. I had it serviced twice. Both technicians found nothing wrong. One of them asked me why the hand controller log contained a target labelled 'source confirmed' — I said I didn't know. He looked at me for a moment and said: 'This system shouldn't be able to store custom labels. The firmware doesn't support it.' I went home and looked in the basement manual. I don't own a basement manual. But I found one on the shelf." — C. Jiang
+  </div>
+
+  <nav class="nav">
+    <a href="coordinates.html">← coordinates</a>
+    <a href="index.html">↑ observatory</a>
+    <a href="signal.html">signal →</a>
+  </nav>
+</div>
+</body>
+</html>

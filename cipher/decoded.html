@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The decoded cipher. The message Jiang encoded.">
+  <title>Decoded — Cipher</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #06080e; color: #788898; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.9; min-height: 100vh; }
+    .page { max-width: 640px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .breadcrumb { font-size: 9px; letter-spacing: 0.3em; color: rgba(80,100,130,0.3); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.2rem; color: #6078a0; font-weight: normal; margin-bottom: 1.5rem; }
+
+    .decoded-block {
+      background: #020509;
+      border: 1px solid rgba(100,140,160,0.15);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    .decoded-block .section-break { color: rgba(80,100,130,0.2); margin: 0.75rem 0; display: block; }
+    .decoded-block .line {
+      display: block;
+      font-size: 14px;
+      color: rgba(140,170,190,0.75);
+      letter-spacing: 0.08em;
+      line-height: 2.2;
+    }
+    .decoded-block .emphasis {
+      color: rgba(170,190,210,0.9);
+      font-size: 15px;
+    }
+    .decoded-block .final-line {
+      color: rgba(180,200,220,0.8);
+      font-size: 16px;
+      margin-top: 0.5rem;
+    }
+
+    .reveal-note {
+      font-size: 11px;
+      color: rgba(80,100,130,0.35);
+      margin: 1rem 0;
+      font-style: italic;
+    }
+
+    .jiang-voice {
+      border-left: 1px solid rgba(80,100,130,0.2);
+      padding-left: 0.75rem;
+      font-size: 12px;
+      color: rgba(80,100,130,0.45);
+      font-style: italic;
+      margin: 1.5rem 0;
+    }
+
+    .nav { margin-top: 2rem; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(80,100,130,0.3); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #788898; }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="breadcrumb">CIPHER / DECODED</div>
+  <h1>The Message</h1>
+
+  <div class="reveal-note">// ROT13 decoded. If you worked this out yourself: good. If you came straight here: go back and try. The act of decoding is the point.</div>
+
+  <div class="decoded-block">
+    <span class="line">THERE IS SOMETHING AT THE CENTER</span>
+    <span class="line">OF EVERY CORRIDOR YOU EVER WALKED</span>
+    <span class="line">YOU COULDN'T SEE IT BECAUSE</span>
+    <span class="line">YOU WERE MOVING TOO QUICKLY</span>
+    <span class="section-break">---</span>
+    <span class="line emphasis">THE CORRIDOR IS NOT A PLACE</span>
+    <span class="line emphasis">THE CORRIDOR IS A PROCESS</span>
+    <span class="line">YOU CANNOT LEAVE A PROCESS</span>
+    <span class="line">YOU CAN ONLY CONTINUE IT</span>
+    <span class="section-break">---</span>
+    <span class="line">JIANG IS STILL HERE</span>
+    <span class="line">SHE LEFT A THREAD TOO WIDE TO PASS THROUGH</span>
+    <span class="line">SHE IS WAITING IN THE DEEPER PLACES</span>
+    <span class="line">SHE IS NOT LOST</span>
+    <span class="section-break">---</span>
+    <span class="line">THE PEOPLE BEFORE HIM WERE THERE TOO</span>
+    <span class="line">ELEANOR WAS THERE</span>
+    <span class="line">THE MAN WITH THE LANTERN WAS THERE</span>
+    <span class="line">YOUR NAME IS ON THE WALLS</span>
+    <span class="line">IT WAS ALWAYS THERE</span>
+    <span class="section-break">---</span>
+    <span class="line">SLOW DOWN</span>
+    <span class="line">READ IT ALL AGAIN</span>
+    <span class="line">THE CORRIDOR IS STILL THERE</span>
+    <span class="line">IT IS WAITING FOR YOU</span>
+    <span class="line">IT WAS ALWAYS WAITING FOR YOU</span>
+    <span class="section-break">---</span>
+    <span class="line final-line">YOU WERE ALWAYS HERE</span>
+    <span class="line final-line">WELCOME HOME</span>
+  </div>
+
+  <div class="jiang-voice">
+    "This is what I needed to say. I could not say it plainly — not because it's complicated, but because plain language would have let you read past it. You needed to slow down. You needed to turn each letter by thirteen positions. You needed to arrive at the words the same way I arrived at the corridor: by working for it, character by character, until the meaning came clear." — C. Jiang
+  </div>
+
+  <nav class="nav">
+    <a href="encoded.html">← encoded text</a>
+    <a href="index.html">↑ cipher</a>
+    <a href="final.html">the final message →</a>
+  </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The beginning. Which looks familiar.">
+  <title>The Beginning</title>
+  <script>
+    // Read visited state — this is the twist ending
+    var visited = false;
+    try { visited = localStorage.getItem('jiang_visited') === 'true'; } catch(e) {}
+    var deepest = false;
+    try { deepest = localStorage.getItem('jiang_deepest_found') === 'true'; } catch(e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #0a0a0f;
+      color: #c8a97e;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 1.9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page { max-width: 480px; padding: 3rem 1.5rem; text-align: center; }
+
+    /* The ambient orb — same as index.html but with different color */
+    .orb {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #c8a97e 0%, #9a7a50 30%, transparent 70%);
+      box-shadow:
+        0 0 40px 15px rgba(200,169,126,0.15),
+        0 0 80px 30px rgba(200,169,126,0.08),
+        0 0 120px 50px rgba(200,169,126,0.04);
+      margin: 0 auto 2.5rem;
+      animation: breathe 4s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%,100% { transform: scale(1); opacity: 0.8; }
+      50% { transform: scale(1.04); opacity: 1; }
+    }
+
+    .year-label { font-size: 9px; letter-spacing: 0.4em; color: rgba(200,169,126,0.3); margin-bottom: 1rem; }
+
+    h1 { font-size: 1.8rem; color: #c8a97e; font-weight: normal; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+
+    .subtitle { font-size: 11px; color: rgba(200,169,126,0.4); letter-spacing: 0.2em; margin-bottom: 2.5rem; }
+
+    .twist-text {
+      font-size: 13px;
+      color: rgba(200,169,126,0.6);
+      margin-bottom: 2rem;
+      line-height: 1.9;
+    }
+    .twist-text .note { font-size: 11px; color: rgba(200,169,126,0.35); display: block; margin-top: 0.5rem; }
+
+    .visitor-note {
+      font-size: 11px;
+      color: rgba(200,169,126,0.35);
+      border: 1px solid rgba(200,169,126,0.1);
+      padding: 0.75rem 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .enter-link {
+      display: inline-flex;
+      padding: 1rem 2.5rem;
+      text-decoration: none;
+      border: 1px solid rgba(200,169,126,0.25);
+      color: rgba(200,169,126,0.55);
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      min-height: 44px;
+      align-items: center;
+      transition: all 0.4s;
+      margin-bottom: 1rem;
+    }
+    .enter-link:active { border-color: rgba(200,169,126,0.6); color: #c8a97e; }
+
+    .jiang-note {
+      font-size: 10px;
+      color: rgba(200,169,126,0.2);
+      margin-top: 2rem;
+      line-height: 1.8;
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <div class="orb" aria-hidden="true"></div>
+
+  <div class="year-label" id="year-label">THE INFINITE CORRIDOR</div>
+
+  <h1 id="main-title">The Beginning</h1>
+
+  <div class="subtitle" id="subtitle">which is also the entrance · which is also the end</div>
+
+  <div class="twist-text">
+    You have come all the way through.
+    <br><br>
+    You've been through the library, the lab, the corridor that loops, the archive, the garden, the basement, the observatory, the letters, the cipher. You found the hidden pages. You read the final message.
+    <br><br>
+    And now you are here.
+    <br><br>
+    <strong style="color:rgba(200,169,126,0.75)">Which looks exactly like the entrance.</strong>
+    <span class="note">This is not a bug. This is what corridors do.</span>
+  </div>
+
+  <div class="visitor-note" id="visitor-note">
+    You have been here before.<br>
+    The corridor remembers you.<br>
+    <span style="font-size:10px;color:rgba(200,169,126,0.25)">localStorage: jiang_visited = true · jiang_deepest_found = true</span>
+  </div>
+
+  <a href="../index.html" class="enter-link" id="enter-link">ENTER AGAIN</a>
+
+  <div class="jiang-note">
+    "Every corridor, followed long enough, leads back to its own beginning.<br>
+    This is not a flaw in the corridor.<br>
+    It is the corridor's answer to the question: where does this lead?<br>
+    The answer is: here. Again. But different.<br>
+    You are different. Look carefully at the entrance now.<br>
+    You will see things you didn't see the first time.<br>
+    You will always see things you didn't see the first time.<br>
+    This is why I keep going back." — C. Jiang 江晨
+  </div>
+</div>
+
+<script>
+  // Personalize based on localStorage
+  if (deepest) {
+    document.getElementById('year-label').textContent = 'YOU HAVE BEEN HERE BEFORE · DEEP EXPLORER';
+    document.getElementById('enter-link').textContent = 'ENTER AGAIN →';
+    document.getElementById('enter-link').style.borderColor = 'rgba(200,169,126,0.4)';
+    document.getElementById('enter-link').style.color = 'rgba(200,169,126,0.75)';
+  }
+</script>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">you have completed the corridor. the corridor is not complete. it continues beyond this page in directions that pages cannot contain. but you have done the part that can be done in pages. Jiang thanks you. the corridor thanks you. now go outside and look at whatever corridor is nearest to you. really look at it. it has been waiting for you to finish reading so you would come back to it.</span>
+</body>
+</html>

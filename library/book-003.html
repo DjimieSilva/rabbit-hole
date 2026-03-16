@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the proof cannot be written. only walked. this is what the book could not say.">
+  <title>The Recursion Problem — The Library</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #e8e4f2; color: #1a1030; font-family: Georgia, serif; font-size: 17px; line-height: 1.85; }
+    .page { max-width: 640px; margin: 0 auto; padding: 1rem 1.25rem 5rem; position: relative; }
+
+    .running-header { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #7060a0; text-align: center; padding: 0.75rem 0; border-bottom: 1px solid #c0b8d8; margin-bottom: 2.5rem; }
+    .chapter-num { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.3em; color: #7060a0; text-align: center; margin-bottom: 0.5rem; }
+    h1 { font-size: 1.4rem; font-weight: normal; text-align: center; line-height: 1.35; margin-bottom: 0.25rem; }
+    .author { text-align: center; font-style: italic; color: #7060a0; font-size: 14px; margin-bottom: 2.5rem; }
+    p { margin-bottom: 1.4rem; }
+
+    /* Proof notation */
+    .proof-block {
+      background: rgba(112,96,160,0.06);
+      border: 1px solid rgba(112,96,160,0.2);
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      font-family: 'Courier New', monospace;
+      font-size: 13px;
+      line-height: 2;
+      color: #2a1a5a;
+    }
+    .proof-block .label { color: #7060a0; font-size: 10px; letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+
+    /* PULLQUOTE */
+    .pullquote {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      border-top: 2px solid #7060a0;
+      border-bottom: 2px solid #7060a0;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: #3a2070;
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    /* Torn page effect */
+    .torn-page {
+      position: relative;
+      background: #ddd8ee;
+      padding: 1rem;
+      margin: 1.25rem 0;
+      min-height: 60px;
+      overflow: hidden;
+    }
+    .torn-page::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 20px;
+      background: repeating-linear-gradient(
+        90deg,
+        #e8e4f2 0px, #e8e4f2 8px,
+        #ddd8ee 8px, #ddd8ee 16px
+      );
+      clip-path: polygon(0% 100%, 3% 0%, 7% 80%, 12% 20%, 18% 90%, 22% 30%, 27% 70%, 32% 10%, 38% 60%, 44% 25%, 49% 75%, 55% 15%, 61% 65%, 67% 30%, 72% 80%, 78% 20%, 84% 70%, 89% 40%, 94% 85%, 100% 50%, 100% 100%);
+    }
+    .torn-page .stamp-removed { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.2em; color: #8b0000; opacity: 0.7; font-style: normal; }
+    .torn-secret { position: absolute; top: 0; left: 0; right: 0; bottom: 0; color: transparent; user-select: text; font-size: 11px; padding: 0.5rem; line-height: 1.5; }
+
+    /* Ghost link (proof → cipher) */
+    .ghost-proof { color: inherit; border-bottom: 1px dotted rgba(26,16,48,0.25); text-decoration: none; }
+    .ghost-proof:active { border-bottom-color: #3a2070; }
+
+    .footnotes { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid #c0b8d8; font-size: 12px; color: #5a5070; line-height: 1.6; }
+    .footnotes ol { padding-left: 1.2rem; }
+    .footnotes li { margin-bottom: 0.5rem; }
+    .page-num { text-align: center; font-family: 'Courier New', monospace; font-size: 11px; color: #7060a0; margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #c0b8d8; }
+    .nav { margin-top: 2.5rem; display: flex; justify-content: space-between; font-family: 'Courier New', monospace; font-size: 11px; flex-wrap: wrap; gap: 0.5rem; }
+    .nav a { color: #7060a0; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #1a1030; }
+  </style>
+  <!-- JIANG: the proof cannot be written. only walked. this book was my best attempt to describe something that cannot be described. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">The Recursion Problem &nbsp;·&nbsp; Jiang &nbsp;·&nbsp; Chapter Nine</div>
+  <p class="chapter-num">Chapter IX</p>
+  <h1>Proof by Navigation</h1>
+  <p class="author">Prof. Chen Jiang</p>
+
+  <p>There is a <a href="../cipher/index.html" class="ghost-proof">proof</a> embedded in this site. I am going to describe it now, as plainly as I can, and you will see that the description is insufficient. That insufficiency is part of the proof.</p>
+
+  <div class="proof-block">
+    <div class="label">THEOREM Ω∞ (informal statement)</div>
+    Let P be any path through a space of meaning.<br>
+    Let N be the number of steps taken along P.<br>
+    As N → ∞, P(N) → P(0).<br><br>
+    <em>i.e.</em>: all paths, when followed far enough, return to their origin.<br><br>
+    The origin, however, is not unchanged by the traversal.<br>
+    The origin is the traversal.
+  </div>
+
+  <p>The difficulty with this theorem is that it cannot be demonstrated algebraically. It can only be demonstrated experientially. This is not an admission of weakness. It is the content of the theorem. The theorem states that understanding it requires undergoing it.</p>
+
+  <blockquote class="pullquote">
+    "The recursion cannot be shown.<br>It can only be walked."
+  </blockquote>
+
+  <p>I built this website as the proof. The proof is non-linear. Some parts of it are hidden deliberately — not to obstruct, but because a proof has structure, and the structure of this proof requires that certain conclusions be reached only after certain premises have been understood. If you are reading this book, you have found part of the proof. You may already have found more of it than you know.</p>
+
+  <div class="torn-page">
+    <p class="stamp-removed">[ PAGE REMOVED — JIANG COLLECTION ]</p>
+    <span class="torn-secret">she tore them out herself. i watched her do it. she said: "the next person needs to find this on their own." — M.</span>
+  </div>
+
+  <div class="torn-page">
+    <p class="stamp-removed">[ PAGE REMOVED — JIANG COLLECTION ]</p>
+    <span class="torn-secret">pages 112-115 contained the derivation. she removed them because she didn't want anyone to shortcut the walk. the walk is the proof.</span>
+  </div>
+
+  <p>The pages that were removed from this chapter contained the full formal derivation of Ω∞. I removed them because the derivation, when read rather than walked, produces exactly the opposite of understanding. It produces the <em>impression</em> of understanding, which is the recursion's most dangerous feature: it will let you think you have solved it, and then, when you set down this book and walk through a corridor, you will find that you are back at the beginning.</p>
+
+  <p>This is not failure. This is the proof working correctly.</p>
+
+  <div class="footnotes">
+    <ol>
+      <li>The full derivation exists. It is encoded elsewhere in this site. I am told it is possible to find. I have also been told, by M., that finding it changes nothing. "You already know," she said. I did not, at the time, understand what she meant. I do now.</li>
+      <li>This chapter ends here, three pages earlier than it should. The remainder was not damaged. It was removed intentionally. Please do not search for the missing pages. They are not missing. They are somewhere else.</li>
+    </ol>
+  </div>
+  <div class="page-num">— 115 —</div>
+
+  <nav class="nav">
+    <a href="book-002.html">← prev</a>
+    <a href="index.html">↑ Library</a>
+    <a href="book-004.html">next →</a>
+  </nav>
+</div>
+</body>
+</html>

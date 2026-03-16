@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="You are at the door. The door is open. It was open when you arrived.">
+  <title>The Door — The Basement</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #04060a;
+      color: #787878;
+      font-family: 'Courier New', monospace;
+      font-size: 15px;
+      line-height: 1.9;
+      min-height: 100vh;
+    }
+    .page { max-width: 580px; margin: 0 auto; padding: 3rem 1.25rem 6rem; }
+
+    /* Door SVG illustration */
+    .door-visual {
+      margin: 0 auto 2rem;
+      width: 140px;
+      position: relative;
+    }
+    .door-frame {
+      width: 100px;
+      height: 160px;
+      margin: 0 auto;
+      border: 3px solid #303030;
+      border-bottom: none;
+      position: relative;
+      background: #060a0e;
+    }
+    .door-panel {
+      position: absolute;
+      inset: 8px;
+      border: 1px solid #222;
+    }
+    .door-knob {
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #404030;
+      transform: translateY(-50%);
+    }
+    .door-shadow {
+      position: absolute;
+      bottom: -3px;
+      left: -20px;
+      right: -20px;
+      height: 20px;
+      background: radial-gradient(ellipse, rgba(0,0,0,0.5) 0%, transparent 70%);
+    }
+    .door-label {
+      text-align: center;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: #303030;
+      margin-top: 0.75rem;
+    }
+
+    h1 { font-size: 1.1rem; color: #505050; margin-bottom: 1.5rem; letter-spacing: 0.05em; }
+
+    p { color: #606060; margin-bottom: 1.25rem; font-size: 13px; }
+
+    .jiang-note {
+      border-left: 2px solid #303030;
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      color: #505050;
+      font-style: italic;
+      font-size: 13px;
+    }
+
+    .temperature {
+      font-size: 11px;
+      color: #353535;
+      margin: 1rem 0;
+      letter-spacing: 0.1em;
+    }
+
+    .descent-link {
+      display: block;
+      margin: 2.5rem 0;
+      padding: 1rem;
+      text-align: center;
+      text-decoration: none;
+      color: #505050;
+      border: 1px solid #2a2a2a;
+      font-size: 12px;
+      letter-spacing: 0.3em;
+      transition: all 0.4s;
+    }
+    .descent-link:active { border-color: #505050; color: #787878; }
+
+    .nav { margin-top: 2.5rem; font-size: 11px; display: flex; gap: 1rem; }
+    .nav a { color: #303030; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #606060; }
+  </style>
+  <!-- JIANG: The door was open. I had expected to need the key. The door was already open. This is when I began to understand that I was not finding this place. This place was finding me. -->
+</head>
+<body>
+<div class="page">
+  <div class="door-visual" aria-label="An open door leading downward">
+    <div class="door-frame">
+      <div class="door-panel"></div>
+      <div class="door-knob"></div>
+      <div class="door-shadow"></div>
+    </div>
+    <div class="door-label">THE DOOR · OPEN</div>
+  </div>
+
+  <h1>You are at the door.</h1>
+
+  <p>The door is open. You do not remember opening it.</p>
+
+  <p>Beyond the door: steps. Stone. Going down. The light below is not artificial — there are no fixtures, no bulbs, nothing that explains why you can see. But you can see. The steps are dry. There are fourteen of them. You counted them the first time. You will count them again on the way back, and get a different number.</p>
+
+  <div class="jiang-note">
+    "I had been building up to this for three years. The greenhouse door. The staircase I could see through the glass. The fountain water that tasted like memory. I thought I was investigating something. I was not investigating anything. I was being invited." — C. Jiang, written at the top of the stairs, 2022-02-14
+  </div>
+
+  <div class="temperature">AIR TEMPERATURE AT THRESHOLD: measurably colder below. approximately 4°C. exact measurement uncertain — thermometer behaved oddly near the bottom step.</div>
+
+  <p>The walls of the staircase are stone. They are older than the house. Older, possibly, than anything above them. There are marks on the walls. At first they look like scratches. They are not scratches. They are characters in a script that has not yet been identified. They are also, somehow, familiar — as if you have read them before, in another language, and have forgotten the translation.</p>
+
+  <p>At the bottom of the stairs: a corridor.</p>
+
+  <a href="01.html" class="descent-link">→ DESCEND</a>
+
+  <nav class="nav">
+    <a href="../garden/greenhouse.html">← greenhouse</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">fourteen steps going down. on the way back Jiang counted seventeen. she counted again: twelve. she stopped counting after that.</span>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Level 4. The corridor is not a corridor anymore. Or it is more of one.">
+  <title>Basement — Level 4</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #010205; color: #484e58; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.9; min-height: 100vh; }
+    .page { max-width: 560px; margin: 0 auto; padding: 3rem 1.25rem 6rem; }
+
+    .level-tag { font-size: 9px; letter-spacing: 0.4em; color: #1e2228; margin-bottom: 1rem; }
+
+    .corridor-view { margin: 1.5rem 0; width: 100%; }
+
+    h2 { font-size: 1rem; color: #383e48; margin: 1.5rem 0 0.75rem; }
+    p { color: #383e48; margin-bottom: 1rem; font-size: 13px; }
+
+    .jiang-voice { border-left: 2px solid #141820; padding-left: 0.75rem; margin: 1.25rem 0; font-style: italic; color: #282e38; font-size: 12px; }
+
+    /* Branch indicator */
+    .branch-diagram {
+      margin: 1.5rem 0;
+      font-size: 11px;
+      color: #252830;
+      line-height: 2;
+    }
+    .branch-highlight { color: #383e48; }
+    .branch-dim { color: #1e2228; }
+
+    .observation { font-size: 11px; color: #1e2228; margin: 0.5rem 0; }
+
+    .nav-options { margin: 2rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .nav-forward { display: flex; padding: 0.85rem 1rem; text-decoration: none; color: #282e38; border: 1px solid #141820; font-size: 11px; letter-spacing: 0.2em; min-height: 44px; align-items: center; }
+    .nav-forward:active { border-color: #383e48; color: #484e58; }
+    .nav-forward.primary { border-color: #1e2530; color: #303844; }
+
+    .nav { margin-top: 2rem; font-size: 11px; display: flex; gap: 1rem; }
+    .nav a { color: #1e2228; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #484e58; }
+  </style>
+  <!-- JIANG: Level 4. The corridor branches. There is a left passage and a right passage. They look identical. I took a coin from my pocket and flipped it. Heads: right. I got heads. I went right. The right passage leads back to this junction. I am writing this at the junction, having returned from the right. I am going to try left. -->
+</head>
+<body>
+<div class="page">
+  <div class="level-tag">BASEMENT · LEVEL 4 · DEPTH: UNCERTAIN</div>
+
+  <svg class="corridor-view" viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" aria-label="Corridor that branches in two directions">
+    <rect width="320" height="180" fill="#010205"/>
+    <!-- Main floor -->
+    <polygon points="0,180 320,180 200,115 120,115" fill="#050810"/>
+    <!-- Main ceiling -->
+    <polygon points="0,0 320,0 200,65 120,65" fill="#030508"/>
+    <!-- Left main wall -->
+    <polygon points="0,0 120,65 120,115 0,180" fill="#04080e"/>
+    <!-- Right main wall -->
+    <polygon points="320,0 200,65 200,115 320,180" fill="#030710"/>
+    <!-- Main corridor forward -->
+    <rect x="120" y="65" width="80" height="50" fill="#020407"/>
+    <!-- Branch junction - split -->
+    <line x1="160" y1="90" x2="120" y2="65" stroke="#0e1218" stroke-width="0.5"/>
+    <line x1="160" y1="90" x2="200" y2="65" stroke="#0e1218" stroke-width="0.5"/>
+    <!-- Left branch indicator -->
+    <polygon points="120,65 75,45 75,90 120,115" fill="#03060c" stroke="#0c0f14" stroke-width="0.5"/>
+    <text x="82" y="80" fill="#0e1218" font-size="8">LEFT</text>
+    <!-- Right branch indicator -->
+    <polygon points="200,65 245,45 245,90 200,115" fill="#03060c" stroke="#0c0f14" stroke-width="0.5"/>
+    <text x="210" y="80" fill="#0e1218" font-size="8">RIGHT</text>
+    <!-- Dim light from junction -->
+    <radialGradient id="jlight" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#101826" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#010205" stop-opacity="0"/>
+    </radialGradient>
+    <circle cx="160" cy="90" r="30" fill="url(#jlight)"/>
+    <circle cx="160" cy="90" r="3" fill="#0c1018"/>
+  </svg>
+
+  <h2>The corridor branches.</h2>
+
+  <p>Two passages. Left and right. They are identical in every measurable respect: same width, same height, same temperature, same darkness, same faint smell of old paper and cold stone. I have entered both. I can report the following:</p>
+
+  <div class="branch-diagram">
+    <span class="branch-dim">───── JUNCTION ─────</span><br>
+    <span class="branch-dim">LEFT  ──►  [measured: 40m]  ──►  </span><span class="branch-highlight">dead end? (or beginning)</span><br>
+    <span class="branch-dim">RIGHT ──►  [measured: 40m]  ──►  </span><span class="branch-highlight">this junction</span>
+  </div>
+
+  <p>The right passage, after approximately forty metres, returns to this junction. I measured the distance. I checked the orientation. There should not be a loop. The geometry does not permit a loop. There is a loop.</p>
+
+  <div class="jiang-voice">
+    "I have been trying to decide what this means. My current best hypothesis: the basement does not have fixed geometry. It is arranged — and I want to use this word carefully — it is arranged around the person inside it. You get what you need. I do not know yet what I need. The left passage has a dead end. I think. I felt something when I reached the end. Not a wall. Something else. I turned around. I am going back." — C. Jiang
+  </div>
+
+  <div class="observation">// Coin flip result: heads (right). Right leads back here. Left is — something else.</div>
+  <div class="observation">// Time elapsed so far: I cannot verify. Phone has no signal. Watch shows 14:32. I entered at approximately 14:30. This seems consistent. I do not trust it.</div>
+
+  <div class="nav-options">
+    <a href="05.html" class="nav-forward primary">→ GO LEFT</a>
+    <a href="04.html" class="nav-forward">→ GO RIGHT (returns to junction)</a>
+  </div>
+
+  <nav class="nav">
+    <a href="03.html">← level 3</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the right passage loops because the corridor is testing her. every person who descends here faces this junction. every one of them eventually goes left. the ones who chose right thirty times before going left are still here.</span>
+</body>
+</html>

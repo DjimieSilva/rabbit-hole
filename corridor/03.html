@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: did you find the door? not everyone does. it is in the left wall. it has always been there.">
+  <title>Corridor 3 — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #1c1c1c; color: #d4d4d4; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; height: 100%; overflow: hidden; }
+    .scene { width: 100%; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .corridor-wrap { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .overlay { position: relative; z-index: 10; text-align: center; pointer-events: none; }
+    .corridor-num { font-size: 11px; letter-spacing: 0.4em; color: rgba(212,212,212,0.3); margin-bottom: 1rem; font-family: 'Courier New', monospace; }
+    .nav { position: fixed; bottom: 2rem; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 2rem; z-index: 20; }
+    .nav a { color: rgba(212,212,212,0.35); text-decoration: none; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.2em; padding: 0.75rem 1rem; min-height: 44px; display: flex; align-items: center; transition: color 0.3s; }
+    .nav a:active { color: rgba(212,212,212,0.9); }
+
+    /* THE SECRET DOOR — hidden link in left wall */
+    .secret-door-link {
+      position: fixed;
+      left: 0;
+      top: 30%;
+      width: 18%;
+      height: 35%;
+      z-index: 15;
+      text-decoration: none;
+      color: transparent;
+      background: transparent;
+    }
+  </style>
+  <!-- JIANG: did you find the door? not everyone does. it is in the left wall. it leads somewhere the map doesn't show. -->
+</head>
+<body>
+<div class="scene">
+  <div class="corridor-wrap">
+    <svg viewBox="0 0 375 600" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%">
+      <polygon points="0,0 187,240 0,600" fill="#222222"/>
+      <polygon points="375,0 187,240 375,600" fill="#232323"/>
+      <polygon points="0,0 375,0 187,240" fill="#202020"/>
+      <polygon points="0,600 375,600 187,240" fill="#1e1e1e"/>
+      <line x1="0" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="375" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="0" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="375" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="80" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.6"/>
+      <line x1="295" y1="0" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.6"/>
+      <line x1="80" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.5"/>
+      <line x1="295" y1="600" x2="187" y2="240" stroke="#2a2a2a" stroke-width="0.5" opacity="0.5"/>
+      <!-- Correct wall number 3 -->
+      <text x="55" y="300" fill="rgba(212,212,212,0.15)" font-family="Courier New" font-size="18" letter-spacing="2">3</text>
+      <!-- THE SIDE DOOR in left wall — barely visible, same color as wall -->
+      <rect x="8" y="180" width="38" height="70" fill="#232323" stroke="#272727" stroke-width="0.5"/>
+      <circle cx="43" cy="215" r="2" fill="#292929"/>
+      <!-- End door -->
+      <rect x="175" y="218" width="24" height="40" fill="#252020" stroke="#3a2a2a" stroke-width="0.5"/>
+      <circle cx="196" cy="239" r="1.5" fill="#4a3a3a"/>
+      <!-- Scuff in yet another position -->
+      <ellipse cx="140" cy="420" rx="10" ry="3" fill="rgba(120,100,80,0.12)" transform="rotate(5 140 420)"/>
+    </svg>
+  </div>
+  <div class="overlay">
+    <div class="corridor-num">CORRIDOR &nbsp;·&nbsp; 03 / 08</div>
+  </div>
+</div>
+
+<!-- SECRET DOOR LINK — clicking left wall area goes to basement -->
+<a href="../basement/door.html" class="secret-door-link" title="JIANG: this door was always here" aria-label="a door in the wall"></a>
+
+<nav class="nav">
+  <a href="02.html">← back</a>
+  <a href="04.html">forward →</a>
+</nav>
+<span style="position:fixed;bottom:0;left:50%;font-size:1px;color:transparent;user-select:text;pointer-events:none">there is a door in the left wall. it has always been there. tap the left side of the corridor to find it.</span>
+</body>
+</html>

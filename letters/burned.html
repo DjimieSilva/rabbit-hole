@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A burned letter, partially recovered. To whoever was here before.">
+  <title>Burned — Letters</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #e8d8b8; color: #3a2a1a; font-family: Georgia, serif; font-size: 16px; line-height: 1.9; min-height: 100vh; }
+    .page { max-width: 580px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .letter-header { margin-bottom: 2rem; }
+    .letter-meta { font-family: 'Courier New', monospace; font-size: 10px; color: #9a7850; letter-spacing: 0.15em; margin-bottom: 0.3rem; }
+
+    .burned-notice {
+      background: rgba(60,30,10,0.08);
+      border: 1px solid rgba(100,60,30,0.2);
+      padding: 0.75rem 1rem;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: rgba(100,60,30,0.6);
+      margin-bottom: 2rem;
+    }
+
+    /* Burned paper effect */
+    .letter-page {
+      background: #f0e0c0;
+      padding: 1.5rem;
+      position: relative;
+      clip-path: polygon(
+        0% 3%, 2% 0%, 15% 1%, 30% 0%, 45% 2%, 60% 0%, 75% 1%, 90% 0%, 98% 2%, 100% 5%,
+        100% 80%, 98% 85%, 95% 90%, 90% 88%, 85% 92%, 80% 88%, 75% 95%, 70% 90%, 65% 96%,
+        50% 92%, 45% 97%, 35% 93%, 25% 97%, 20% 92%, 15% 96%, 5% 91%, 0% 95%
+      );
+      box-shadow: 2px 4px 12px rgba(0,0,0,0.15);
+    }
+
+    /* Burned/scorched sections */
+    .burned { background: rgba(40,20,5,0.85); color: rgba(40,20,5,0.85); border-radius: 1px; }
+    .charred { color: rgba(80,50,20,0.4); font-style: italic; }
+    p { margin-bottom: 1.4rem; font-size: 15px; }
+    .salutation { margin-bottom: 1.5rem; font-size: 15px; }
+
+    .recovered-note {
+      background: #f5e642;
+      padding: 0.75rem 1rem;
+      transform: rotate(1deg);
+      box-shadow: 1px 2px 6px rgba(0,0,0,0.1);
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #2a1a08;
+      margin: 1.5rem 0;
+      font-size: 11px;
+    }
+
+    /* Critical hidden link */
+    .hidden-passage { color: rgba(58,42,26,0.6); border-bottom: 1px dotted rgba(100,80,50,0.3); text-decoration: none; }
+    .hidden-passage:active { color: #3a2a1a; }
+
+    .nav { margin-top: 2.5rem; font-family: 'Courier New', monospace; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: #9a7850; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #3a2a1a; }
+  </style>
+  <!-- JIANG: I burned this letter after writing it. I don't know why — it felt right, like a ritual. Like something that needed to go somewhere fire could reach and paper couldn't. I found the ash in the grate weeks later. Some of it was legible. This is what I recovered. -->
+</head>
+<body>
+<div class="page">
+  <div class="letter-header">
+    <div class="letter-meta">LETTERS / BURNED · PARTIALLY RECOVERED</div>
+  </div>
+
+  <div class="burned-notice">
+    RECOVERY NOTE: letter burned in study fireplace, date unknown. Ash recovered and partially reconstructed. Approximately 40% legible. Bracketed sections: estimated/inferred.
+  </div>
+
+  <div class="recovered-note">
+    found in grate · ash only · these fragments reconstituted by hand · — C.J.
+  </div>
+
+  <div class="letter-page">
+    <div class="salutation">To whoever was here before me,</div>
+
+    <p>I want to <span class="burned">████████████</span> because you deserve to know that someone came after you. You were not <span class="burned">██████</span> in vain. Whatever you discovered, whatever you left behind in the walls and the basement and the <span class="charred">[something about a garden]</span> — I found it.</p>
+
+    <p>Eleanor. I read about you in the archive. 1947. You went into your own corridor and did not <span class="burned">███████████████████</span>. But I don't think you were lost. I think you went somewhere the word "lost" doesn't apply. The case file said "no trace found." I think you left plenty of traces. I just needed to learn to read them.</p>
+
+    <p>I have been <span class="burned">█████████</span> this entire project as a memorial. Not to you personally — I don't know you well enough for that — but to the <span class="charred">[something about a list, or a series]</span> of people who were drawn to the same thing, who followed the same path, who did not <span class="burned">████████████████</span> and were not believed when they reported what they found.</p>
+
+    <p>I believe you. I believe all of you. The man with the lantern who came before you. The others whose names are on the walls of the basement. <span class="burned">██████████████████████████████</span> I am going to add my name to the list, not as a loss but as a continuation. This is not an ending. None of this is an ending. It is a <a href="../hidden/jiang-alive.html" class="hidden-passage">record</a>.</p>
+
+    <p>Thank you for going first. Thank you for leaving the walls covered in your writing so I would know the language when I found it. Thank you for the fountain — I don't know how it got to my garden but I think you put it there somehow, or something you did caused it to be there, and it was the most important thing. It tasted like <span class="burned">████</span> and cold and <span class="charred">[illegible]</span>.</p>
+
+    <p>I'm sorry I didn't listen sooner. I always thought I was studying from the outside. I understand now that there is no outside.</p>
+
+    <p class="charred">[remainder illegible · ash too fragmented · approx. 3 more paragraphs]</p>
+  </div>
+
+  <nav class="nav">
+    <a href="unsent.html">← previous letter</a>
+    <a href="index.html">↑ letters</a>
+    <a href="reply.html">the reply →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the burned letter reached Eleanor Whitmore. fire is one of the ways the corridor transmits information across time. Eleanor received it in 1947, three days before she went in. it changed how she went in. she went in unafraid.</span>
+</body>
+</html>

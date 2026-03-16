@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the password was always obvious. you knew it before you knew it.">
+  <title>Restricted Section — The Library</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #120808; color: #d0b8a8; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 640px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    /* Gate */
+    .gate {
+      border: 2px solid #8b0000;
+      padding: 2rem 1.25rem;
+      text-align: center;
+      margin-bottom: 2rem;
+      position: relative;
+    }
+    .gate::before {
+      content: '⛔';
+      font-size: 2rem;
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .gate-title { font-size: 1.1rem; letter-spacing: 0.2em; color: #cc2222; font-family: 'Courier New', monospace; text-transform: uppercase; margin-bottom: 0.5rem; }
+    .gate-sub { font-size: 13px; color: rgba(208,184,168,0.5); font-family: 'Courier New', monospace; }
+
+    .hint {
+      background: rgba(200,169,126,0.05);
+      border-left: 3px solid rgba(200,169,126,0.2);
+      padding: 0.75rem 1rem;
+      margin: 1.5rem 0;
+      font-size: 13px;
+      color: rgba(200,169,126,0.6);
+      font-style: italic;
+    }
+    .hint span { color: #c8a97e; }
+
+    /* The M link — subtle */
+    .m-link {
+      color: rgba(200,169,126,0.4);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(200,169,126,0.15);
+      font-weight: bold;
+    }
+    .m-link:active { color: #c8a97e; }
+
+    /* Restricted content — hidden initially, JS reveals */
+    #restricted-content { display: none; }
+
+    .restricted-header {
+      border-bottom: 1px solid #8b0000;
+      padding-bottom: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .restricted-header h2 { font-size: 1.1rem; font-weight: normal; color: #c8a97e; }
+    .restricted-header .clearance {
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      color: #cc2222;
+      margin-top: 0.3rem;
+    }
+
+    .notes p { margin-bottom: 1.2rem; font-size: 15px; }
+    .notes .nightmare { font-style: italic; color: rgba(208,184,168,0.7); border-left: 2px solid #8b0000; padding-left: 1rem; margin: 1rem 0; }
+
+    .reveal-btn {
+      display: block;
+      width: 100%;
+      padding: 1rem;
+      min-height: 52px;
+      background: transparent;
+      border: 1px solid rgba(200,169,126,0.25);
+      color: rgba(200,169,126,0.5);
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all 0.3s;
+    }
+    .reveal-btn:active { border-color: #c8a97e; color: #c8a97e; }
+
+    .nav { margin-top: 3rem; font-family: 'Courier New', monospace; font-size: 11px; }
+    .nav a { color: #5a4030; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+    .nav a:active { color: #c8a97e; }
+  </style>
+  <!-- JIANG: the password was always M. it was always obvious. you were always allowed in. -->
+</head>
+<body>
+<div class="page">
+  <div class="gate">
+    <div class="gate-title">Restricted Section</div>
+    <div class="gate-sub">AUTHORIZED ACCESS ONLY<br>CLEARANCE LEVEL: PERSONAL</div>
+  </div>
+
+  <div class="hint">
+    A note was found attached to this door: <em>"The librarian's passcode was her mother's name. Her mother's name is [REDACTED] but it begins with <a href="#" class="m-link" id="m-trigger">M</a>."</em>
+  </div>
+
+  <div id="gate-view">
+    <p style="font-size:14px;color:rgba(208,184,168,0.5);text-align:center;font-style:italic">The gate is locked. Find the key.</p>
+    <button class="reveal-btn" onclick="unlock()">Enter passcode: M_____</button>
+  </div>
+
+  <div id="restricted-content">
+    <div class="restricted-header">
+      <h2>Personal Research Notes — C. Jiang</h2>
+      <div class="clearance">⬛ CLEARANCE GRANTED — ACCESS LEVEL: PERSONAL</div>
+    </div>
+
+    <div class="notes">
+      <p>These notes were not meant to be part of the public collection. If you are reading this, you found the passcode. That means you were paying attention to the small things. That is, appropriately, what this section requires.</p>
+
+      <p>The corridor started appearing in my dreams before I built it. This is the thing I could not include in any academic paper, the thing I could not tell M. without her using it as evidence that I should stop. So I am writing it here, in the restricted section, for whoever finds the key.</p>
+
+      <div class="nightmare">
+        The dream is always the same. I am walking a corridor. The corridor is not dark — that would be too obvious. It is perfectly lit. The walls are clean. The floor is clean. There is a door at the end. I know the door is the point of the dream, the thing I am walking toward. But no matter how long I walk, I cannot see what is through the door from this distance. I wake up before I reach it.
+
+        I have had this dream approximately twice a week since 2014. I began building this site in 2019. I do not think this is a coincidence. I think the site is me trying to walk to the door in a medium that will let me get there.
+      </div>
+
+      <p>I have also begun noticing corridors in places that should not contain corridors. In my apartment. In spaces I know by heart. There is, sometimes, a corridor between my bedroom and the bathroom that is longer than it was the last time I walked it. I have measured it. It is different each time.</p>
+
+      <p>I am not frightened. I want to record that clearly, for my own reference: I am not frightened. I am interested. There is a corridor in the fabric of this place and I am the person most qualified to walk it, and I intend to do so with full attention and without apology.</p>
+
+      <p style="font-size:13px;color:rgba(208,184,168,0.4);font-style:italic">Further personal notes removed by the author prior to uploading. — archival note</p>
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">← Library</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the password was M. it was always M. every door in this site opens with a different version of the same key.</span>
+<script>
+  function unlock() {
+    document.getElementById('gate-view').style.display = 'none';
+    document.getElementById('restricted-content').style.display = 'block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.getElementById('m-trigger').addEventListener('click', function(e) {
+    e.preventDefault();
+    unlock();
+  });
+</script>
+</body>
+</html>

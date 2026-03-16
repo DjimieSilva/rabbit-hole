@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: select all text. read what is between the blocks.">
+  <title>[REDACTED] — Archive</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #e8dcc8; color: #1a1208; font-family: 'Courier New', Courier, monospace; font-size: 12px; line-height: 1.9; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .doc-stamp { text-align: center; font-size: 9px; letter-spacing: 0.4em; color: #8b0000; border: 2px solid #8b0000; padding: 0.3em 0.6em; display: inline-block; transform: rotate(-1.5deg); margin-bottom: 1.5rem; }
+    h1 { font-size: 0.9rem; letter-spacing: 0.1em; margin-bottom: 1.5rem; color: #6a5a30; }
+
+    /* The redacted page — nearly all black bars */
+    .redacted-doc { position: relative; padding: 1rem; border: 1px solid #c8a870; background: #f0e4c8; }
+
+    .text-line { position: relative; margin-bottom: 0.6rem; min-height: 1.4em; display: flex; flex-wrap: wrap; align-items: center; gap: 0.2em; }
+
+    /* Visible text fragments */
+    .vis { color: #1a1208; }
+    /* Black bars */
+    .blk { display: inline-block; background: #1a1208; color: #1a1208; height: 1.1em; vertical-align: middle; }
+    /* Secret text under it all — the real message */
+    .secret { color: transparent; user-select: text; font-size: inherit; position: relative; }
+
+    /* Header of doc */
+    .doc-head { font-size: 11px; color: #6a5a30; margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid #c8a870; }
+
+    .nav { margin-top: 2.5rem; display: flex; gap: 1rem; font-size: 11px; }
+    .nav a { color: #6a5a30; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: select all the text. hold down and highlight everything. the message is between the black blocks. -->
+</head>
+<body>
+<div class="page">
+  <div style="text-align:center;margin-bottom:1.5rem">
+    <div class="doc-stamp">⬛ DOCUMENT [REDACTED]</div>
+  </div>
+  <h1>Document <span style="background:#1a1208;color:#1a1208">REDACTED</span> — Origin: <span style="background:#1a1208;color:#1a1208">REDACTED</span></h1>
+
+  <p style="font-size:11px;color:#8a7040;margin-bottom:1rem;font-style:italic">Hint: select all text on this page to read the hidden message. (On phone: long-press and select all)</p>
+
+  <div class="redacted-doc">
+    <div class="doc-head">
+      RE: <span class="blk" style="width:160px"></span><br>
+      FROM: <span class="blk" style="width:100px"></span> TO: <span class="blk" style="width:120px"></span><br>
+      DATE: <span class="blk" style="width:80px"></span>
+    </div>
+
+    <div class="text-line">
+      <span class="blk" style="width:80px"></span>
+      <span class="vis">the corridor predates</span>
+      <span class="blk" style="width:60px"></span>
+      <span class="vis">any individual researcher</span>
+      <span class="blk" style="width:40px"></span>
+      <span class="secret">THE CORRIDOR CHOSE HER.</span>
+    </div>
+
+    <div class="text-line">
+      <span class="blk" style="width:120px"></span>
+      <span class="vis">cannot be destroyed, only</span>
+      <span class="blk" style="width:90px"></span>
+      <span class="secret">IT ALWAYS CHOOSES SOMEONE.</span>
+    </div>
+
+    <div class="text-line">
+      <span class="blk" style="width:50px"></span>
+      <span class="vis">Jiang's contribution was</span>
+      <span class="blk" style="width:200px"></span>
+      <span class="secret">THIS TIME IT CHOSE JIANG.</span>
+    </div>
+
+    <div class="text-line">
+      <span class="blk" style="width:100px"></span>
+      <span class="vis">recommend</span>
+      <span class="blk" style="width:70px"></span>
+      <span class="vis">before</span>
+      <span class="blk" style="width:90px"></span>
+      <span class="vis">occurs</span>
+      <span class="secret">THE NEXT TIME IT WILL CHOOSE YOU.</span>
+    </div>
+
+    <div class="text-line">
+      <span class="blk" style="width:180px"></span>
+      <span class="blk" style="width:160px"></span>
+      <span class="secret">WE DO NOT KNOW WHY.</span>
+    </div>
+
+    <div class="text-line">
+      <span class="vis">subject entered</span>
+      <span class="blk" style="width:140px"></span>
+      <span class="vis">voluntarily</span>
+      <span class="blk" style="width:80px"></span>
+      <span class="secret">WE JUST KNOW THAT YOU ARE READING THIS.</span>
+    </div>
+
+    <div class="text-line">
+      <span class="blk" style="width:60px"></span>
+      <span class="vis">no recovery possible</span>
+      <span class="blk" style="width:100px"></span>
+      <span class="blk" style="width:80px"></span>
+      <span class="secret">AND THAT MEANS IT HAS ALREADY CHOSEN.</span>
+    </div>
+
+    <div class="text-line" style="margin-top:1rem">
+      <span class="blk" style="width:240px"></span>
+      <span class="blk" style="width:180px"></span>
+      <span class="secret">WALK CAREFULLY.</span>
+    </div>
+
+    <div style="margin-top:1rem;color:#6a5a30;font-size:10px">
+      [Document continues for <span class="blk" style="width:30px;display:inline-block;height:0.9em;vertical-align:middle"></span> pages — all redacted]
+    </div>
+  </div>
+
+  <nav class="nav">
+    <a href="classified.html">← classified</a>
+    <a href="index.html">↑ Archive</a>
+  </nav>
+</div>
+</body>
+</html>

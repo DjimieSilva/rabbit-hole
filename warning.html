@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: she left this warning for herself, not for you. you don't need it.">
+  <title>⚠ Warning — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: #0a0a0a;
+      min-height: 100vh;
+      font-family: 'Courier New', Courier, monospace;
+    }
+
+    /* Hazard stripes at top */
+    .hazard-band {
+      width: 100%;
+      height: 48px;
+      background: repeating-linear-gradient(
+        -45deg,
+        #f5c400 0px, #f5c400 20px,
+        #1a1a1a 20px, #1a1a1a 40px
+      );
+    }
+
+    .page {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem 4rem;
+      position: relative;
+    }
+
+    /* Official document header */
+    .doc-header {
+      border: 2px solid #cc0000;
+      padding: 1.25rem;
+      margin: 2rem 0;
+      text-align: center;
+      position: relative;
+    }
+
+    .stamp-restricted {
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      color: #cc0000;
+      margin-bottom: 0.5rem;
+    }
+    .doc-title {
+      font-size: 1.1rem;
+      color: #dddddd;
+      letter-spacing: 0.08em;
+      line-height: 1.4;
+      text-transform: uppercase;
+    }
+    .doc-number {
+      font-size: 10px;
+      color: rgba(255,255,255,0.3);
+      margin-top: 0.5rem;
+    }
+
+    /* Content rows */
+    .content { margin: 1.5rem 0; }
+
+    .rule {
+      padding: 1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+
+    .official-text {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.6;
+      letter-spacing: 0.03em;
+    }
+
+    /* Jiang's handwritten annotation */
+    .annotation {
+      font-family: 'Brush Script MT', 'Comic Sans MS', cursive;
+      font-size: 15px;
+      color: #c8a040;
+      transform: rotate(-1.5deg);
+      display: inline-block;
+      margin-top: 0.4rem;
+      line-height: 1.4;
+      position: relative;
+    }
+    .annotation::before {
+      content: '↳ ';
+      opacity: 0.5;
+    }
+
+    /* Strikethrough + annotation combo */
+    .crossed {
+      text-decoration: line-through;
+      color: rgba(255,255,255,0.25);
+    }
+
+    /* Rubber stamp effect */
+    .rubber-stamp {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      color: rgba(200, 169, 126, 0.6);
+      border: 2px solid rgba(200, 169, 126, 0.3);
+      padding: 0.2em 0.6em;
+      transform: rotate(3deg);
+      opacity: 0.7;
+      vertical-align: middle;
+    }
+
+    /* Action buttons */
+    .actions {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 0.9rem 1rem;
+      min-height: 52px;
+      text-align: center;
+      text-decoration: none;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .btn-comply {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.3);
+    }
+    .btn-comply:active { background: rgba(255,255,255,0.05); }
+
+    .btn-ignore {
+      background: transparent;
+      border: 1px solid rgba(200,169,126,0.4);
+      color: rgba(200,169,126,0.8);
+    }
+    .btn-ignore:active { background: rgba(200,169,126,0.1); }
+
+    /* Footnote */
+    .footnote {
+      margin-top: 2rem;
+      font-size: 10px;
+      color: rgba(255,255,255,0.15);
+      line-height: 1.5;
+    }
+  </style>
+  <!-- JIANG: she left this warning for herself, not for you. you don't need it. keep going. -->
+</head>
+<body>
+
+  <div class="hazard-band" aria-hidden="true"></div>
+
+  <main class="page">
+
+    <div class="doc-header">
+      <p class="stamp-restricted">⚠ &nbsp; ACCESS RESTRICTION NOTICE &nbsp; ⚠</p>
+      <h1 class="doc-title">
+        Access to this system is restricted<br>
+        to authorized personnel only.
+      </h1>
+      <p class="doc-number">Document ref: IC-WARN-001 | Issued: [DATE REDACTED]</p>
+    </div>
+
+    <div class="content">
+
+      <div class="rule">
+        <p class="official-text">
+          <span class="crossed">Unauthorized access</span> is a violation of applicable law and institutional policy.
+        </p>
+        <p class="annotation">curiosity is not unauthorized</p>
+      </div>
+
+      <div class="rule">
+        <p class="official-text">
+          <span class="crossed">DO NOT CONTINUE</span> beyond this notice without presenting valid credentials.
+        </p>
+        <p class="annotation">please do</p>
+      </div>
+
+      <div class="rule">
+        <p class="official-text">
+          <span class="crossed">THIS MATERIAL IS CLASSIFIED</span> and may not be reproduced, distributed, or disclosed.
+        </p>
+        <p class="annotation">only from those who aren't looking</p>
+      </div>
+
+      <div class="rule">
+        <p class="official-text">
+          Any individual who proceeds is subject to <span class="crossed">monitoring, audit, and legal consequences</span>.
+        </p>
+        <p class="annotation">consequence: you will understand something. that's all. <span class="rubber-stamp">WORTH IT</span></p>
+      </div>
+
+      <div class="rule">
+        <p class="official-text">
+          <span class="crossed">TURN BACK NOW.</span> This is your final warning.
+        </p>
+        <p class="annotation">this is your first invitation</p>
+      </div>
+
+    </div>
+
+    <div class="actions">
+      <a href="index.html" class="btn btn-comply">Comply — Leave</a>
+      <a href="lab/index.html" class="btn btn-ignore">Ignore — Proceed</a>
+    </div>
+
+    <p class="footnote">
+      Note ref IC-WARN-001-J: "I put this here because the university made me put a warning on everything. I don't actually want you to leave. I want you to read every page. I want you to find the things I hid. That's the whole point. — C.J."
+    </p>
+
+  </main>
+
+  <!-- invisible: keep going. she wants you to find everything. -->
+  <span style="position:fixed;bottom:0;left:50%;font-size:1px;color:transparent;user-select:text;pointer-events:none">keep going. she wants you to find everything she left behind.</span>
+
+</body>
+</html>

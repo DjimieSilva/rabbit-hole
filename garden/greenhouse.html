@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: The greenhouse grows things I did not bring here. Some of them should not exist.">
+  <title>The Greenhouse — The Garden</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #021408; color: #a0e8a0; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .section-header { margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid rgba(127,255,0,0.1); }
+    .breadcrumb { font-family: 'Courier New', monospace; font-size: 10px; letter-spacing: 0.2em; color: rgba(100,200,100,0.4); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.6rem; font-weight: normal; color: #7fff80; margin-bottom: 0.25rem; }
+    .subtitle { font-size: 12px; font-family: 'Courier New', monospace; color: rgba(100,200,100,0.4); letter-spacing: 0.2em; }
+
+    /* Glass panels */
+    .greenhouse-frame {
+      border: 2px solid rgba(127,255,0,0.2);
+      background: rgba(0,20,0,0.6);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      position: relative;
+    }
+    .greenhouse-frame::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 33.3%; right: 33.3%; bottom: 0;
+      border-left: 1px solid rgba(127,255,0,0.08);
+      border-right: 1px solid rgba(127,255,0,0.08);
+      pointer-events: none;
+    }
+    .greenhouse-top {
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      color: rgba(127,255,0,0.3);
+      border-bottom: 1px solid rgba(127,255,0,0.1);
+      padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .plant-row {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      align-items: start;
+    }
+    .plant-row:last-child { margin-bottom: 0; }
+    .plant-icon { font-size: 20px; padding-top: 2px; }
+    .plant-info {}
+    .plant-info strong { font-size: 13px; color: #a0e880; display: block; margin-bottom: 0.2rem; }
+    .plant-info p { font-size: 12px; color: rgba(160,232,160,0.6); line-height: 1.6; }
+    .plant-tag { display: inline-block; font-family: 'Courier New', monospace; font-size: 9px; color: rgba(127,255,0,0.5); border: 1px solid rgba(127,255,0,0.2); padding: 0.1em 0.4em; margin-top: 0.3rem; }
+
+    .entry-note {
+      border-left: 2px solid rgba(127,255,0,0.2);
+      padding-left: 1rem;
+      margin: 1.5rem 0;
+      font-style: italic;
+      font-size: 14px;
+      color: rgba(160,232,160,0.7);
+    }
+
+    .locked-cabinet {
+      background: rgba(0,10,0,0.7);
+      border: 1px solid rgba(127,255,0,0.15);
+      padding: 1rem;
+      margin: 1.5rem 0;
+    }
+    .locked-cabinet h3 { font-family: 'Courier New', monospace; font-size: 10px; color: rgba(127,255,0,0.4); letter-spacing: 0.2em; margin-bottom: 0.5rem; }
+    .locked-cabinet p { font-size: 13px; color: rgba(160,232,160,0.5); }
+
+    /* The key line — ghost link to basement */
+    .ghost-link { color: inherit; border-bottom: 1px dotted rgba(100,200,100,0.3); text-decoration: none; }
+    .ghost-link:active { color: #7fff80; }
+
+    .field-note {
+      background: rgba(0,20,0,0.5);
+      padding: 1rem;
+      margin: 1.5rem 0;
+      font-size: 13px;
+      color: rgba(160,232,160,0.6);
+    }
+    .field-note strong { display: block; font-family: 'Courier New', monospace; font-size: 10px; color: rgba(127,255,0,0.4); margin-bottom: 0.4rem; letter-spacing: 0.2em; }
+
+    .nav { margin-top: 2rem; font-family: 'Courier New', monospace; font-size: 11px; display: flex; gap: 1rem; flex-wrap: wrap; }
+    .nav a { color: rgba(74,158,74,0.6); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #a0d4a0; }
+  </style>
+  <!-- JIANG: The greenhouse grows things I did not plant. The door at the back has always been there. I have not opened it. I have looked through the glass. There is a staircase on the other side going down. -->
+</head>
+<body>
+<div class="page">
+  <div class="section-header">
+    <div class="breadcrumb">GARDEN / GREENHOUSE</div>
+    <h1>The Greenhouse</h1>
+    <div class="subtitle">Status: active · Contents: partially catalogued · Rear door: locked(?)</div>
+  </div>
+
+  <div class="entry-note">
+    "The greenhouse predates me. The previous owners told the estate agent they had not used it. The glass was clean when I arrived, which suggests someone had been maintaining it. Or that nothing had gotten in to dirty it." — C. Jiang
+  </div>
+
+  <div class="greenhouse-frame">
+    <div class="greenhouse-top">🪟 GREENHOUSE INTERIOR — PARTIAL INVENTORY</div>
+
+    <div class="plant-row">
+      <span class="plant-icon">🌵</span>
+      <div class="plant-info">
+        <strong>Species unknown — resembles cactus</strong>
+        <p>Grows in complete darkness. The glass above its shelf is opaque — I have not cleaned it; it has simply become opaque. The plant appears healthy. Its spines are longer than those of any known cactus species and arranged in a spiral pattern I recognise from the east garden. <span class="plant-tag">ARRIVED: unknown</span></p>
+      </div>
+    </div>
+
+    <div class="plant-row">
+      <span class="plant-icon">🪴</span>
+      <div class="plant-info">
+        <strong>Species unknown — pale, no visible roots</strong>
+        <p>This plant appears to float in its pot. The soil beneath it is dry and undisturbed. When I lift the pot, there is nothing underneath. I have tried four times to repot it. It is always in the original pot the next morning. <span class="plant-tag">ARRIVED: 2020-07-??</span></p>
+      </div>
+    </div>
+
+    <div class="plant-row">
+      <span class="plant-icon">🌱</span>
+      <div class="plant-info">
+        <strong>12 identical seedlings, back shelf</strong>
+        <p>These appeared on 12 December 2020. There are exactly 12. They do not grow. They have been exactly this size for two years. Their leaves are the same shape, size, and colour. I have photographed them weekly. They are always exactly the same. <span class="plant-tag">ARRIVED: 2020-12-12</span> <span class="plant-tag">COUNT: 12</span></p>
+      </div>
+    </div>
+
+    <div class="plant-row">
+      <span class="plant-icon">🌾</span>
+      <div class="plant-info">
+        <strong>Long grass — shelf by rear door</strong>
+        <p>Very dark green, almost black at the tips. It leans slightly toward the rear door. Always. Regardless of light direction. I have rotated the shelf. The grass still leans toward the door. <span class="plant-tag">ARRIVED: 2019 — may predate purchase</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="locked-cabinet">
+    <h3>REAR CABINET — CONTENTS UNKNOWN</h3>
+    <p>There is a cabinet against the back wall of the greenhouse. It is locked with a brass padlock. I do not have a key for this padlock. The shape of the keyhole is unusual — I have never seen a lock of this type. I have not attempted to force it. I notice that I have not attempted to force it, and I am not sure why. It does not feel like something that should be forced.</p>
+  </div>
+
+  <div class="field-note">
+    <strong>NOTE — 2021-08-30</strong>
+    The rear door. I want to be precise about this. The greenhouse has a rear door made of the same glass as the walls. Through it I can see — clearly — a staircase going downward. Stone steps. No artificial lighting, but somehow visible. I have knocked on the door. The knock produces no sound. The door has a handle. I have put my hand on the handle once. I let go before turning it. The handle was cold — much colder than the fountain. I have not <a href="../basement/door.html" class="ghost-link">gone through the door</a> yet. I am writing this in case I do.
+  </div>
+
+  <div class="field-note">
+    <strong>UPDATE — 2022-02-14</strong>
+    I went through the door.
+  </div>
+
+  <nav class="nav">
+    <a href="fountain.html">← fountain</a>
+    <a href="index.html">↑ garden</a>
+    <a href="night.html">at night →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the staircase goes down fourteen steps. at the bottom there is a door. the door was there before the house. before the garden. before Jiang. it has been waiting for someone who would notice it.</span>
+</body>
+</html>

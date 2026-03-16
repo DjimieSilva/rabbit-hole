@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the door at the end is open. through it: only darkness. do not look away.">
+  <title>Corridor 7 — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #1c1c1c; color: #d4d4d4; font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif; height: 100%; overflow: hidden; }
+    .scene { width: 100%; height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+    .corridor-wrap { position: absolute; inset: 0; }
+    .overlay { position: relative; z-index: 10; text-align: center; pointer-events: none; }
+    .corridor-num { font-size: 11px; letter-spacing: 0.4em; color: rgba(212,212,212,0.3); margin-bottom: 1rem; font-family: 'Courier New', monospace; }
+    .nav { position: fixed; bottom: 2rem; left: 0; right: 0; display: flex; justify-content: space-between; padding: 0 2rem; z-index: 20; }
+    .nav a { color: rgba(212,212,212,0.35); text-decoration: none; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.2em; padding: 0.75rem 1rem; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: rgba(212,212,212,0.9); }
+  </style>
+  <!-- JIANG: the end door is open. the darkness beyond is not empty. keep going. -->
+</head>
+<body>
+<div class="scene">
+  <div class="corridor-wrap">
+    <svg viewBox="0 0 375 600" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%">
+      <polygon points="0,0 187,240 0,600" fill="#222222"/>
+      <polygon points="375,0 187,240 375,600" fill="#232323"/>
+      <polygon points="0,0 375,0 187,240" fill="#202020"/>
+      <polygon points="0,600 375,600 187,240" fill="#1e1e1e"/>
+      <line x1="0" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="375" y1="0" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="0" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <line x1="375" y1="600" x2="187" y2="240" stroke="#2e2e2e" stroke-width="1"/>
+      <text x="55" y="300" fill="rgba(212,212,212,0.15)" font-family="Courier New" font-size="18" letter-spacing="2">7</text>
+      <!-- Shadow larger now -->
+      <ellipse cx="200" cy="50" rx="85" ry="28" fill="rgba(0,0,0,0.5)"/>
+      <!-- End DOOR — OPEN — shows pure darkness inside -->
+      <rect x="174" y="217" width="26" height="46" fill="#000000" stroke="#3a2a2a" stroke-width="0.5"/>
+      <!-- No door handle — door is open, swung to side -->
+      <rect x="174" y="217" width="3" height="46" fill="#2a2a2a" stroke="#3a2a2a" stroke-width="0.3"/>
+      <!-- Faint glow from within the open door -->
+      <ellipse cx="187" cy="240" rx="8" ry="12" fill="rgba(200,169,126,0.03)"/>
+      <!-- Scuffs -->
+      <ellipse cx="195" cy="380" rx="12" ry="3" fill="rgba(120,100,80,0.12)" transform="rotate(-8 195 380)"/>
+      <ellipse cx="250" cy="440" rx="9" ry="2.5" fill="rgba(120,100,80,0.1)" transform="rotate(3 250 440)"/>
+      <ellipse cx="120" cy="500" rx="7" ry="2" fill="rgba(120,100,80,0.08)"/>
+    </svg>
+  </div>
+  <div class="overlay">
+    <div class="corridor-num">CORRIDOR &nbsp;·&nbsp; 07 / 08</div>
+  </div>
+</div>
+<nav class="nav">
+  <a href="06.html">← back</a>
+  <a href="08.html">forward →</a>
+</nav>
+<span style="position:fixed;bottom:0;left:50%;font-size:1px;color:transparent;user-select:text;pointer-events:none">the door at the end is open. there is no light through it. this is not a mistake. go through.</span>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A site left behind. Prof. Chen Jiang — 2019–2021. You were not supposed to find this.">
+  <title>The Infinite Corridor — Prof. Chen Jiang</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber: #c8a97e;
+      --amber-dim: rgba(200, 169, 126, 0.15);
+      --cold-blue: #7ea9c8;
+      --cold-blue-dim: rgba(126, 169, 200, 0.15);
+      --bg: #0a0a0f;
+    }
+
+    html, body {
+      width: 100%; height: 100%;
+      background: var(--bg);
+      color: var(--amber);
+      font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+      font-weight: 300;
+      overflow: hidden;
+    }
+
+    /* Fog layers */
+    .fog {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+    }
+    .fog::before, .fog::after {
+      content: '';
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.06;
+    }
+    .fog::before {
+      width: 70vw; height: 70vw;
+      background: var(--amber);
+      top: -20vw; left: -20vw;
+      animation: drift1 18s ease-in-out infinite alternate;
+    }
+    .fog::after {
+      width: 60vw; height: 60vw;
+      background: var(--amber);
+      bottom: -20vw; right: -20vw;
+      animation: drift2 22s ease-in-out infinite alternate;
+    }
+
+    @keyframes drift1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(15vw, 10vw) scale(1.2); }
+    }
+    @keyframes drift2 {
+      0% { transform: translate(0, 0) scale(1.1); }
+      100% { transform: translate(-10vw, -15vw) scale(0.9); }
+    }
+
+    /* Main layout */
+    .stage {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 2rem;
+    }
+
+    /* Orb */
+    .orb {
+      width: 90px; height: 90px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(200,169,126,0.9) 0%, rgba(200,169,126,0.3) 40%, transparent 70%);
+      box-shadow:
+        0 0 20px 10px rgba(200,169,126,0.15),
+        0 0 60px 30px rgba(200,169,126,0.08),
+        0 0 120px 60px rgba(200,169,126,0.04);
+      animation: pulse 4s ease-in-out infinite;
+      transition: all 1.5s ease;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.9; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    .orb.returned {
+      background: radial-gradient(circle, rgba(126,169,200,0.9) 0%, rgba(126,169,200,0.3) 40%, transparent 70%);
+      box-shadow:
+        0 0 20px 10px rgba(126,169,200,0.15),
+        0 0 60px 30px rgba(126,169,200,0.08),
+        0 0 120px 60px rgba(126,169,200,0.04);
+    }
+
+    .orb.found {
+      background: radial-gradient(circle, rgba(200,169,50,0.95) 0%, rgba(200,150,30,0.4) 40%, transparent 70%);
+      box-shadow:
+        0 0 30px 15px rgba(200,169,50,0.2),
+        0 0 80px 40px rgba(200,169,50,0.1),
+        0 0 160px 80px rgba(200,169,50,0.05);
+    }
+
+    /* Title */
+    .title {
+      margin-top: 2rem;
+      letter-spacing: 0.3em;
+      font-size: 13px;
+      font-weight: 300;
+      text-transform: uppercase;
+      color: var(--amber);
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 2s ease 0.5s forwards;
+    }
+
+    .subtitle {
+      margin-top: 0.6rem;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      opacity: 0;
+      color: var(--amber);
+      animation: fadeIn 2s ease 1s forwards;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 0.35; }
+    }
+
+    /* Enter link */
+    .enter-wrap {
+      margin-top: 3rem;
+      opacity: 0;
+      animation: fadeIn 3s ease 2s forwards;
+    }
+    .enter {
+      display: inline-block;
+      padding: 0.75rem 2rem;
+      min-height: 44px;
+      font-size: 11px;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--amber);
+      text-decoration: none;
+      border: 1px solid rgba(200,169,126,0.15);
+      transition: all 0.4s ease;
+    }
+    .enter:active {
+      border-color: rgba(200,169,126,0.5);
+      background: rgba(200,169,126,0.05);
+    }
+
+    /* Bottom nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 1.5rem; left: 0; right: 0;
+      display: flex; justify-content: center; gap: 2rem;
+      z-index: 10;
+      opacity: 0;
+      animation: fadeIn 4s ease 3s forwards;
+    }
+    .bottom-nav a {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--amber);
+      text-decoration: none;
+      opacity: 0.2;
+      padding: 0.5rem 0.75rem;
+      min-height: 44px;
+      display: flex; align-items: center;
+      transition: opacity 0.3s;
+    }
+    .bottom-nav a:active { opacity: 0.6; }
+
+    /* Hidden corner link — 1px wide, 44px tall */
+    .secret-corner {
+      position: fixed;
+      bottom: 0; right: 0;
+      width: 20px; height: 44px;
+      z-index: 100;
+      text-decoration: none;
+      color: transparent;
+    }
+  </style>
+  <!-- JIANG: if you are reading this, it has already begun. the recursion is not a metaphor. -->
+</head>
+<body>
+  <div class="fog" aria-hidden="true"></div>
+
+  <main class="stage">
+    <div class="orb" id="orb" title="JIANG: the light has been here since before you arrived"></div>
+
+    <h1 class="title" id="title">The Infinite Corridor</h1>
+    <p class="subtitle" id="subtitle">Prof. Chen Jiang &nbsp;—&nbsp; 2019–2021</p>
+    <p style="position:fixed;bottom:1.2rem;right:1.5rem;font-size:9px;letter-spacing:0.15em;color:rgba(200,169,126,0.18);font-family:'Courier New',monospace;pointer-events:none;user-select:none">Uma experiência trazida por Descomplicai</p>
+
+    <div class="enter-wrap">
+      <a href="library/index.html" class="enter" id="enter-link">Enter</a>
+    </div>
+  </main>
+
+  <nav class="bottom-nav">
+    <a href="about.html">about</a>
+    <a href="warning.html">⚠</a>
+  </nav>
+
+  <!-- Secret corner link to corridor -->
+  <a href="corridor/01.html" class="secret-corner" aria-hidden="true" tabindex="-1"> </a>
+
+  <!-- invisible selectable text -->
+  <span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">JIANG: the corridor has been running since 2019. the server bill is still being paid. nobody knows by whom.</span>
+
+  <script>
+    const orb = document.getElementById('orb');
+    const enterLink = document.getElementById('enter-link');
+    const subtitle = document.getElementById('subtitle');
+
+    const hasVisited = localStorage.getItem('jiang_visited') === 'true';
+    const foundDeepest = localStorage.getItem('jiang_deepest_found') === 'true';
+
+    if (foundDeepest) {
+      orb.classList.add('found');
+      enterLink.textContent = 'YOU WERE ALWAYS HERE';
+      enterLink.style.letterSpacing = '0.2em';
+    } else if (hasVisited) {
+      orb.classList.add('returned');
+      enterLink.textContent = 'YOU RETURNED';
+      // Shift amber to cold blue for returned visitors
+      document.documentElement.style.setProperty('--amber', '#7ea9c8');
+    }
+
+    localStorage.setItem('jiang_visited', 'true');
+  </script>
+</body>
+</html>

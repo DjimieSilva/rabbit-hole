@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: some of the missing items were removed by the librarian herself.">
+  <title>Library Catalog — The Library</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f0e8d8; color: #2c1a0e; font-family: 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.7; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .running-header { font-size: 9px; letter-spacing: 0.3em; text-transform: uppercase; color: #8a7560; text-align: center; padding: 0.75rem 0; border-bottom: 1px solid #c8a870; margin-bottom: 2rem; }
+    h1 { font-size: 1.1rem; text-align: center; margin-bottom: 0.25rem; font-weight: normal; letter-spacing: 0.15em; }
+    .subtitle { text-align: center; font-size: 10px; letter-spacing: 0.2em; color: #8a7560; margin-bottom: 2rem; }
+
+    /* Catalog entry */
+    .catalog-entry {
+      display: grid;
+      grid-template-columns: 60px 1fr 80px;
+      gap: 0.5rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid rgba(200,169,126,0.15);
+      font-size: 12px;
+      align-items: start;
+    }
+    .cat-num { color: #8a6020; }
+    .cat-title { color: #2c1a0e; }
+    .cat-title a { color: #5a3a10; text-decoration: none; border-bottom: 1px dotted rgba(90,58,16,0.3); }
+    .cat-title a:active { color: #2c1a0e; }
+    .cat-author { font-size: 11px; color: #8a7560; margin-top: 0.1rem; }
+    .cat-status { font-size: 10px; letter-spacing: 0.1em; text-align: right; }
+    .status-available { color: #2a6a2a; }
+    .status-missing { color: #8b0000; }
+    .status-checked { color: #5a5020; }
+
+    /* Stamps */
+    .stamp-missing {
+      display: inline-block;
+      border: 1px solid #8b0000;
+      color: #8b0000;
+      font-size: 8px;
+      letter-spacing: 0.2em;
+      padding: 0.1em 0.3em;
+      transform: rotate(-3deg);
+    }
+
+    .section-head {
+      font-size: 9px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #8a7560;
+      background: rgba(200,169,126,0.1);
+      padding: 0.4rem 0.5rem;
+      margin-top: 1.25rem;
+      margin-bottom: 0.25rem;
+    }
+
+    /* Jiang's checkout record */
+    .checkout-record {
+      background: rgba(200,169,126,0.08);
+      border: 1px solid rgba(200,169,126,0.2);
+      padding: 0.75rem;
+      margin-top: 2rem;
+      font-size: 11px;
+    }
+    .checkout-record h3 { font-size: 10px; letter-spacing: 0.2em; color: #8a7560; margin-bottom: 0.75rem; border-bottom: 1px solid rgba(200,169,126,0.2); padding-bottom: 0.4rem; }
+    .checkout-row { display: flex; justify-content: space-between; padding: 0.3rem 0; border-bottom: 1px solid rgba(200,169,126,0.08); }
+
+    .nav { margin-top: 2.5rem; font-size: 11px; }
+    .nav a { color: #8a7560; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+  </style>
+  <!-- JIANG: some of the missing items were removed by the librarian herself. this is documented in the checkout record. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">Jiang Memorial Library &nbsp;·&nbsp; Full Catalog</div>
+  <h1>LIBRARY CATALOG</h1>
+  <div class="subtitle">Complete inventory · Partial · Last updated: [REDACTED]</div>
+
+  <div class="section-head">Jiang Works — Published</div>
+
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-001</div>
+    <div>
+      <div class="cat-title"><a href="book-001.html">A Primer on Infinite Corridors</a></div>
+      <div class="cat-author">Jiang, Chen · 2020</div>
+    </div>
+    <div class="cat-status status-available">AVAILABLE</div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-002</div>
+    <div>
+      <div class="cat-title"><a href="book-002.html">Signs Without Referents</a></div>
+      <div class="cat-author">Jiang, Chen · 2020</div>
+    </div>
+    <div class="cat-status status-available">AVAILABLE</div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-003</div>
+    <div>
+      <div class="cat-title"><a href="book-003.html">The Recursion Problem</a></div>
+      <div class="cat-author">Jiang, Chen · 2021</div>
+    </div>
+    <div class="cat-status status-missing"><span class="stamp-missing">MISSING pp.112–115</span></div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-004</div>
+    <div>
+      <div class="cat-title"><a href="book-004.html">Field Notes from Nowhere</a></div>
+      <div class="cat-author">Jiang, Chen · 2021</div>
+    </div>
+    <div class="cat-status status-available">AVAILABLE</div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-005</div>
+    <div>
+      <div class="cat-title"><a href="book-005.html">Dictionary of Vanishing Words</a></div>
+      <div class="cat-author">Jiang, Chen · 2021</div>
+    </div>
+    <div class="cat-status status-available">AVAILABLE</div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-006</div>
+    <div>
+      <div class="cat-title"><a href="book-006.html">Correspondence with M.</a></div>
+      <div class="cat-author">Jiang, Chen · 2021</div>
+    </div>
+    <div class="cat-status status-checked">CHECKED OUT — J.C.</div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-007</div>
+    <div>
+      <div class="cat-title"><a href="book-007.html">The Last Index</a></div>
+      <div class="cat-author">Jiang, Chen · 2021</div>
+    </div>
+    <div class="cat-status status-available">AVAILABLE</div>
+  </div>
+
+  <div class="section-head">Restricted / Special</div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-R01</div>
+    <div>
+      <div class="cat-title"><a href="restricted.html">Personal Research Notes [RESTRICTED]</a></div>
+      <div class="cat-author">Jiang, Chen · dates vary</div>
+    </div>
+    <div class="cat-status status-missing"><span class="stamp-missing">RESTRICTED</span></div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">JNG-X01</div>
+    <div>
+      <div class="cat-title"><a href="missing-pages.html">Missing Pages — Collected Fragments</a></div>
+      <div class="cat-author">Various · collected by Jiang</div>
+    </div>
+    <div class="cat-status status-available">AVAILABLE</div>
+  </div>
+
+  <div class="section-head">Related Holdings</div>
+  <div class="catalog-entry">
+    <div class="cat-num">ARC-001</div>
+    <div>
+      <div class="cat-title"><a href="../archive/newspaper-1947.html">Whitmore Disappearance, 1947 [NEWSPAPER]</a></div>
+      <div class="cat-author">Unknown · 1947</div>
+    </div>
+    <div class="cat-status status-missing"><span class="stamp-missing">ARCHIVE</span></div>
+  </div>
+  <div class="catalog-entry">
+    <div class="cat-num">ARC-002</div>
+    <div>
+      <div class="cat-title"><a href="../archive/index.html">Full Archive Collection →</a></div>
+      <div class="cat-author">Various · 1947–2021</div>
+    </div>
+    <div class="cat-status status-available">SEE ARCHIVE</div>
+  </div>
+
+  <div class="checkout-record">
+    <h3>LAST CHECKOUT RECORD — J. JIANG</h3>
+    <div class="checkout-row"><span>Correspondence with M.</span><span style="color:#8b0000">NOT RETURNED</span></div>
+    <div class="checkout-row"><span>Personal Research Notes Vol. III</span><span style="color:#8b0000">REMOVED — 2021</span></div>
+    <div class="checkout-row"><span>One photograph (unmarked)</span><span style="color:#8b0000">REMOVED — 2021</span></div>
+    <div class="checkout-row"><span>One key (purpose unknown)</span><span style="color:#8b0000">REMOVED — 2021</span></div>
+  </div>
+
+  <nav class="nav">
+    <a href="index.html">← Library</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;right:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the one key she took. it opens something. it opens the corridor.</span>
+</body>
+</html>

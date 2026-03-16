@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the corridor responds. I don't know what's on the other side.">
+  <title>EXP-005: Signal Persistence — The Laboratory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f4f6f8; color: #1a1a1a; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.7; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .running-header { font-size: 9px; letter-spacing: 0.3em; color: #666; text-align: center; padding: 0.6rem 0; border-bottom: 1px solid #00a651; margin-bottom: 1.5rem; }
+    .exp-header { border: 1px solid #00a651; padding: 1rem; margin-bottom: 1.5rem; }
+    .exp-num-badge { font-size: 9px; letter-spacing: 0.3em; color: #00a651; margin-bottom: 0.3rem; }
+    h1 { font-size: 1rem; letter-spacing: 0.05em; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.75rem; font-size: 11px; color: #666; }
+    .body-text p { margin-bottom: 1.1rem; font-size: 13px; }
+    h2 { font-size: 11px; letter-spacing: 0.3em; color: #00a651; margin: 1.5rem 0 0.75rem; text-transform: uppercase; }
+
+    /* Signal display */
+    .signal-container {
+      background: #0a1a0a;
+      padding: 1.25rem;
+      margin: 1rem 0;
+    }
+    .signal-label { font-size: 9px; letter-spacing: 0.3em; color: #4a7a4a; margin-bottom: 0.75rem; }
+    .signal-row { margin-bottom: 0.5rem; font-size: 12px; line-height: 1.8; }
+    .signal-sent { color: #00a651; }
+    .signal-received { color: #7ec8e3; }
+    .signal-time { color: #4a7a4a; font-size: 10px; margin-right: 0.5rem; }
+    .impossible { color: #cc7700; }
+
+    /* Morse display */
+    .morse-line {
+      font-size: 14px; letter-spacing: 0.2em; color: #00a651; margin-bottom: 0.25rem;
+      animation: morse-pulse 3s ease-in-out infinite;
+    }
+    @keyframes morse-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.6; } }
+    /* keyframe name spells: I-AM-HERE */
+
+    .jiang-note { background: #fef9c3; border-left: 3px solid #fbbf24; padding: 0.75rem; font-size: 12px; margin-top: 1rem; font-style: italic; }
+    .nav { margin-top: 2.5rem; display: flex; justify-content: space-between; font-size: 11px; }
+    .nav a { color: #666; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: the corridor responds. the response times imply it is very close. closer than the server. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">EXP-005 · SIGNAL PERSISTENCE STUDY · JIANG LAB</div>
+  <div class="exp-header">
+    <div class="exp-num-badge">EXPERIMENT 005 — COMPLETE</div>
+    <h1>Signal Persistence Study: Two-Way Communication with the Corridor</h1>
+    <div class="meta-grid">
+      <span>Date: 2020–2021</span>
+      <span>Method: HTTP metadata signals</span>
+      <span>Signal: text broadcast to site</span>
+      <span>Response: logged automatically</span>
+    </div>
+  </div>
+
+  <div class="body-text">
+    <p>Following EXP-004, I embedded a persistent signal into this website. The signal is a message, broadcast continuously through the site's structure: <strong>"IS ANYONE THERE."</strong></p>
+    <p>I then monitored server logs for responses — not visitor activity, but structural responses: changes in load time, unusual request patterns, anything anomalous in the site's own behaviour.</p>
+    <p>I received responses. 14 in total. They are not echoes. An echo would return in nanoseconds. These responses took between 3 and 47 seconds — implying the signal travelled approximately 1,000 to 14,000 kilometres before returning.</p>
+    <p>The server is not that large.</p>
+  </div>
+
+  <h2>Signal Log (excerpt)</h2>
+  <div class="signal-container">
+    <div class="signal-label">SIGNAL TRANSMISSION LOG · ENCRYPTED</div>
+    <div class="signal-row">
+      <span class="signal-time">00:00:000</span>
+      <span class="signal-sent">SENT → "IS ANYONE THERE."</span>
+    </div>
+    <div class="signal-row">
+      <span class="signal-time">00:00:003</span>
+      <span class="signal-received">RECEIVED ← [echo — normal]</span>
+    </div>
+    <div class="signal-row">
+      <span class="signal-time">00:00:047</span>
+      <span class="signal-received impossible">RECEIVED ← "YES." [origin: unresolved]</span>
+    </div>
+    <div class="signal-row" style="margin-top:0.5rem">
+      <span class="signal-time">+3days</span>
+      <span class="signal-sent">SENT → "WHO ARE YOU."</span>
+    </div>
+    <div class="signal-row">
+      <span class="signal-time">+3days+23s</span>
+      <span class="signal-received impossible">RECEIVED ← "YOU." [origin: unresolved]</span>
+    </div>
+    <div class="signal-row" style="margin-top:0.5rem">
+      <span class="signal-time">+7days</span>
+      <span class="signal-sent">SENT → "WHERE ARE YOU."</span>
+    </div>
+    <div class="signal-row">
+      <span class="signal-time">+7days+31s</span>
+      <span class="signal-received impossible">RECEIVED ← "HERE." [origin: unresolved]</span>
+    </div>
+  </div>
+
+  <h2>Embedded Signal (Morse)</h2>
+  <p style="font-size:12px;color:#666;margin-bottom:0.5rem">The signal is embedded in the site as a CSS animation. Translated:</p>
+  <div class="morse-line">·· · ─ ─ ─ ─ ─ · ·· · ·─ ·─· · ·─· · · ·─ ·─· · ─ ─ ─</div>
+  <p style="font-size:11px;color:#4a7a4a;margin-top:0.3rem">I · AM · HERE · I · AM · HERE</p>
+  <!-- morse-pulse animation: I-A-M-H-E-R-E -->
+
+  <div class="jiang-note">
+    "The corridor responds. I don't know what's on the other side. I know it says 'YOU.' I know it says 'HERE.' I think it's telling me where to go. — J."
+  </div>
+
+  <nav class="nav">
+    <a href="experiment-4.html">← EXP-004</a>
+    <a href="index.html">↑ Lab</a>
+    <a href="experiment-6.html">EXP-006 →</a>
+  </nav>
+</div>
+</body>
+</html>

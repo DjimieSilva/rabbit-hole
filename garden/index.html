@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: I wanted somewhere the corridor couldn't reach. I was wrong about that.">
+  <title>The Garden — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #0f1f0f; color: #e8f5e8; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 680px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .garden-header {
+      text-align: center;
+      padding: 2rem 0;
+      position: relative;
+    }
+    .botanical-label {
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      color: rgba(232,245,232,0.4);
+      font-family: 'Courier New', monospace;
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: normal;
+      color: #a0d4a0;
+      letter-spacing: 0.1em;
+    }
+    .year { font-size: 12px; color: rgba(232,245,232,0.4); font-family: 'Courier New', monospace; margin-top: 0.3rem; }
+
+    /* Decorative botanical ornament (CSS) */
+    .botanical-ornament {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      margin: 1rem 0;
+      color: rgba(74,158,74,0.4);
+      font-size: 18px;
+      letter-spacing: 0.3em;
+    }
+
+    .intro {
+      color: rgba(232,245,232,0.7);
+      font-style: italic;
+      font-size: 15px;
+      margin: 1.5rem 0;
+      border-left: 2px solid rgba(74,158,74,0.3);
+      padding-left: 1rem;
+    }
+
+    /* Garden map grid */
+    .garden-map {
+      display: grid;
+      grid-template-areas:
+        "east  north west"
+        "east  center west"
+        "south south south";
+      grid-template-columns: 1fr 1fr 1fr;
+      grid-template-rows: auto auto auto;
+      gap: 0.4rem;
+      margin: 2rem 0;
+    }
+
+    .garden-zone {
+      display: block;
+      padding: 1rem 0.75rem;
+      min-height: 70px;
+      text-decoration: none;
+      text-align: center;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: #a0d4a0;
+      border: 1px solid rgba(74,158,74,0.2);
+      transition: all 0.3s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+    }
+    .garden-zone:active { background: rgba(74,158,74,0.1); border-color: rgba(74,158,74,0.4); }
+    .zone-icon { font-size: 18px; }
+    .zone-label { font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; }
+    .zone-note { font-size: 9px; color: rgba(160,212,160,0.5); font-style: italic; font-family: Georgia, serif; }
+
+    /* Specific zone colors */
+    .zone-east { grid-area: east; background: rgba(20,50,20,0.5); border-color: rgba(74,158,74,0.15); }
+    .zone-west { grid-area: west; background: rgba(30,80,20,0.5); border-color: rgba(127,255,0,0.2); }
+    .zone-fountain { grid-area: center; background: rgba(10,30,60,0.5); border-color: rgba(74,158,74,0.2); }
+    .zone-night { grid-area: south; background: rgba(5,10,20,0.5); border-color: rgba(74,158,74,0.1); }
+
+    /* Plant note */
+    .plant-note {
+      background: rgba(74,158,74,0.06);
+      border: 1px solid rgba(74,158,74,0.15);
+      padding: 1rem;
+      margin: 1.5rem 0;
+      font-size: 14px;
+      color: rgba(232,245,232,0.65);
+      font-style: italic;
+    }
+    .plant-note strong { color: #7fff00; font-style: normal; font-size: 11px; font-family: 'Courier New', monospace; display: block; margin-bottom: 0.3rem; }
+
+    .nav { margin-top: 2rem; font-family: 'Courier New', monospace; font-size: 11px; display: flex; gap: 1rem; }
+    .nav a { color: rgba(74,158,74,0.6); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #a0d4a0; }
+  </style>
+  <!-- JIANG: I planted this garden in summer 2019. I wanted somewhere the corridor couldn't reach. I was wrong about that. -->
+</head>
+<body>
+<div class="page">
+  <div class="garden-header">
+    <div class="botanical-label">JIANG PRIVATE GARDEN</div>
+    <h1>The Garden</h1>
+    <div class="year">Est. Summer 2019</div>
+    <div class="botanical-ornament">❧ ✦ ❧</div>
+  </div>
+
+  <div class="intro">
+    "I planted this garden in the summer of 2019. I wanted somewhere the corridor couldn't reach. I was wrong about that, but by the time I understood, I had grown too fond of it to leave." — C. Jiang
+  </div>
+
+  <div class="garden-map">
+    <a href="east.html" class="garden-zone zone-east">
+      <span class="zone-icon">🌿</span>
+      <span class="zone-label">East Side</span>
+      <span class="zone-note">overgrown</span>
+    </a>
+    <div style="grid-area: north"></div>
+    <a href="west.html" class="garden-zone zone-west">
+      <span class="zone-icon">🍃</span>
+      <span class="zone-label">West Side</span>
+      <span class="zone-note">too perfect</span>
+    </a>
+    <a href="fountain.html" class="garden-zone zone-fountain">
+      <span class="zone-icon">💧</span>
+      <span class="zone-label">The Fountain</span>
+      <span class="zone-note">centre, always cold</span>
+    </a>
+    <a href="greenhouse.html" class="garden-zone" style="grid-column: span 1; background: rgba(0,30,10,0.7); border-color: rgba(127,255,0,0.15);">
+      <span class="zone-icon">🪟</span>
+      <span class="zone-label">Greenhouse</span>
+      <span class="zone-note">plants that shouldn't</span>
+    </a>
+    <a href="night.html" class="garden-zone zone-night">
+      <span class="zone-icon">🌙</span>
+      <span class="zone-label">At Night</span>
+      <span class="zone-note">everything different</span>
+    </a>
+  </div>
+
+  <div class="plant-note">
+    <strong>GARDENER'S NOTE — Autumn 2020</strong>
+    Some of the plants should not be able to grow here. I did not plant them. They arrived sometime in early 2020. They appear healthy. I do not know their species. A colleague visited and described their leaves as "containing something that is almost text." I have been unable to read it.
+  </div>
+
+  <nav class="nav">
+    <a href="../index.html">← entrance</a>
+    <a href="../observatory/last-night.html" style="opacity:0.3;font-size:10px">observatory →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the garden knows. the plants are older than the house. the fountain predates the land registry. something was here before Jiang.</span>
+</body>
+</html>

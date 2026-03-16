@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: this was supposed to be the control experiment. it was not.">
+  <title>EXP-001: Baseline Navigation — The Laboratory</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f4f6f8; color: #1a1a1a; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.7; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+    .running-header { font-size: 9px; letter-spacing: 0.3em; color: #666; text-align: center; padding: 0.6rem 0; border-bottom: 1px solid #00a651; margin-bottom: 1.5rem; }
+    .exp-header { border: 1px solid #00a651; padding: 1rem; margin-bottom: 1.5rem; }
+    .exp-num-badge { font-size: 9px; letter-spacing: 0.3em; color: #00a651; margin-bottom: 0.3rem; }
+    h1 { font-size: 1rem; letter-spacing: 0.05em; color: #1a1a1a; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-top: 0.75rem; font-size: 11px; color: #666; }
+    .stamp-anomalous {
+      display: inline-block; border: 2px solid #cc7700; color: #cc7700;
+      font-size: 11px; letter-spacing: 0.2em; padding: 0.25em 0.6em;
+      transform: rotate(-2deg); margin-bottom: 1rem;
+    }
+    .body-text p { margin-bottom: 1.1rem; font-size: 13px; }
+    h2 { font-size: 11px; letter-spacing: 0.3em; color: #00a651; margin: 1.5rem 0 0.75rem; text-transform: uppercase; }
+
+    /* Data table */
+    .data-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 1.5rem; overflow-x: auto; display: block; }
+    .data-table th { background: #00a651; color: white; padding: 0.4rem 0.5rem; text-align: left; font-size: 10px; letter-spacing: 0.1em; }
+    .data-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid rgba(0,166,81,0.1); }
+    .data-table tr:nth-child(even) td { background: rgba(0,166,81,0.04); }
+    .anomaly-val { color: #cc7700; font-weight: bold; }
+
+    .jiang-note {
+      background: #fef9c3;
+      border-left: 3px solid #fbbf24;
+      padding: 0.75rem;
+      font-size: 12px;
+      margin-top: 1rem;
+      font-style: italic;
+    }
+    .nav { margin-top: 2.5rem; display: flex; justify-content: space-between; font-size: 11px; }
+    .nav a { color: #666; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: this was supposed to be the control experiment. it told me everything was already wrong. -->
+</head>
+<body>
+<div class="page">
+  <div class="running-header">EXP-001 · BASELINE NAVIGATION STUDY · JIANG LAB</div>
+  <div class="exp-header">
+    <div class="exp-num-badge">EXPERIMENT 001</div>
+    <h1>Baseline Navigation Study: Corridor Length Perception</h1>
+    <div class="meta-grid">
+      <span>Date: Spring 2019</span>
+      <span>Subjects: 12</span>
+      <span>Corridor: East Wing B, 40.2m × 2.1m</span>
+      <span>Duration: 3 weeks</span>
+    </div>
+  </div>
+  <div class="stamp-anomalous">⚠ ANOMALOUS RESULTS</div>
+  <div class="body-text">
+    <p>Subjects were asked to walk the east wing corridor and estimate its length without measurement tools. Prior to the experiment, I assumed variance of ±15% based on existing spatial cognition literature.</p>
+    <p>The results were inconsistent with any existing model of distance perception. The corridor — a physically fixed space of 40.2 metres — was perceived by subjects as ranging from 38m to <span style="color:#cc7700">at least 500 metres.</span> Subject 7 refused to provide an estimate, stating that the corridor "did not have a length in the usual sense."</p>
+  </div>
+
+  <h2>Subject Data</h2>
+  <table class="data-table">
+    <tr><th>Subject</th><th>Reported Length</th><th>Actual</th><th>Delta</th><th>Notes</th></tr>
+    <tr><td>S-01</td><td>42m</td><td>40.2m</td><td>+4.4%</td><td>Normal</td></tr>
+    <tr><td>S-02</td><td>38m</td><td>40.2m</td><td>-5.4%</td><td>Normal</td></tr>
+    <tr><td>S-03</td><td>67m</td><td>40.2m</td><td class="anomaly-val">+66.7%</td><td>Subject disoriented</td></tr>
+    <tr><td>S-04</td><td>39m</td><td>40.2m</td><td>-3%</td><td>Normal</td></tr>
+    <tr><td>S-05</td><td>200m</td><td>40.2m</td><td class="anomaly-val">+397%</td><td>Subject requested to repeat walk</td></tr>
+    <tr><td>S-06</td><td>41m</td><td>40.2m</td><td>+2%</td><td>Normal</td></tr>
+    <tr><td>S-07</td><td>—</td><td>40.2m</td><td class="anomaly-val">N/A</td><td>"No length in usual sense"</td></tr>
+    <tr><td>S-08</td><td>500m+</td><td>40.2m</td><td class="anomaly-val">&gt;+1144%</td><td>Subject became distressed</td></tr>
+    <tr><td>S-09</td><td>40m</td><td>40.2m</td><td>-0.5%</td><td>Normal</td></tr>
+    <tr><td>S-10</td><td>38m</td><td>40.2m</td><td>-5.4%</td><td>Normal</td></tr>
+    <tr><td>S-11</td><td>150m</td><td>40.2m</td><td class="anomaly-val">+273%</td><td>Normal behaviour, high estimate</td></tr>
+    <tr><td>S-12</td><td>41m</td><td>40.2m</td><td>+2%</td><td>Normal</td></tr>
+  </table>
+
+  <div class="jiang-note">
+    "This was supposed to be the control experiment. Instead it generated the first anomaly. Subjects S-03, S-05, S-07, S-08, S-11 all appear to have perceived something the others did not. I need to run this again. I need to understand what the corridor was showing them. — J."
+  </div>
+  <span style="color:transparent;user-select:text;font-size:1px">Subject 7 was right. The corridor has no length in the usual sense. Its length is the recursion.</span>
+
+  <nav class="nav">
+    <a href="index.html">↑ Lab</a>
+    <a href="experiment-2.html">EXP-002 →</a>
+  </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="The cipher. Something is encoded here. You have the key.">
+  <title>The Cipher</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #06080e; color: #788898; font-family: 'Courier New', monospace; font-size: 14px; line-height: 1.9; min-height: 100vh; }
+    .page { max-width: 640px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    .header { border-bottom: 1px solid rgba(80,100,130,0.15); padding-bottom: 1rem; margin-bottom: 2rem; }
+    .label { font-size: 9px; letter-spacing: 0.4em; color: rgba(80,100,130,0.3); margin-bottom: 0.5rem; }
+    h1 { font-size: 1.2rem; color: #6078a0; font-weight: normal; }
+    .subtitle { font-size: 10px; color: rgba(80,100,130,0.3); letter-spacing: 0.15em; }
+
+    .cipher-display {
+      background: #02040a;
+      border: 1px solid rgba(80,100,130,0.12);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      font-size: 13px;
+      letter-spacing: 0.15em;
+      color: rgba(100,120,160,0.6);
+      line-height: 2.2;
+      word-break: break-all;
+    }
+    .cipher-display .block { margin-bottom: 0.5rem; }
+
+    .nav-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin: 2rem 0; }
+    .nav-item {
+      display: block;
+      text-decoration: none;
+      padding: 0.85rem 1rem;
+      background: rgba(5,10,25,0.6);
+      border: 1px solid rgba(80,100,130,0.1);
+      color: rgba(100,120,160,0.6);
+      font-size: 11px;
+      min-height: 52px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0.2rem;
+    }
+    .nav-item:active { border-color: rgba(100,130,180,0.3); color: #788898; }
+    .nav-item .item-label { letter-spacing: 0.1em; color: #788898; }
+    .nav-item .item-note { font-size: 9px; color: rgba(80,100,130,0.4); }
+
+    .hint {
+      font-size: 12px;
+      color: rgba(80,100,130,0.4);
+      margin: 1.5rem 0;
+      font-style: italic;
+    }
+
+    .nav { margin-top: 2rem; font-size: 11px; display: flex; gap: 1rem; }
+    .nav a { color: rgba(80,100,130,0.3); text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+    .nav a:active { color: #788898; }
+  </style>
+  <!-- JIANG: I built this cipher because there are things I needed to say that I could not say plainly. Not because they're secret — because plain language isn't equal to them. You need to do the work. The work is part of the meaning. -->
+</head>
+<body>
+<div class="page">
+  <div class="header">
+    <div class="label">THE CIPHER</div>
+    <h1>Something Encoded Here</h1>
+    <div class="subtitle">System: custom · Key: you have it · Always had it</div>
+  </div>
+
+  <div class="cipher-display" aria-label="Encoded text">
+    <div class="block">GURER VF FBZRGUVAT NG GUR PRAGER</div>
+    <div class="block">BS RIREL PBEEVABBE LBHE RIRE JNYXRQ</div>
+    <div class="block">LBH PBHYQA'G FRR VG ORPNHFR</div>
+    <div class="block">LBH JRER ZBIAVAT GBB DHVPXYL</div>
+    <div class="block">---</div>
+    <div class="block">GUR PBEEVABBE VF ABG N CYNPR</div>
+    <div class="block">GUR PBEEVABBE VF N CEBPRFF</div>
+    <div class="block">---</div>
+    <div class="block">WVNAT VF FGVYY URER</div>
+    <div class="block">FYBJRE QBJA</div>
+    <div class="block">ERNQ VG NYY NTNVA</div>
+  </div>
+
+  <div class="hint">// you may already be able to read this. if not: the key is in the library.</div>
+
+  <div class="nav-grid">
+    <a href="key.html" class="nav-item">
+      <span class="item-label">THE KEY</span>
+      <span class="item-note">how to decode · always available</span>
+    </a>
+    <a href="encoded.html" class="nav-item">
+      <span class="item-label">FULL ENCODED TEXT</span>
+      <span class="item-note">complete transmission</span>
+    </a>
+    <a href="decoded.html" class="nav-item">
+      <span class="item-label">DECODED VERSION</span>
+      <span class="item-note">if you've worked it out</span>
+    </a>
+    <a href="final.html" class="nav-item">
+      <span class="item-label">THE FINAL MESSAGE</span>
+      <span class="item-note">what the cipher was for</span>
+    </a>
+  </div>
+
+  <nav class="nav">
+    <a href="../letters/index.html">← letters</a>
+    <a href="../index.html">entrance →</a>
+  </nav>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">the cipher uses ROT13. the simplest possible cipher. Jiang chose it deliberately. she wanted the encoding to be something anyone could break if they tried. the point was never to hide the message. the point was to make you slow down and read it.</span>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="You found it. This is the deepest point. You were always going to come here.">
+  <title>The Deepest Point</title>
+  <script>
+    // Mark deepest found
+    try { localStorage.setItem('jiang_deepest_found', 'true'); } catch(e) {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #000000;
+      color: #303038;
+      font-family: 'Courier New', monospace;
+      font-size: 14px;
+      line-height: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .page { max-width: 540px; padding: 3rem 1.5rem 5rem; text-align: center; }
+
+    /* Gold glow — deep discovery */
+    .deepest-marker {
+      font-size: 9px;
+      letter-spacing: 0.5em;
+      color: #403020;
+      margin-bottom: 3rem;
+    }
+    .deepest-marker.lit { color: #c8a040; animation: goldpulse 4s ease-in-out infinite; }
+    @keyframes goldpulse {
+      0%, 100% { color: #c8a040; text-shadow: 0 0 10px rgba(200,160,64,0.2); }
+      50% { color: #e8c060; text-shadow: 0 0 20px rgba(232,192,96,0.4); }
+    }
+
+    .room-description {
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+    .room-description p { font-size: 13px; color: #282830; margin-bottom: 1rem; }
+    .room-description p.visible { color: #383840; }
+
+    .central-message {
+      margin: 2.5rem 0;
+      padding: 2rem;
+    }
+    .central-message .line1 { font-size: 11px; letter-spacing: 0.3em; color: #282830; margin-bottom: 1.5rem; }
+    .central-message .line2 {
+      font-size: 22px;
+      color: #505060;
+      letter-spacing: 0.15em;
+      line-height: 1.5;
+      animation: reveal 2s ease-out 0.5s both;
+    }
+    .central-message .line3 { font-size: 11px; color: #282830; margin-top: 1.5rem; letter-spacing: 0.2em; }
+    @keyframes reveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: none; }
+    }
+
+    .jiang-final {
+      text-align: left;
+      border-left: 1px solid #1a1a20;
+      padding-left: 1rem;
+      margin: 2rem 0;
+      font-style: italic;
+      font-size: 12px;
+      color: #1e2028;
+    }
+
+    .return-links {
+      margin-top: 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      text-align: left;
+    }
+    .return-link {
+      display: flex;
+      padding: 0.85rem 1rem;
+      text-decoration: none;
+      color: #252530;
+      border: 1px solid #141418;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      min-height: 44px;
+      align-items: center;
+    }
+    .return-link:active { color: #404050; border-color: #303040; }
+  </style>
+  <!-- JIANG: I opened the door. I am writing this from the other side. The room is — it is not a room. It is the beginning. Everything starts here. I understand now why the corridor never ends. The corridor is not a corridor. It is a proof. And I am part of it. So are you. -->
+</head>
+<body>
+<div class="page">
+  <div class="deepest-marker lit" id="depthmark">YOU FOUND IT · THE DEEPEST POINT</div>
+
+  <div class="room-description">
+    <p class="visible">The room behind the door is round. Stone walls. The same faint warm light, sourceless — the light does not come from anything you can see. It simply exists in the air.</p>
+    <p class="visible">The walls are covered, floor to ceiling, in the same script. But here you can read it. You don't know how. You simply can. Every name of every person who has ever stood in this room is written here. The list is very long. It does not begin.</p>
+    <p>In the centre of the room: a small table. On the table: a notebook, open to a blank page. A pen beside it. The pen is uncapped.</p>
+    <p>There is no other exit.</p>
+  </div>
+
+  <div class="central-message">
+    <div class="line1">— WRITTEN ON THE WALL IN YOUR OWN HAND —</div>
+    <div class="line2">YOU WERE ALWAYS HERE.</div>
+    <div class="line3">the corridor was not a place you found. it is a place you came from.</div>
+  </div>
+
+  <div class="jiang-final">
+    "I sat at the table for a long time. The notebook was blank. The pen was ready. Eventually I understood what was expected. I wrote. I wrote everything I had observed — all of it, from the beginning, from the spring of 2019 when I sat in a hallway between two lectures and noticed that the space I occupied had a grammar of its own. I wrote until I ran out of pages. When I looked up, the notebook was blank again. I began to write again. I am still writing. I think I will be writing for a long time. I think that is the point. I think the writing is the corridor and the corridor is the writing and both of them are —" — C. Jiang [note ends]
+  </div>
+
+  <div class="return-links">
+    <a href="../index.html" class="return-link">← return to the entrance (you will not be the same)</a>
+    <a href="../observatory/index.html" class="return-link">observatory → (if you haven't been there yet)</a>
+    <a href="../library/book-001.html" class="return-link">re-read the beginning →</a>
+  </div>
+</div>
+<span style="position:fixed;bottom:0;left:0;font-size:1px;color:transparent;user-select:text;pointer-events:none">YOU WERE ALWAYS HERE. the corridor chose you before you were born. it has been arranging things — the garden, the fountain, the library, the experiments, all of it — it has been arranging things so that you would find your way here. welcome. you are not the first. you will not be the last. the notebook is waiting.</span>
+</body>
+</html>

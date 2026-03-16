@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="JIANG: the pattern repeats. it has ALWAYS repeated. I found the evidence. — J.">
+  <title>The Archive — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #e8dcc8; color: #1a1208; font-family: 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.7; }
+    .page { max-width: 680px; margin: 0 auto; padding: 1rem 1.25rem 5rem; }
+
+    /* Scan lines overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background: repeating-linear-gradient(transparent, transparent 2px, rgba(0,0,0,0.015) 2px, rgba(0,0,0,0.015) 4px);
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .archive-header {
+      border: 2px solid #8a7040;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      position: relative;
+    }
+    .archive-stamp {
+      display: inline-block;
+      font-size: 9px;
+      letter-spacing: 0.4em;
+      color: #8b0000;
+      border: 2px solid #8b0000;
+      padding: 0.2em 0.6em;
+      transform: rotate(-2deg);
+      margin-bottom: 0.5rem;
+    }
+    h1 { font-size: 1.1rem; letter-spacing: 0.15em; color: #1a1208; margin-bottom: 0.25rem; }
+    .archive-sub { font-size: 10px; letter-spacing: 0.2em; color: #6a5a30; }
+
+    /* Finding aid */
+    .finding-aid {
+      background: #f0e4c8;
+      border: 1px solid #c8a870;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      font-size: 12px;
+      line-height: 1.6;
+    }
+    .finding-aid .label { font-size: 9px; letter-spacing: 0.3em; color: #8a7040; margin-bottom: 0.4rem; }
+
+    /* Sticky note */
+    .sticky {
+      background: #f5e642;
+      padding: 0.9rem;
+      margin-bottom: 1.5rem;
+      transform: rotate(-0.5deg);
+      box-shadow: 2px 3px 8px rgba(0,0,0,0.12);
+      font-size: 13px;
+      line-height: 1.6;
+      color: #2a1a08;
+      border-left: 3px solid #c8a800;
+    }
+
+    /* File folders */
+    .folder-list { margin: 1.5rem 0; }
+    .folder {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      padding: 0.9rem;
+      margin-bottom: 0.5rem;
+      border: 1px solid #c8a870;
+      background: #f0e4c8;
+      text-decoration: none;
+      color: #1a1208;
+      transition: background 0.2s;
+      min-height: 52px;
+    }
+    .folder:active { background: #e8d8b0; }
+    .folder-icon { font-size: 18px; flex-shrink: 0; }
+    .folder-info { flex: 1; }
+    .folder-name { font-size: 12px; font-weight: bold; letter-spacing: 0.05em; }
+    .folder-meta { font-size: 10px; color: #8a7040; margin-top: 0.15rem; }
+    .folder-status {
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      color: #8b0000;
+      border: 1px solid #8b0000;
+      padding: 0.1em 0.3em;
+      align-self: flex-start;
+      white-space: nowrap;
+    }
+
+    .nav { margin-top: 3rem; font-size: 11px; display: flex; gap: 1.5rem; }
+    .nav a { color: #6a5a30; text-decoration: none; padding: 0.6rem 0; min-height: 44px; display: flex; align-items: center; }
+  </style>
+  <!-- JIANG: the pattern repeats. it has ALWAYS repeated. I am not the first. I will not be the last. -->
+</head>
+<body>
+<div class="page">
+  <div class="archive-header">
+    <div class="archive-stamp">⬛ PERSONAL ARCHIVE</div>
+    <h1>THE ARCHIVE</h1>
+    <div class="archive-sub">Collected by Prof. Chen Jiang &nbsp;·&nbsp; 2019–2021</div>
+  </div>
+
+  <div class="finding-aid">
+    <div class="label">FINDING AID</div>
+    These documents were collected by Prof. Jiang in support of her research into historical corridor phenomena. Dates range from 1947 to 2021. The archive demonstrates that the events of 2021 are not isolated — similar disappearances have occurred across decades, always involving researchers studying the same phenomenon. We do not know who built this archive or why it was accessible from the server.
+  </div>
+
+  <div class="sticky">
+    "The pattern repeats. It has ALWAYS repeated. I found the evidence. This isn't just me. — J."
+  </div>
+
+  <div class="folder-list">
+    <a href="newspaper-1947.html" class="folder">
+      <span class="folder-icon">📰</span>
+      <div class="folder-info">
+        <div class="folder-name">The Whitmore Disappearance — 1947</div>
+        <div class="folder-meta">Newspaper clipping · October 1947 · Millbrook Gazette</div>
+      </div>
+      <span class="folder-status">HISTORICAL</span>
+    </a>
+    <a href="photograph.html" class="folder">
+      <span class="folder-icon">📷</span>
+      <div class="folder-info">
+        <div class="folder-name">Photograph — Subject Unknown</div>
+        <div class="folder-meta">Physical photograph · Date unknown · From Whitmore effects</div>
+      </div>
+      <span class="folder-status">ANOMALOUS</span>
+    </a>
+    <a href="case-file.html" class="folder">
+      <span class="folder-icon">📁</span>
+      <div class="folder-info">
+        <div class="folder-name">Case File #J-2021-09</div>
+        <div class="folder-meta">Missing persons case · 2021 · Case open</div>
+      </div>
+      <span class="folder-status">OPEN</span>
+    </a>
+    <a href="letter-found.html" class="folder">
+      <span class="folder-icon">✉️</span>
+      <div class="folder-info">
+        <div class="folder-name">Letter Found in Wall Cavity</div>
+        <div class="folder-meta">Handwritten letter · October 1947 · E. Whitmore</div>
+      </div>
+      <span class="folder-status">HISTORICAL</span>
+    </a>
+    <a href="missing-person.html" class="folder">
+      <span class="folder-icon">📊</span>
+      <div class="folder-info">
+        <div class="folder-name">Missing Persons — Pattern Analysis</div>
+        <div class="folder-meta">Statistical report · 1947–2021 · 12 subjects</div>
+      </div>
+      <span class="folder-status">CLASSIFIED</span>
+    </a>
+    <a href="classified.html" class="folder">
+      <span class="folder-icon">🔐</span>
+      <div class="folder-info">
+        <div class="folder-name">CLASSIFIED — Document 11-B</div>
+        <div class="folder-meta">Government/agency document · Date unknown · Heavily redacted</div>
+      </div>
+      <span class="folder-status">CLASSIFIED</span>
+    </a>
+    <a href="redacted.html" class="folder">
+      <span class="folder-icon">⬛</span>
+      <div class="folder-info">
+        <div class="folder-name">Document [REDACTED]</div>
+        <div class="folder-meta">Unknown source · Unknown date · [REDACTED]</div>
+      </div>
+      <span class="folder-status">REDACTED</span>
+    </a>
+  </div>
+
+  <nav class="nav">
+    <a href="../index.html">← entrance</a>
+    <a href="../library/index.html">library →</a>
+    <a href="../observatory/coordinates.html" style="opacity:0.3;font-size:10px">coordinates →</a>
+  </nav>
+</div>
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Letters. Some sent. Some not. Some to people who may not exist.">
+  <title>Letters — The Infinite Corridor</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { background: #f5edd8; color: #3a2a1a; font-family: Georgia, serif; font-size: 16px; line-height: 1.8; min-height: 100vh; }
+    .page { max-width: 640px; margin: 0 auto; padding: 2rem 1.25rem 5rem; }
+
+    header { border-bottom: 2px solid #8a7060; padding-bottom: 1.5rem; margin-bottom: 2rem; }
+    .section-label { font-family: 'Courier New', monospace; font-size: 9px; letter-spacing: 0.4em; color: #9a7850; margin-bottom: 0.5rem; }
+    h1 { font-size: 1.6rem; font-weight: normal; color: #3a2a1a; }
+    .subtitle { font-family: 'Courier New', monospace; font-size: 10px; color: #9a7850; letter-spacing: 0.15em; margin-top: 0.3rem; }
+
+    .intro { font-style: italic; color: rgba(58,42,26,0.7); font-size: 14px; margin: 1.5rem 0; border-left: 2px solid rgba(138,112,96,0.3); padding-left: 1rem; }
+
+    .letter-stack { margin: 2rem 0; display: flex; flex-direction: column; gap: 0.5rem; }
+    .letter-item {
+      display: block;
+      text-decoration: none;
+      padding: 1rem 1.25rem;
+      background: #f2e4c8;
+      border: 1px solid rgba(138,112,96,0.25);
+      border-left: 4px solid rgba(138,112,96,0.3);
+      color: #3a2a1a;
+      position: relative;
+      min-height: 52px;
+      display: flex;
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+    .letter-item:active { background: #ead8b8; }
+    .letter-to { font-family: 'Courier New', monospace; font-size: 10px; color: #9a7850; letter-spacing: 0.1em; }
+    .letter-subject { font-size: 14px; color: #3a2a1a; }
+    .letter-status { font-size: 9px; font-family: 'Courier New', monospace; color: rgba(138,112,96,0.6); }
+    .letter-item.unsent { border-left-color: rgba(180,120,60,0.4); }
+    .letter-item.burned { border-left-color: rgba(100,60,40,0.4); background: rgba(200,170,140,0.3); }
+
+    .note {
+      background: #f5e642;
+      padding: 1rem;
+      transform: rotate(-0.5deg);
+      box-shadow: 2px 3px 8px rgba(0,0,0,0.1);
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      color: #2a1a08;
+      margin: 1.5rem 0;
+    }
+
+    .nav { margin-top: 2.5rem; font-family: 'Courier New', monospace; font-size: 11px; }
+    .nav a { color: #9a7850; text-decoration: none; padding: 0.4rem 0; min-height: 44px; display: inline-flex; align-items: center; }
+    .nav a:active { color: #3a2a1a; }
+  </style>
+  <!-- JIANG: I am not a person who writes letters. I have been writing letters since the corridor. You write to someone because you cannot say it out loud. Or because you need to say it somewhere, and the person it's for may not be reachable by ordinary means. -->
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="section-label">CORRESPONDENCE — JIANG PERSONAL</div>
+    <h1>Letters</h1>
+    <p class="subtitle">Partial collection · Some sent · Some not · Some not sendable</p>
+  </header>
+
+  <div class="intro">
+    "I am not a letter-writer. I became one. The corridor does this — it makes you want to reach across distances that ordinary communication cannot cover. You find yourself addressing people who aren't there, or who might be in a place your phone cannot reach." — C. Jiang
+  </div>
+
+  <div class="note">
+    Found in the desk drawer, undated:<br>
+    "if you find these, I meant all of them. even the ones that say I didn't."
+  </div>
+
+  <div class="letter-stack">
+    <a href="to-nobody.html" class="letter-item">
+      <span class="letter-to">TO: nobody in particular</span>
+      <span class="letter-subject">An explanation</span>
+      <span class="letter-status">STATUS: never sent (no addressee)</span>
+    </a>
+    <a href="to-you.html" class="letter-item">
+      <span class="letter-to">TO: you (the reader, whoever that is)</span>
+      <span class="letter-subject">What I need you to understand</span>
+      <span class="letter-status">STATUS: sent (method: unknown)</span>
+    </a>
+    <a href="unsent.html" class="letter-item unsent">
+      <span class="letter-to">TO: Dr. M.</span>
+      <span class="letter-subject">Where did you go? I think I know now.</span>
+      <span class="letter-status">STATUS: unsent · forwarding address unavailable</span>
+    </a>
+    <a href="burned.html" class="letter-item burned">
+      <span class="letter-to">TO: whoever was here before me</span>
+      <span class="letter-subject">Thank you. And: I'm sorry I didn't listen sooner.</span>
+      <span class="letter-status">STATUS: burned · recovered in part</span>
+    </a>
+    <a href="reply.html" class="letter-item" style="border-left-color:rgba(60,100,80,0.5)">
+      <span class="letter-to">FROM: unknown · TO: Jiang, Chen</span>
+      <span class="letter-subject">[no subject]</span>
+      <span class="letter-status">STATUS: received · date unclear · handwriting unidentified</span>
+    </a>
+  </div>
+
+  <nav class="nav">
+    <a href="../index.html">← entrance</a>
+  </nav>
+</div>
+</body>
+</html>
